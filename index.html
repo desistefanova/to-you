@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тайно послание</title>
+<meta name="description" content="Писмо с восъчен печат само за теб. Изиграй играта и счупи печата, за да го прочетеш.">
+<meta name="theme-color" content="#d8b98d" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f1812" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toyou.mobisync.eu/">
+<meta property="og:image" content="https://toyou.mobisync.eu/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Плик с червен восъчен печат и надпис „Имаш тайно послание“">
+<meta property="og:locale" content="bg_BG">
+<meta property="og:site_name" content="Тайно послание">
+<meta property="og:title" content="Имаш тайно послание 🔒">
+<meta property="og:description" content="Писмо с восъчен печат само за теб. Изиграй играта и счупи печата, за да го прочетеш.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://toyou.mobisync.eu/og-image.jpg">
+<meta name="twitter:title" content="Имаш тайно послание 🔒">
+<meta name="twitter:description" content="Писмо с восъчен печат само за теб. Изиграй играта и счупи печата, за да го прочетеш.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='14' width='56' height='38' rx='5' fill='%23e9d3ab'/%3E%3Cpath d='M4 16 32 38 60 16' fill='none' stroke='%23b8935f' stroke-width='3'/%3E%3Ccircle cx='32' cy='38' r='10' fill='%23b3261e'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://toyou.mobisync.eu/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #d8b98d;
+  --bg-dot: rgba(90, 56, 26, .10);
+  --card: #f8efdc;
+  --field: #fffaf0;
+  --ink: #3b2516;
+  --ink-soft: #6b4a33;
+  --line: #c9a878;
+  --wax: #b3261e;
+  --wax-dark: #7f1713;
+  --wax-light: #d9453a;
+  --on-wax: #fff8ef;
+  --env: #ecd7b0;
+  --env-back: #cfae80;
+  --env-flap: #e2c495;
+  --env-line: #b8935f;
+  --letter: #fbf3e2;
+  --letter-ink: #3b2516;
+  --focus: #1f5fa8;
+  --shadow: 0 10px 30px rgba(59, 37, 22, .18);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1f1812;
+    --bg-dot: rgba(255, 230, 190, .05);
+    --card: #2e241b;
+    --field: #241c15;
+    --ink: #f1e3c8;
+    --ink-soft: #c9b394;
+    --line: #5a4632;
+    --wax: #c8362b;
+    --wax-dark: #8e1d16;
+    --wax-light: #e0574b;
+    --on-wax: #fff8ef;
+    --env: #a8865c;
+    --env-back: #6f5337;
+    --env-flap: #94734c;
+    --env-line: #5a4129;
+    --letter: #eadcbf;
+    --letter-ink: #2e1d10;
+    --focus: #7fb2ff;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Rubik", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 20% 10%, var(--bg-dot), transparent 40%),
+    radial-gradient(circle at 80% 70%, var(--bg-dot), transparent 45%);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+}
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0 8px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--wax); box-shadow: inset 0 -2px 0 var(--wax-dark); }
+h1 { font-size: 26px; line-height: 1.2; margin: 8px 0 6px; text-align: center; }
+h2 { font-size: 20px; margin: 0 0 12px; }
+.lead { text-align: center; margin: 0 0 16px; color: var(--ink-soft); }
+.stage { max-width: 260px; margin: 0 auto; }
+.envelope { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 8px 12px rgba(59, 37, 22, .25)); }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 18px;
+  margin: 16px 0;
+  box-shadow: var(--shadow);
+}
+.field { margin: 0 0 16px; }
+.field label, .legend { display: block; font-weight: 500; margin: 0 0 6px; }
+.optional { font-weight: 400; color: var(--ink-soft); }
+input[type="text"], textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--field);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  min-height: 48px;
+}
+textarea { resize: vertical; min-height: 120px; }
+input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--wax); box-shadow: 0 0 0 3px rgba(179, 38, 30, .2); }
+.counter { text-align: right; font-size: 13px; color: var(--ink-soft); margin: 4px 0 0; }
+fieldset { border: 0; margin: 0 0 16px; padding: 0; min-width: 0; }
+legend { padding: 0; }
+.segmented { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.segmented label { position: relative; margin: 0; }
+.segmented input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.segmented span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px 6px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+  text-align: center;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.segmented small { font-weight: 400; color: var(--ink-soft); font-size: 12px; margin-top: 2px; }
+.segmented input:checked + span { border-color: var(--wax); background: var(--wax); color: var(--on-wax); }
+.segmented input:checked + span small { color: var(--on-wax); }
+.segmented input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.help { font-size: 14px; color: var(--ink-soft); margin: 6px 0 0; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  text-decoration: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.btn:disabled { opacity: .6; cursor: progress; }
+.btn-primary { background: var(--wax); color: var(--on-wax); box-shadow: inset 0 -3px 0 var(--wax-dark); width: 100%; }
+.btn-primary:active { transform: translateY(1px); box-shadow: inset 0 -1px 0 var(--wax-dark); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink-soft); }
+.btn-small { min-height: 48px; padding: 10px 14px; font-weight: 500; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.row .full { grid-column: 1 / -1; }
+.error { color: var(--wax); font-weight: 500; margin: 0 0 12px; }
+.error:empty { display: none; }
+.riddle-q {
+  font-size: 19px;
+  font-weight: 500;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--wax);
+  background: var(--field);
+  border-radius: 0 12px 12px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.hint { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--field); border: 1px dashed var(--line); }
+.game-wrap { position: relative; margin: 0 -6px; }
+#game {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 62vh;
+  margin: 0 auto;
+  border-radius: 14px;
+  background: var(--field);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: pointer;
+}
+#game:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px; }
+.controls .btn { min-height: 56px; font-size: 20px; background: var(--field); border-color: var(--line); color: var(--ink); }
+.controls .btn:active { background: var(--wax); color: var(--on-wax); }
+.game-status { text-align: center; font-size: 14px; color: var(--ink-soft); margin: 8px 0 0; font-variant-numeric: tabular-nums; }
+.letter {
+  position: relative;
+  background: var(--letter);
+  color: var(--letter-ink);
+  border-radius: 6px;
+  padding: 28px 22px 24px;
+  margin: 8px 0 18px;
+  box-shadow: var(--shadow);
+  background-image: repeating-linear-gradient(transparent 0 31px, rgba(184, 147, 95, .28) 31px 32px);
+  background-position: 0 14px;
+}
+.letter-from { font-size: 14px; color: #7a5a3f; margin: 0 0 8px; }
+.letter-body { font-size: 19px; line-height: 32px; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.result-link { font-size: 14px; }
+.offscreen { position: fixed; left: -9999px; top: 0; opacity: 0; }
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  transform: translate(-50%, 20px);
+  max-width: calc(100% - 32px);
+  background: var(--ink);
+  color: var(--card);
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s, transform .25s;
+  z-index: 20;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+.segmented.games { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+.segmented.games span { min-height: 64px; }
+#tilt-canvas {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 12px;
+  border-radius: 16px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.wax-ring {
+  --p: 0;
+  width: 200px;
+  height: 200px;
+  margin: 8px auto 16px;
+  padding: 12px;
+  border-radius: 50%;
+  background: conic-gradient(var(--wax) calc(var(--p) * 1turn), var(--line) 0);
+}
+.wax-btn {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 6px solid var(--card);
+  color: var(--on-wax);
+  font: inherit;
+  font-weight: 700;
+  font-size: 20px;
+  background: radial-gradient(circle at 35% 30%, var(--wax-light), var(--wax) 55%, var(--wax-dark));
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .2);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.wax-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.wax-btn.active { transform: scale(.96); }
+.sing-note { text-align: center; font-size: 44px; font-weight: 700; margin: 4px 0 8px; color: var(--wax); min-height: 66px; }
+.meter { height: 14px; border-radius: 7px; background: var(--field); border: 1px solid var(--line); overflow: hidden; margin: 8px 0 0; }
+.meter-fill { height: 100%; background: var(--wax); transform-origin: 0 50%; transform: scaleX(0); }
+.stage.jiggle { animation: shake .3s ease-in-out; }
+.foot { text-align: center; font-size: 13px; color: var(--ink-soft); margin-top: 24px; }
+[hidden] { display: none !important; }
+.fade-in { animation: fade-in .6s ease-out both; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.shake { animation: shake .45s ease-in-out; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-9px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(4px); }
+}
+.envelope .seal-half, .envelope .flap-closed, .envelope .flap-open, .envelope .letter-paper { transform-box: fill-box; }
+.envelope .seal-half { transform-origin: center; transition: transform .8s cubic-bezier(.3, .6, .4, 1), opacity .5s ease .4s; }
+.envelope .flap-closed { transform-origin: 50% 0; transition: transform .35s ease-in .45s; }
+.envelope .flap-open { transform-origin: 50% 100%; transform: scaleY(0); transition: transform .35s ease-out .8s; }
+.envelope .letter-paper { transition: transform .8s ease-out 1.1s; }
+.stage.cracking .seals { animation: wobble .35s ease-in-out; transform-box: fill-box; transform-origin: center; }
+@keyframes wobble { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-8deg) scale(1.05); } 70% { transform: rotate(7deg) scale(1.05); } }
+.stage.open .seal-l { transform: translate(-50px, 110px) rotate(-50deg); opacity: 0; }
+.stage.open .seal-r { transform: translate(50px, 110px) rotate(50deg); opacity: 0; }
+.stage.open .flap-closed { transform: scaleY(0); }
+.stage.open .flap-open { transform: scaleY(1); }
+.stage.open .letter-paper { transform: translateY(-80px); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><span class="brand-dot" aria-hidden="true"></span>Тайно послание</div>
+
+  <div class="stage" id="stage">
+    <svg class="envelope" viewBox="0 -70 320 280" role="img" aria-labelledby="env-title">
+      <title id="env-title">Плик, запечатан с червен восъчен печат</title>
+      <defs>
+        <clipPath id="clip-l"><rect x="100" y="80" width="60" height="100"/></clipPath>
+        <clipPath id="clip-r"><rect x="160" y="80" width="60" height="100"/></clipPath>
+        <g id="seal">
+          <path id="seal-edge" fill="var(--wax)"/>
+          <circle cx="160" cy="130" r="21" fill="none" stroke="var(--wax-dark)" stroke-width="2.5"/>
+          <circle cx="152" cy="120" r="5" fill="var(--wax-light)" opacity=".55"/>
+          <path d="M160 141 C146 131 148 119 155 119 C158 119 160 122 160 124 C160 122 162 119 165 119 C172 119 174 131 160 141 Z" fill="var(--wax-dark)"/>
+        </g>
+      </defs>
+      <rect x="10" y="40" width="300" height="160" rx="10" fill="var(--env-back)"/>
+      <polygon class="flap-open" points="10,40 310,40 160,-50" fill="var(--env-flap)" stroke="var(--env-line)" stroke-width="2" stroke-linejoin="round"/>
+      <g class="letter-paper">
+        <rect x="34" y="52" width="252" height="140" rx="6" fill="var(--letter)"/>
+        <path d="M58 76h204M58 96h204M58 116h150" stroke="var(--env-line)" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+      </g>
+      <path d="M10 40 L160 128 L310 40 L310 190 Q310 200 300 200 L20 200 Q10 200 10 190 Z" fill="var(--env)"/>
+      <path d="M12 198 L132 112 M308 198 L188 112" stroke="var(--env-line)" stroke-width="2" fill="none" opacity=".6"/>
+      <polygon class="flap-closed" points="10,40 310,40 160,138" fill="var(--env-flap)" stroke="var(--env-line)" stroke-width="2" stroke-linejoin="round"/>
+      <g class="seals">
+        <g class="seal-half seal-l" clip-path="url(#clip-l)"><use href="#seal"/></g>
+        <g class="seal-half seal-r" clip-path="url(#clip-r)"><use href="#seal"/></g>
+      </g>
+    </svg>
+  </div>
+
+  <section id="view-create" hidden>
+    <h1>Изпрати тайно послание</h1>
+    <p class="lead">Напиши послание, избери игра за печата и прати линка в чата. Без регистрация и парола.</p>
+
+    <form id="create-form" class="card" novalidate>
+      <div class="field">
+        <label for="from">От кого</label>
+        <input type="text" id="from" maxlength="40" autocomplete="nickname" placeholder="Например: Мария" required>
+      </div>
+      <div class="field">
+        <label for="message">Посланието</label>
+        <textarea id="message" maxlength="1000" placeholder="Какво искаш да кажеш?" required aria-describedby="message-count"></textarea>
+        <p class="counter" id="message-count">0 / 1000</p>
+      </div>
+
+      <fieldset>
+        <legend class="legend">Избери игра за печата</legend>
+        <div class="segmented games">
+          <label><input type="radio" name="challenge" value="run" checked><span>🏃 3D писта<small>тичане и скокове</small></span></label>
+          <label><input type="radio" name="challenge" value="tilt"><span>📱 Наклони<small>сензор за наклон</small></span></label>
+          <label><input type="radio" name="challenge" value="shake"><span>🫨 Разклати<small>сензор за движение</small></span></label>
+          <label><input type="radio" name="challenge" value="hold"><span>👆 Задръж печата<small>натиск по екрана</small></span></label>
+          <label><input type="radio" name="challenge" value="sing"><span>🎤 Изпей<small>микрофон</small></span></label>
+          <label><input type="radio" name="challenge" value="r"><span>🧩 Гатанка<small>шифровано с отговора</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset id="difficulty-set">
+        <legend class="legend">Трудност</legend>
+        <div class="segmented">
+          <label><input type="radio" name="difficulty" value="easy"><span>Лесно</span></label>
+          <label><input type="radio" name="difficulty" value="medium" checked><span>Средно</span></label>
+          <label><input type="radio" name="difficulty" value="hard"><span>Трудно</span></label>
+        </div>
+      </fieldset>
+      <p class="help" id="challenge-help"></p>
+
+      <div id="riddle-fields">
+        <div class="field">
+          <label for="question">Гатанка (въпрос)</label>
+          <textarea id="question" maxlength="300" rows="3" placeholder="Например: Седи баба на стол, облечена в сто кожуха…"></textarea>
+        </div>
+        <div class="field">
+          <label for="answer">Отговор</label>
+          <input type="text" id="answer" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="answer-help">
+          <p class="help" id="answer-help">Не се гледат главни букви, пунктуация и излишни интервали.</p>
+        </div>
+        <div class="field">
+          <label for="hint">Подсказка <span class="optional">(по желание)</span></label>
+          <input type="text" id="hint" maxlength="120" autocomplete="off">
+        </div>
+        <button type="button" class="btn btn-ghost btn-small" id="random-riddle">🎲 Случайна гатанка</button>
+      </div>
+
+      <p class="error" id="create-error" role="alert"></p>
+      <div class="row"><button type="submit" class="btn btn-primary full" id="seal-btn">Запечатай и вземи линка</button></div>
+    </form>
+
+    <div class="card" id="result" hidden tabindex="-1">
+      <h2>Посланието е запечатано ✉️</h2>
+      <div class="field">
+        <label for="link">Твоят линк</label>
+        <input type="text" id="link" class="result-link" readonly>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-primary" id="copy-btn">Копирай</button>
+        <button type="button" class="btn btn-ghost" id="share-btn">Сподели</button>
+        <button type="button" class="btn btn-ghost full" id="preview-btn">Пробвай как изглежда</button>
+      </div>
+      <p class="help">Посланието е само в линка — няма сървър и база данни.</p>
+    </div>
+  </section>
+
+  <section id="view-unlock" hidden>
+    <h1 id="unlock-title"></h1>
+    <p class="lead" id="unlock-lead"></p>
+
+    <div class="card" id="sensor-card" hidden>
+      <h2 id="sensor-title"></h2>
+      <p id="sensor-text"></p>
+      <canvas id="tilt-canvas" hidden role="img" aria-label="Дъска с восъчна капка и дупка. Наклони телефона, за да вкараш капката в дупката."></canvas>
+      <div class="wax-ring" id="wax-ring" hidden><button type="button" class="wax-btn" id="wax-btn">Задръж</button></div>
+      <p class="sing-note" id="sing-note" hidden aria-hidden="true">♪</p>
+      <div class="meter" id="sensor-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="sensor-title"><div class="meter-fill" id="sensor-fill"></div></div>
+      <p class="game-status" id="sensor-status" role="status"></p>
+      <p class="error" id="sensor-error" role="alert"></p>
+      <div class="row">
+        <button type="button" class="btn btn-primary full" id="sensor-start">Започни</button>
+        <button type="button" class="btn btn-ghost full" id="sensor-fallback" hidden></button>
+      </div>
+    </div>
+
+    <div class="card" id="game-card">
+      <h2 id="game-heading">Мини пистата до печата</h2>
+      <div class="game-wrap">
+        <canvas id="game" tabindex="0" role="img" aria-label="3D игра: тичаш по пистата, сменяш платното с плъзгане наляво или надясно и скачаш с докосване."></canvas>
+      </div>
+      <div class="controls" aria-label="Управление">
+        <button type="button" class="btn" id="ctl-left" aria-label="Наляво">◀</button>
+        <button type="button" class="btn" id="ctl-jump" aria-label="Скок">▲</button>
+        <button type="button" class="btn" id="ctl-right" aria-label="Надясно">▶</button>
+      </div>
+      <p class="game-status" id="game-status" role="status"></p>
+      <p class="help">Плъзни наляво/надясно, за да смениш платното, докосни, за да скочиш. На клавиатура: стрелки и интервал. Кактусите се прескачат, скалите се заобикалят, а оградите — само със скок.</p>
+    </div>
+
+    <form class="card" id="riddle-card" hidden novalidate>
+      <h2>Реши гатанката, за да счупиш печата</h2>
+      <p class="riddle-q" id="riddle-q"></p>
+      <div class="field">
+        <label for="guess">Твоят отговор</label>
+        <input type="text" id="guess" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60">
+      </div>
+      <p class="error" id="riddle-error" role="alert"></p>
+      <button type="submit" class="btn btn-primary" id="unlock-btn">Отключи</button>
+      <p class="hint" id="riddle-hint" role="status" hidden></p>
+    </form>
+
+    <article class="letter" id="letter" hidden tabindex="-1" aria-labelledby="letter-from">
+      <p class="letter-from" id="letter-from"></p>
+      <p class="letter-body" id="letter-body"></p>
+    </article>
+    <button type="button" class="btn btn-primary" id="send-own" hidden>Изпрати и ти тайно послание</button>
+  </section>
+
+  <section id="view-error" hidden>
+    <h1>Този линк не става 😕</h1>
+    <p class="lead">Изглежда повреден или непълен. Помоли подателя да го изпрати отново — понякога чатът отрязва дългите линкове.</p>
+    <button type="button" class="btn btn-primary" id="error-create">Създай свое послание</button>
+  </section>
+
+  <p class="foot">Посланието пътува само в линка. Нищо не се записва на сървър.</p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+(() => {
+  'use strict';
+
+  const DIFFICULTY = {
+    easy:   { seconds: 60,  speedMin: 12, speedMax: 16, gapMin: 18, gapMax: 24, lives: 3 },
+    medium: { seconds: 120, speedMin: 13, speedMax: 19, gapMin: 15, gapMax: 21, lives: 3 },
+    hard:   { seconds: 180, speedMin: 14, speedMax: 22, gapMin: 14, gapMax: 19, lives: 3 }
+  };
+  const LEVELS = {
+    tilt: { easy: 2, medium: 4, hard: 6 },
+    shake: { easy: 15, medium: 30, hard: 50 },
+    hold: { easy: { seconds: 3, fingers: 1 }, medium: { seconds: 6, fingers: 1 }, hard: { seconds: 6, fingers: 2 } },
+    sing: { easy: 3, medium: 6, hard: 10 }
+  };
+  const GAME_KINDS = ['run', 'tilt', 'shake', 'hold', 'sing'];
+  const PAYLOAD_VERSION = 1;
+  const PBKDF2_ITERATIONS = 150000;
+  const SALT_BYTES = 16;
+  const IV_BYTES = 12;
+  const LIMITS = { name: 40, message: 1000, question: 300, answer: 60, hint: 120 };
+  const WRONG_BEFORE_HINT = 2;
+  const OG_TITLE = 'Имаш тайно послание 🔒';
+
+  const RIDDLES = [
+    { q: 'Седи баба на стол, облечена в сто кожуха. Който я съблича, сълзи рони.', a: 'лук', h: 'Слага се в салатата и щипе очите.' },
+    { q: 'Има сто ризи, а нито едно копче.', a: 'зелка', h: 'От нея стават сарми и туршия.' },
+    { q: 'Хвърлиш го бяло, а то падне жълто.', a: 'яйце', h: 'Снася го кокошката.' },
+    { q: 'Бяло поле, черно семе; който го сее, той си го и разбира.', a: 'писмо', h: 'Пише се и се праща по пощата.' },
+    { q: 'Два братя през баир живеят, а никога не се виждат.', a: 'очи', h: 'С тях гледаш.' },
+    { q: 'Малко черно кученце — не лае, не хапе, а в къщи не пуска.', a: 'катинар', h: 'Отваря се с ключ.' },
+    { q: 'Златна ябълка по небето се търкаля.', a: 'слънце', h: 'Грее през деня.' },
+    { q: 'Червена вратичка, а зад нея бели кокошчици.', a: 'зъби', h: 'Миеш ги с четка всяка вечер.' },
+    { q: 'Без крила лети, без крака тича, без уста вие.', a: 'вятър', h: 'Духа и люлее дърветата.' },
+    { q: 'Зиме и лете все в една дреха.', a: 'елха', h: 'Украсяваме я за Коледа.' },
+    { q: 'Без крака върви, без уста часа казва.', a: 'часовник', h: 'Има стрелки и тиктака.' },
+    { q: 'Отвън зелена, отвътре червена, с черни зрънца като мушици.', a: 'диня', h: 'Голям летен плод, много сочен.' },
+    { q: 'Гола върви, а всички облича.', a: 'игла', h: 'С нея се шие.' }
+  ];
+
+  const textEncoder = new TextEncoder();
+  const textDecoder = new TextDecoder();
+
+  function bytesToBase64Url(bytes) {
+    let binary = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    }
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function base64UrlToBytes(text) {
+    if (!/^[A-Za-z0-9_-]*$/.test(text)) throw new Error('bad base64url');
+    const base64 = text.replace(/-/g, '+').replace(/_/g, '/');
+    const binary = atob(base64 + '='.repeat((4 - base64.length % 4) % 4));
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+
+  function normalizeAnswer(text) {
+    return String(text).normalize('NFC').toLowerCase()
+      .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function encodePayload(payload) {
+    return bytesToBase64Url(textEncoder.encode(JSON.stringify(payload)));
+  }
+
+  function clip(value, max) {
+    return typeof value === 'string' ? value.slice(0, max) : '';
+  }
+
+  function decodePayload(text) {
+    const raw = JSON.parse(textDecoder.decode(base64UrlToBytes(text)));
+    if (!raw || typeof raw !== 'object' || raw.v !== PAYLOAD_VERSION) throw new Error('bad payload');
+    if (!Object.prototype.hasOwnProperty.call(DIFFICULTY, raw.d)) throw new Error('bad difficulty');
+    if (typeof raw.i !== 'string' || typeof raw.c !== 'string') throw new Error('bad cipher');
+    const payload = { v: raw.v, n: clip(raw.n, LIMITS.name).trim() || 'Някой', k: raw.k, d: raw.d, i: raw.i, c: raw.c };
+    if (raw.k === 'r') {
+      if (typeof raw.q !== 'string' || typeof raw.s !== 'string') throw new Error('bad riddle');
+      payload.q = clip(raw.q, LIMITS.question);
+      payload.h = clip(raw.h, LIMITS.hint);
+      payload.s = raw.s;
+    } else if (GAME_KINDS.includes(raw.k)) {
+      if (typeof raw.x !== 'string') throw new Error('bad key');
+      payload.x = raw.x;
+    } else {
+      throw new Error('bad kind');
+    }
+    return payload;
+  }
+
+  async function lockWithRandomKey(message) {
+    const raw = crypto.getRandomValues(new Uint8Array(32));
+    const iv = crypto.getRandomValues(new Uint8Array(IV_BYTES));
+    const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt']);
+    const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, textEncoder.encode(message));
+    return { x: bytesToBase64Url(raw), i: bytesToBase64Url(iv), c: bytesToBase64Url(new Uint8Array(cipher)) };
+  }
+
+  async function unlockWithKey(sealed) {
+    const key = await crypto.subtle.importKey('raw', base64UrlToBytes(sealed.x), 'AES-GCM', false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: base64UrlToBytes(sealed.i) }, key, base64UrlToBytes(sealed.c));
+    return textDecoder.decode(plain);
+  }
+
+  function cryptoAvailable() {
+    return !!(window.crypto && window.crypto.subtle && window.crypto.getRandomValues);
+  }
+
+  async function deriveKey(answer, salt) {
+    const baseKey = await crypto.subtle.importKey('raw', textEncoder.encode(normalizeAnswer(answer)), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt, iterations: PBKDF2_ITERATIONS, hash: 'SHA-256' },
+      baseKey,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['encrypt', 'decrypt']
+    );
+  }
+
+  async function encryptMessage(message, answer) {
+    const salt = crypto.getRandomValues(new Uint8Array(SALT_BYTES));
+    const iv = crypto.getRandomValues(new Uint8Array(IV_BYTES));
+    const key = await deriveKey(answer, salt);
+    const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, textEncoder.encode(message));
+    return { s: bytesToBase64Url(salt), i: bytesToBase64Url(iv), c: bytesToBase64Url(new Uint8Array(cipher)) };
+  }
+
+  async function decryptMessage(sealed, answer) {
+    const key = await deriveKey(answer, base64UrlToBytes(sealed.s));
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: base64UrlToBytes(sealed.i) }, key, base64UrlToBytes(sealed.c));
+    return textDecoder.decode(plain);
+  }
+
+  window.SecretMessage = { DIFFICULTY, LEVELS, normalizeAnswer, encodePayload, decodePayload, encryptMessage, decryptMessage, lockWithRandomKey, unlockWithKey };
+
+  const Runner3D = (() => {
+    const W = 400;
+    const H = 500;
+    const FOCAL = 330;
+    const HORIZON = 168;
+    const NEAR = 0.8;
+    const CLIP_EPSILON = 0.01;
+    const FAR = 130;
+    const FOG = 28;
+    const LANES = [-1.7, 0, 1.7];
+    const ROAD_HALF = 2.75;
+    const CAM_BACK = 5.5;
+    const CAM_Y = 2.4;
+    const CAM_FOLLOW = 0.55;
+    const GRAVITY = 24;
+    const JUMP_SPEED = 8.6;
+    const JUMP_BUFFER = 0.15;
+    const LANE_EASE = 14;
+    const PLAYER = { w: 0.9, h: 0.62, d: 0.3, legs: 0.22 };
+    const CHECKPOINTS = 5;
+    const INVULNERABLE = 1.3;
+    const SHAKE_TIME = 0.35;
+    const START_CLEAR = 28;
+    const FINISH_CLEAR = 20;
+    const RESTART_DELAY_MS = 450;
+    const WIN_DELAY_MS = 1100;
+    const STATUS_EVERY = 0.25;
+
+    function palette() {
+      const dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+      return dark ? {
+        skyTop: '#17122a', skyBottom: '#47304a', sun: '#efe3c2', hillFar: '#2f2533', hillNear: '#241b22',
+        ground: '#4a3826', groundAlt: '#423120', road: '#33261b', roadEdge: '#1a120c', dash: '#cbb894',
+        cactus: { front: '#4d6b3a', side: '#3c552d', top: '#64854d' },
+        rock: { front: '#6d5f52', side: '#584b3f', top: '#857565' },
+        post: { front: '#5b4330', side: '#47331f', top: '#6e533c' },
+        env: { front: '#e4d1ad', side: '#c4ab83', top: '#f0e2c6' },
+        fenceA: { front: '#c8362b', side: '#8e1d16', top: '#e0574b' },
+        fenceB: { front: '#e4d1ad', side: '#c4ab83', top: '#f0e2c6' },
+        wax: '#d0372c', waxDark: '#8e1d16', waxLight: '#e86a5f', ink: '#f1e3c8', inkSoft: '#c9b394',
+        panel: 'rgba(36, 28, 21, .9)', shadow: 'rgba(0, 0, 0, .35)', star: 'rgba(255, 245, 220, .8)', dark: true
+      } : {
+        skyTop: '#f2cf96', skyBottom: '#f9ead0', sun: '#f2b04f', hillFar: '#ddb684', hillNear: '#cf9f68',
+        ground: '#e3c28f', groundAlt: '#dab783', road: '#b98f5d', roadEdge: '#7d5733', dash: '#fbf3e2',
+        cactus: { front: '#5d7f45', side: '#4a6a36', top: '#7c9d5d' },
+        rock: { front: '#8d7a68', side: '#75634f', top: '#ab9883' },
+        post: { front: '#7a5634', side: '#5f4126', top: '#94704c' },
+        env: { front: '#f6e7c8', side: '#dcc59c', top: '#fff6e3' },
+        fenceA: { front: '#b3261e', side: '#7f1713', top: '#d9453a' },
+        fenceB: { front: '#fbf3e2', side: '#ddcaa6', top: '#ffffff' },
+        wax: '#b3261e', waxDark: '#7f1713', waxLight: '#e0574b', ink: '#3b2516', inkSoft: '#6b4a33',
+        panel: 'rgba(251, 243, 226, .92)', shadow: 'rgba(59, 37, 22, .25)', star: null, dark: false
+      };
+    }
+
+    function rand(min, max) { return min + Math.random() * (max - min); }
+    function randInt(n) { return Math.floor(Math.random() * n); }
+    function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+    function create(canvas, config, callbacks) {
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let pal = palette();
+      const goalZ = Math.max(1, Math.round(config.seconds * (config.speedMin + config.speedMax) / 2));
+      const checkpointStep = goalZ / CHECKPOINTS;
+      const stars = Array.from({ length: 40 }, () => [Math.random() * W, Math.random() * HORIZON * 0.8, Math.random() * 1.4 + 0.4]);
+
+      let state = 'ready';
+      let raf = 0;
+      let lastTime = 0;
+      let time = 0;
+      let lane = 1;
+      let px = 0;
+      let py = 0;
+      let vy = 0;
+      let pz = 0;
+      let speed = config.speedMin;
+      let lives = config.lives;
+      let invulnerable = 0;
+      let shake = 0;
+      let seals = 0;
+      let checkpoint = 0;
+      let nextRowZ = START_CLEAR;
+      let lastFree = 1;
+      let banner = '';
+      let bannerTime = 0;
+      let jumpBuffer = 0;
+      let crashedAt = 0;
+      let statusTimer = 0;
+      let objects = [];
+      let camX = 0;
+      let camY = CAM_Y;
+      let camZ = -CAM_BACK;
+      let scale = 1;
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const width = Math.max(1, Math.round(rect.width * dpr));
+        canvas.width = width;
+        canvas.height = Math.round(width * H / W);
+        scale = canvas.width / W;
+      }
+
+      function fixedObjects() {
+        const list = [{ kind: 'gate', x: 0, z: goalZ, w: 0, h: 0, d: 0 }];
+        for (let i = 1; i < CHECKPOINTS; i++) list.push({ kind: 'flag', x: 0, z: i * checkpointStep, w: 0, h: 0, d: 0 });
+        return list.filter((o) => o.z > pz);
+      }
+
+      function resetFrom(z) {
+        pz = z;
+        lane = 1;
+        px = LANES[1];
+        py = 0;
+        vy = 0;
+        lives = config.lives;
+        jumpBuffer = 0;
+        objects = fixedObjects();
+        nextRowZ = pz + START_CLEAR;
+        lastFree = 1;
+        for (let dz = 6; dz < START_CLEAR; dz += rand(5, 9)) addDecor(pz + dz);
+        updateCamera();
+      }
+
+      function addDecor(z) {
+        const side = Math.random() < 0.5 ? -1 : 1;
+        objects.push({ kind: 'cactus', decor: true, x: side * rand(4.2, 9), z: z + rand(-2, 2), w: 0.6, h: rand(0.9, 1.6), d: 0.36 });
+        if (Math.random() < 0.5) objects.push({ kind: 'rock', decor: true, x: -side * rand(4.5, 10), z: z + rand(-3, 3), w: rand(0.8, 1.8), h: rand(0.5, 1.4), d: rand(0.8, 1.4) });
+      }
+
+      function addCactus(laneIndex, z) {
+        objects.push({ kind: 'cactus', solid: true, x: LANES[laneIndex], z, w: 0.62, h: rand(0.95, 1.1), d: 0.36 });
+      }
+
+      function addRock(laneIndex, z) {
+        objects.push({ kind: 'rock', solid: true, x: LANES[laneIndex], z, w: 1.1, h: rand(2.1, 2.5), d: 0.9 });
+      }
+
+      function addSeals(laneIndex, z, y) {
+        for (let k = 0; k < 3; k++) objects.push({ kind: 'seal', x: LANES[laneIndex], z: z - 7 + k * 1.6, y, w: 0.6, h: 0.6, d: 0.4 });
+      }
+
+      function addRow(z) {
+        const progress = clamp(z / goalZ, 0, 1);
+        const choices = [lastFree - 1, lastFree, lastFree + 1].filter((l) => l >= 0 && l <= 2);
+        const free = choices[randInt(choices.length)];
+        const others = [0, 1, 2].filter((l) => l !== free);
+        const r = Math.random();
+        if (progress < 0.08 || r < 0.3) {
+          addCactus(randInt(3), z);
+          addSeals(free, z, 0.75);
+        } else if (r < 0.48 && progress > 0.12) {
+          objects.push({ kind: 'fence', solid: true, x: 0, z, w: ROAD_HALF * 2, h: 0.72, d: 0.3 });
+          addSeals(lastFree, z + 7.4, 1.6);
+        } else if (r < 0.7) {
+          addRock(others[0], z);
+          addRock(others[1], z);
+          addSeals(free, z, 0.75);
+          lastFree = free;
+        } else if (r < 0.86) {
+          addCactus(others[0], z);
+          addRock(others[1], z);
+          addSeals(free, z, 0.75);
+          lastFree = free;
+        } else {
+          addCactus(others[0], z);
+          addCactus(others[1], z);
+          addSeals(free, z, 0.75);
+        }
+      }
+
+      function generate() {
+        while (nextRowZ < pz + FAR) {
+          if (nextRowZ < goalZ - FINISH_CLEAR) addRow(nextRowZ);
+          addDecor(nextRowZ);
+          const progress = clamp(nextRowZ / goalZ, 0, 1);
+          nextRowZ += rand(config.gapMin, config.gapMax) * (1 - 0.12 * progress);
+        }
+      }
+
+      function updateCamera() {
+        const s = shake > 0 && !reducedMotion ? shake / SHAKE_TIME : 0;
+        camX = px * CAM_FOLLOW + (s ? rand(-0.12, 0.12) * s : 0);
+        camY = CAM_Y + py * 0.25 + (s ? rand(-0.08, 0.08) * s : 0);
+        camZ = pz - CAM_BACK;
+      }
+
+      function project(x, y, z) {
+        const dz = z - camZ;
+        if (dz < NEAR) return null;
+        const s = FOCAL / dz;
+        return [W / 2 + (x - camX) * s, HORIZON + (camY - y) * s, s];
+      }
+
+      function fill(points, color) {
+        ctx.beginPath();
+        ctx.moveTo(points[0][0], points[0][1]);
+        for (let i = 1; i < points.length; i++) ctx.lineTo(points[i][0], points[i][1]);
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.fill();
+      }
+
+      function groundQuad(x0, x1, z0, z1, color) {
+        const n = Math.max(z0, camZ + NEAR + CLIP_EPSILON);
+        if (z1 <= n) return;
+        fill([project(x0, 0, n), project(x1, 0, n), project(x1, 0, z1), project(x0, 0, z1)], color);
+      }
+
+      function box(x0, x1, y0, y1, z0, z1, colors) {
+        const n = Math.max(z0, camZ + NEAR + CLIP_EPSILON);
+        if (z1 <= n) return null;
+        const p = (x, y, z) => project(x, y, z);
+        if (y1 < camY) fill([p(x0, y1, n), p(x1, y1, n), p(x1, y1, z1), p(x0, y1, z1)], colors.top);
+        if (x0 > camX) fill([p(x0, y0, n), p(x0, y1, n), p(x0, y1, z1), p(x0, y0, z1)], colors.side);
+        if (x1 < camX) fill([p(x1, y0, n), p(x1, y1, n), p(x1, y1, z1), p(x1, y0, z1)], colors.side);
+        const front = [p(x0, y0, n), p(x1, y0, n), p(x1, y1, n), p(x0, y1, n)];
+        fill(front, colors.front);
+        return front;
+      }
+
+      function boxes(list) {
+        list.sort((a, b) => Math.abs((b[0] + b[1]) / 2 - camX) - Math.abs((a[0] + a[1]) / 2 - camX));
+        for (const b of list) box(b[0], b[1], b[2], b[3], b[4], b[5], b[6]);
+      }
+
+      function drawCactus(o) {
+        const c = pal.cactus;
+        const z0 = o.z - 0.18;
+        const z1 = o.z + 0.18;
+        boxes([
+          [o.x - 0.17, o.x + 0.17, 0, o.h, z0, z1, c],
+          [o.x - 0.46, o.x - 0.17, o.h * 0.42, o.h * 0.56, z0 + 0.04, z1 - 0.04, c],
+          [o.x - 0.46, o.x - 0.32, o.h * 0.42, o.h * 0.82, z0 + 0.04, z1 - 0.04, c],
+          [o.x + 0.17, o.x + 0.44, o.h * 0.55, o.h * 0.69, z0 + 0.04, z1 - 0.04, c],
+          [o.x + 0.3, o.x + 0.44, o.h * 0.55, o.h * 0.95, z0 + 0.04, z1 - 0.04, c]
+        ]);
+      }
+
+      function drawRock(o) {
+        box(o.x - o.w / 2, o.x + o.w / 2, 0, o.h, o.z - o.d / 2, o.z + o.d / 2, pal.rock);
+        if (o.h > 1.6) box(o.x - o.w * 0.3, o.x + o.w * 0.25, o.h, o.h + 0.3, o.z - o.d * 0.3, o.z + o.d * 0.3, pal.rock);
+      }
+
+      function drawFence(o) {
+        const parts = [];
+        const n = 7;
+        const step = o.w / n;
+        for (let i = 0; i < n; i++) {
+          const x0 = -o.w / 2 + i * step;
+          parts.push([x0, x0 + step, 0.12, o.h, o.z - o.d / 2, o.z + o.d / 2, i % 2 ? pal.fenceB : pal.fenceA]);
+        }
+        parts.push([-o.w / 2 - 0.1, -o.w / 2 + 0.12, 0, o.h + 0.1, o.z - 0.2, o.z + 0.2, pal.post]);
+        parts.push([o.w / 2 - 0.12, o.w / 2 + 0.1, 0, o.h + 0.1, o.z - 0.2, o.z + 0.2, pal.post]);
+        boxes(parts);
+      }
+
+      function drawSealCoin(o) {
+        if (o.taken) return;
+        const p = project(o.x, o.y + Math.sin(time * 3 + o.z) * 0.08, o.z);
+        if (!p) return;
+        const r = 0.26 * p[2];
+        const squash = 0.35 + 0.65 * Math.abs(Math.cos(time * 3 + o.z * 0.7));
+        ctx.save();
+        ctx.translate(p[0], p[1]);
+        ctx.scale(squash, 1);
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fillStyle = pal.wax;
+        ctx.fill();
+        ctx.lineWidth = Math.max(1, r * 0.18);
+        ctx.strokeStyle = pal.waxDark;
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.62, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = pal.waxLight;
+        ctx.beginPath();
+        ctx.arc(-r * 0.3, -r * 0.3, r * 0.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawGate(o, label) {
+        const h = o.kind === 'gate' ? 3.4 : 2.4;
+        const boxesList = [
+          [-ROAD_HALF - 0.45, -ROAD_HALF - 0.15, 0, h, o.z - 0.15, o.z + 0.15, pal.post],
+          [ROAD_HALF + 0.15, ROAD_HALF + 0.45, 0, h, o.z - 0.15, o.z + 0.15, pal.post]
+        ];
+        boxes(boxesList);
+        if (o.kind === 'gate') {
+          const front = box(-ROAD_HALF - 0.45, ROAD_HALF + 0.45, h - 0.7, h, o.z - 0.12, o.z + 0.12, pal.fenceA);
+          if (front) {
+            const cx = (front[0][0] + front[1][0]) / 2;
+            const cy = (front[0][1] + front[2][1]) / 2;
+            const size = Math.abs(front[0][1] - front[2][1]) * 0.62;
+            if (size > 3) {
+              ctx.fillStyle = '#fff8ef';
+              ctx.font = '700 ' + size.toFixed(1) + 'px Rubik, system-ui, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(label, cx, cy);
+            }
+          }
+        } else {
+          const top = project(ROAD_HALF + 0.3, h, o.z);
+          if (top) {
+            const s = top[2];
+            fill([[top[0], top[1]], [top[0] - 0.9 * s, top[1] + 0.25 * s], [top[0], top[1] + 0.5 * s]], pal.wax);
+          }
+          const topL = project(-ROAD_HALF - 0.3, h, o.z);
+          if (topL) {
+            const s = topL[2];
+            fill([[topL[0], topL[1]], [topL[0] + 0.9 * s, topL[1] + 0.25 * s], [topL[0], topL[1] + 0.5 * s]], pal.wax);
+          }
+        }
+      }
+
+      function drawPlayer() {
+        const shadow = project(px, 0, pz);
+        if (shadow) {
+          const k = 1 / (1 + py * 0.6);
+          ctx.fillStyle = pal.shadow;
+          ctx.beginPath();
+          ctx.ellipse(shadow[0], shadow[1], PLAYER.w * 0.55 * shadow[2] * k, 0.18 * shadow[2] * k, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (invulnerable > 0 && Math.floor(time * 12) % 2 === 0) return;
+        const swing = state === 'running' && py === 0 ? Math.sin(time * 18) * 0.12 : 0;
+        const base = py;
+        const legColors = { front: pal.ink, side: pal.ink, top: pal.ink };
+        boxes([
+          [px - 0.24, px - 0.14, base, base + PLAYER.legs, pz - 0.05 + swing, pz + 0.05 + swing, legColors],
+          [px + 0.14, px + 0.24, base, base + PLAYER.legs, pz - 0.05 - swing, pz + 0.05 - swing, legColors]
+        ]);
+        const y0 = base + PLAYER.legs;
+        const front = box(px - PLAYER.w / 2, px + PLAYER.w / 2, y0, y0 + PLAYER.h, pz - PLAYER.d / 2, pz + PLAYER.d / 2, pal.env);
+        if (!front) return;
+        const [bl, br, tr, tl] = front;
+        const cx = (bl[0] + br[0]) / 2;
+        const cy = tl[1] + (bl[1] - tl[1]) * 0.55;
+        ctx.strokeStyle = pal.dark ? '#8a6c47' : '#b8935f';
+        ctx.lineWidth = Math.max(1, (br[0] - bl[0]) * 0.03);
+        ctx.beginPath();
+        ctx.moveTo(tl[0], tl[1]);
+        ctx.lineTo(cx, cy);
+        ctx.lineTo(tr[0], tr[1]);
+        ctx.stroke();
+        const r = (br[0] - bl[0]) * 0.14;
+        ctx.fillStyle = pal.wax;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = pal.waxLight;
+        ctx.beginPath();
+        ctx.arc(cx - r * 0.35, cy - r * 0.35, r * 0.28, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawWorld() {
+        const sky = ctx.createLinearGradient(0, 0, 0, HORIZON);
+        sky.addColorStop(0, pal.skyTop);
+        sky.addColorStop(1, pal.skyBottom);
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, HORIZON + 1);
+        if (pal.star) {
+          ctx.fillStyle = pal.star;
+          for (const s of stars) ctx.fillRect(s[0], s[1], s[2], s[2]);
+        }
+        ctx.fillStyle = pal.sun;
+        ctx.beginPath();
+        ctx.arc(W * 0.74 - camX * 3, HORIZON * 0.42, 26, 0, Math.PI * 2);
+        ctx.fill();
+        drawHills(pal.hillFar, 34, 0.012, 6, 0.6);
+        drawHills(pal.hillNear, 20, 0.021, 14, 1.4);
+        ctx.fillStyle = pal.ground;
+        ctx.fillRect(0, HORIZON, W, H - HORIZON);
+        const band = 8;
+        for (let z = Math.floor((camZ + NEAR) / band) * band; z < camZ + FAR; z += band * 2) {
+          groundQuad(-80, 80, z, z + band, pal.groundAlt);
+        }
+        groundQuad(-ROAD_HALF - 0.25, ROAD_HALF + 0.25, camZ + NEAR, camZ + FAR, pal.roadEdge);
+        groundQuad(-ROAD_HALF, ROAD_HALF, camZ + NEAR, camZ + FAR, pal.road);
+        const dash = 6;
+        for (let z = Math.floor((camZ + NEAR) / dash) * dash; z < camZ + FAR * 0.8; z += dash) {
+          groundQuad(-0.91, -0.79, z, z + 2.6, pal.dash);
+          groundQuad(0.79, 0.91, z, z + 2.6, pal.dash);
+        }
+        const fog = ctx.createLinearGradient(0, HORIZON - 6, 0, HORIZON + 40);
+        fog.addColorStop(0, pal.skyBottom);
+        fog.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = fog;
+        ctx.fillRect(0, HORIZON - 6, W, 46);
+      }
+
+      function drawHills(color, height, freq, shift, parallax) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, HORIZON + 1);
+        for (let x = 0; x <= W; x += 10) {
+          const t = (x + camX * parallax * 10) * freq;
+          ctx.lineTo(x, HORIZON - shift - height * (0.5 + 0.3 * Math.sin(t) + 0.2 * Math.sin(t * 2.7 + 1)));
+        }
+        ctx.lineTo(W, HORIZON + 1);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawObjects() {
+        const list = objects.filter((o) => o.z + 1 > camZ + NEAR && o.z - camZ < FAR);
+        list.push({ kind: 'player', z: pz });
+        list.sort((a, b) => b.z - a.z);
+        for (const o of list) {
+          ctx.globalAlpha = clamp((FAR - (o.z - camZ)) / FOG, 0, 1);
+          if (o.kind === 'player') { ctx.globalAlpha = 1; drawPlayer(); }
+          else if (o.kind === 'cactus') drawCactus(o);
+          else if (o.kind === 'rock') drawRock(o);
+          else if (o.kind === 'fence') drawFence(o);
+          else if (o.kind === 'seal') drawSealCoin(o);
+          else if (o.kind === 'gate' || o.kind === 'flag') drawGate(o, 'ФИНАЛ');
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function roundRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function heart(x, y, size, color) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(x, y + size * 0.3);
+        ctx.bezierCurveTo(x, y, x - size * 0.5, y, x - size * 0.5, y + size * 0.3);
+        ctx.bezierCurveTo(x - size * 0.5, y + size * 0.6, x, y + size * 0.75, x, y + size);
+        ctx.bezierCurveTo(x, y + size * 0.75, x + size * 0.5, y + size * 0.6, x + size * 0.5, y + size * 0.3);
+        ctx.bezierCurveTo(x + size * 0.5, y, x, y, x, y + size * 0.3);
+        ctx.fill();
+      }
+
+      function drawHud() {
+        const progress = clamp(pz / goalZ, 0, 1);
+        ctx.fillStyle = pal.panel;
+        roundRect(12, 10, W - 24, 12, 6);
+        ctx.fill();
+        ctx.fillStyle = pal.wax;
+        roundRect(12, 10, Math.max(12, (W - 24) * progress), 12, 6);
+        ctx.fill();
+        ctx.fillStyle = pal.inkSoft;
+        for (let i = 1; i < CHECKPOINTS; i++) ctx.fillRect(12 + (W - 24) * i / CHECKPOINTS - 1, 8, 2, 16);
+        for (let i = 0; i < config.lives; i++) heart(26 + i * 22, 32, 16, i < lives ? pal.wax : pal.shadow);
+        ctx.fillStyle = pal.panel;
+        roundRect(W - 86, 30, 74, 24, 12);
+        ctx.fill();
+        ctx.fillStyle = pal.wax;
+        ctx.beginPath();
+        ctx.arc(W - 72, 42, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = pal.ink;
+        ctx.font = '700 15px Rubik, system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(seals), W - 58, 43);
+        if (bannerTime > 0) panel([banner], 112, 0.8);
+      }
+
+      function panel(lines, y, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha === undefined ? 1 : alpha;
+        const lineHeight = 30;
+        const h = lines.length * lineHeight + 24;
+        ctx.fillStyle = pal.panel;
+        roundRect(28, y - h / 2, W - 56, h, 16);
+        ctx.fill();
+        ctx.fillStyle = pal.ink;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        lines.forEach((line, i) => {
+          ctx.font = (i === 0 ? '700 22px' : '500 16px') + ' Rubik, system-ui, sans-serif';
+          ctx.fillText(line, W / 2, y - h / 2 + 12 + lineHeight * i + lineHeight / 2);
+        });
+        ctx.restore();
+      }
+
+      function drawOverlay() {
+        if (state === 'ready') {
+          const minutes = Math.round(config.seconds / 60);
+          panel(['Докосни, за да тръгнеш', 'Път: около ' + minutes + ' мин', '◀ плъзни ▶ · докосни = скок'], 250);
+        } else if (state === 'paused') {
+          panel(['Пауза', 'Докосни, за да продължиш'], 250);
+        } else if (state === 'crashed') {
+          panel(['Ох! Докосни за нов опит', checkpoint > 0 ? 'Продължаваш от контролна точка ' + checkpoint : 'Започваш отначало'], 250);
+        } else if (state === 'won') {
+          panel(['Браво! Стигна до печата 🎉'], 250);
+        }
+      }
+
+      function draw() {
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        updateCamera();
+        drawWorld();
+        drawObjects();
+        drawHud();
+        drawOverlay();
+      }
+
+      function reportStatus() {
+        if (callbacks.onStatus) callbacks.onStatus({ progress: clamp(pz / goalZ, 0, 1), lives, seals, checkpoint, state });
+      }
+
+      function hit() {
+        lives -= 1;
+        invulnerable = INVULNERABLE;
+        shake = SHAKE_TIME;
+        if (navigator.vibrate) { try { navigator.vibrate(60); } catch (e) { /* ignore */ } }
+        if (lives <= 0) {
+          state = 'crashed';
+          crashedAt = performance.now();
+        } else {
+          banner = 'Ох! Остават ' + lives + (lives === 1 ? ' живот' : ' живота');
+          bannerTime = 1.2;
+        }
+        reportStatus();
+      }
+
+      function update(dt) {
+        time += dt;
+        bannerTime = Math.max(0, bannerTime - dt);
+        shake = Math.max(0, shake - dt);
+        if (state !== 'running') return;
+        const progress = clamp(pz / goalZ, 0, 1);
+        speed = config.speedMin + (config.speedMax - config.speedMin) * progress;
+        pz += speed * dt;
+        px += (LANES[lane] - px) * Math.min(1, dt * LANE_EASE);
+        vy -= GRAVITY * dt;
+        py += vy * dt;
+        if (py <= 0) {
+          py = 0;
+          vy = 0;
+          if (jumpBuffer > 0) { jumpBuffer = 0; vy = JUMP_SPEED; }
+        }
+        jumpBuffer = Math.max(0, jumpBuffer - dt);
+        invulnerable = Math.max(0, invulnerable - dt);
+        generate();
+        for (const o of objects) {
+          if (o.kind === 'seal') {
+            if (!o.taken && Math.abs(o.z - pz) < 0.6 && Math.abs(o.x - px) < 0.7 && Math.abs(o.y - (py + 0.6)) < 0.9) {
+              o.taken = true;
+              seals += 1;
+            }
+            continue;
+          }
+          if (!o.solid || o.hit) continue;
+          if (Math.abs(o.z - pz) > o.d / 2 + PLAYER.d / 2) continue;
+          if (Math.abs(o.x - px) > o.w / 2 + PLAYER.w / 2 - 0.15) continue;
+          if (py >= o.h - 0.05) continue;
+          o.hit = true;
+          if (invulnerable <= 0) hit();
+        }
+        objects = objects.filter((o) => o.z > camZ - 2);
+        const reached = Math.floor(pz / checkpointStep);
+        if (reached > checkpoint && reached < CHECKPOINTS) {
+          checkpoint = reached;
+          banner = 'Контролна точка ' + checkpoint + ' ✓';
+          bannerTime = 1.6;
+          reportStatus();
+        }
+        if (pz >= goalZ) {
+          state = 'won';
+          reportStatus();
+          setTimeout(() => { if (callbacks.onWin) callbacks.onWin(); }, reducedMotion ? 300 : WIN_DELAY_MS);
+        }
+        statusTimer += dt;
+        if (statusTimer >= STATUS_EVERY) { statusTimer = 0; reportStatus(); }
+      }
+
+      function frame(now) {
+        raf = requestAnimationFrame(frame);
+        const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0;
+        lastTime = now;
+        update(dt);
+        draw();
+      }
+
+      function begin() {
+        if (state === 'ready' || state === 'paused') { state = 'running'; reportStatus(); return true; }
+        if (state === 'crashed') {
+          if (performance.now() - crashedAt < RESTART_DELAY_MS) return true;
+          resetFrom(checkpoint * checkpointStep);
+          invulnerable = 1;
+          state = 'running';
+          reportStatus();
+          return true;
+        }
+        return state !== 'running';
+      }
+
+      const api = {
+        jump() {
+          if (begin()) return;
+          if (py === 0) vy = JUMP_SPEED;
+          else jumpBuffer = JUMP_BUFFER;
+        },
+        left() { if (begin()) return; lane = Math.max(0, lane - 1); },
+        right() { if (begin()) return; lane = Math.min(2, lane + 1); },
+        pause() { if (state === 'running') { state = 'paused'; reportStatus(); } },
+        resize() { resize(); draw(); },
+        refreshPalette() { pal = palette(); },
+        destroy() { cancelAnimationFrame(raf); raf = 0; },
+        get state() { return state; }
+      };
+
+      resize();
+      resetFrom(0);
+      reportStatus();
+      raf = requestAnimationFrame(frame);
+      return api;
+    }
+
+    return { create };
+  })();
+
+  const $ = (id) => document.getElementById(id);
+  const reducedMotionQuery = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  const views = { create: $('view-create'), unlock: $('view-unlock'), error: $('view-error') };
+  const stage = $('stage');
+  let currentGame = null;
+  let currentPayload = null;
+  let wrongAnswers = 0;
+  let lastRiddleIndex = -1;
+  let toastTimer = 0;
+
+  const GAME_INFO = {
+    run: {
+      title: 'Мини 3D пистата',
+      text: 'Тичай до финала. Кактусите се прескачат, скалите се заобикалят, а оградите — само със скок.',
+      help: (d) => 'Получателят тича по 3D писта около ' + Math.round(DIFFICULTY[d].seconds / 60) + ' мин, за да стигне до печата.'
+    },
+    tilt: {
+      title: 'Наклони телефона',
+      text: 'Накланяй телефона, за да търкулнеш восъчната капка в дупката. Задръж я там за миг.',
+      help: (d) => 'Получателят накланя телефона, за да вкара восъчна капка в ' + LEVELS.tilt[d] + ' дупки.'
+    },
+    shake: {
+      title: 'Разклати телефона',
+      text: 'Разтръсквай телефона енергично, докато печатът се пропука. Ако спреш, восъкът пак се втвърдява!',
+      help: (d) => 'Получателят разтръсква телефона ' + LEVELS.shake[d] + ' пъти, за да се пропука печатът.'
+    },
+    hold: {
+      title: 'Затопли восъка',
+      text: '',
+      help: (d) => 'Получателят задържа ' + (LEVELS.hold[d].fingers === 2 ? 'два пръста' : 'пръст') + ' върху печата ' + LEVELS.hold[d].seconds + ' секунди.'
+    },
+    sing: {
+      title: 'Изпей на печата',
+      text: 'Пей или тананикай мелодия — печатът се топи само от глас с тон, не от шум или говор шепнешком.',
+      help: (d) => 'Получателят пее или тананика ' + LEVELS.sing[d] + ' секунди в микрофона.'
+    },
+    r: {
+      title: 'Реши гатанката',
+      text: '',
+      help: () => 'Получателят решава гатанка. Посланието е шифровано с отговора — без него не може да се прочете дори от кода.'
+    }
+  };
+
+  const Sensors = (() => {
+    const NOTE_NAMES = ['До', 'До♯', 'Ре', 'Ре♯', 'Ми', 'Фа', 'Фа♯', 'Сол', 'Сол♯', 'Ла', 'Ла♯', 'Си'];
+    const SENSOR_WAIT_MS = 1800;
+    const SHAKE_THRESHOLD = 11;
+    const SHAKE_GAP_MS = 170;
+    const SHAKE_DECAY = 0.8;
+    const TILT = { size: 300, ball: 14, hole: 24, accel: 950, friction: 1.6, bounce: 0.45, maxDeg: 28, settle: 0.5 };
+    const SING = { minRms: 0.012, clarity: 0.8, minHz: 80, maxHz: 1000, fft: 2048 };
+
+    function ui() {
+      const fillEl = $('sensor-fill');
+      const meter = $('sensor-meter');
+      return {
+        progress(fraction, text) {
+          const f = Math.max(0, Math.min(1, fraction));
+          fillEl.style.transform = 'scaleX(' + f.toFixed(3) + ')';
+          meter.setAttribute('aria-valuenow', String(Math.round(f * 100)));
+          if (text !== undefined) $('sensor-status').textContent = text;
+        },
+        error(text) { $('sensor-error').textContent = text || ''; },
+        startButton(label, visible) { const b = $('sensor-start'); b.textContent = label; b.hidden = !visible; },
+        fallbackButton(label, handler) {
+          const b = $('sensor-fallback');
+          b.hidden = !label;
+          b.textContent = label || '';
+          b.onclick = handler || null;
+        }
+      };
+    }
+
+    async function permit(EventType) {
+      if (!EventType) return false;
+      if (typeof EventType.requestPermission === 'function') {
+        try { return (await EventType.requestPermission()) === 'granted'; } catch (e) { return false; }
+      }
+      return true;
+    }
+
+    function screenAngle() {
+      if (screen.orientation && typeof screen.orientation.angle === 'number') return screen.orientation.angle;
+      return typeof window.orientation === 'number' ? window.orientation : 0;
+    }
+
+    function axes(beta, gamma) {
+      const angle = ((screenAngle() % 360) + 360) % 360;
+      if (angle === 90) return [beta, -gamma];
+      if (angle === 270) return [-beta, gamma];
+      if (angle === 180) return [-gamma, -beta];
+      return [gamma, beta];
+    }
+
+    function fmt(n) { return n.toFixed(1).replace('.', ','); }
+
+    function tilt(level, view, onWin) {
+      const canvas = $('tilt-canvas');
+      canvas.hidden = false;
+      const ctx = canvas.getContext('2d');
+      const S = TILT.size;
+      let found = 0;
+      let ball = { x: S / 2, y: S / 2, vx: 0, vy: 0 };
+      let hole = placeHole();
+      let settle = 0;
+      let ax = 0;
+      let ay = 0;
+      let baseline = null;
+      let gotSensor = false;
+      let touch = null;
+      let keys = { x: 0, y: 0 };
+      let mode = 'idle';
+      let raf = 0;
+      let last = 0;
+      let waitTimer = 0;
+      let done = false;
+
+      function size() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.round(rect.width * dpr));
+        canvas.height = canvas.width;
+      }
+
+      function placeHole() {
+        let h;
+        do {
+          h = { x: TILT.hole + 10 + Math.random() * (S - 2 * TILT.hole - 20), y: TILT.hole + 10 + Math.random() * (S - 2 * TILT.hole - 20) };
+        } while (Math.hypot(h.x - ball.x, h.y - ball.y) < S * 0.4);
+        return h;
+      }
+
+      function onOrientation(e) {
+        if (e.beta === null || e.gamma === null || e.beta === undefined) return;
+        gotSensor = true;
+        const [x, y] = axes(e.beta, e.gamma);
+        if (!baseline) baseline = [x, y];
+        ax = Math.max(-1, Math.min(1, (x - baseline[0]) / TILT.maxDeg));
+        ay = Math.max(-1, Math.min(1, (y - baseline[1]) / TILT.maxDeg));
+      }
+
+      function toLocal(e) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: (e.clientX - rect.left) / rect.width * S, y: (e.clientY - rect.top) / rect.height * S };
+      }
+      function onDown(e) { if (mode !== 'touch') return; e.preventDefault(); touch = toLocal(e); try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } }
+      function onMove(e) { if (touch) touch = toLocal(e); }
+      function onUp() { touch = null; }
+      function onKey(e) {
+        if (done) return;
+        const down = e.type === 'keydown';
+        const map = { ArrowLeft: ['x', -1], ArrowRight: ['x', 1], ArrowUp: ['y', -1], ArrowDown: ['y', 1] };
+        const m = map[e.key];
+        if (!m) return;
+        e.preventDefault();
+        if (mode === 'idle') useTouch('');
+        keys[m[0]] = down ? m[1] : 0;
+      }
+
+      function useTouch(message) {
+        mode = 'touch';
+        view.error(message);
+        view.startButton('', false);
+        view.fallbackButton('', null);
+        view.progress(found / level, 'Плъзгай с пръст (или стрелки), за да буташ капката. Дупки: ' + found + ' / ' + level);
+      }
+
+      async function start() {
+        view.error('');
+        const ok = await permit(window.DeviceOrientationEvent);
+        if (!ok) { useTouch('Нямам достъп до сензора за наклон. Играй с пръст.'); return; }
+        window.addEventListener('deviceorientation', onOrientation);
+        mode = 'sensor';
+        baseline = null;
+        view.startButton('', false);
+        view.fallbackButton('Нямам сензор — ще играя с пръст', () => useTouch(''));
+        view.progress(found / level, 'Наклони телефона. Дупки: ' + found + ' / ' + level);
+        waitTimer = setTimeout(() => { if (!gotSensor && mode === 'sensor') useTouch('Този браузър не дава данни от сензора. Играй с пръст.'); }, SENSOR_WAIT_MS);
+      }
+
+      function update(dt) {
+        let fx = 0;
+        let fy = 0;
+        if (mode === 'sensor') { fx = ax; fy = ay; }
+        if (mode === 'touch' && touch) {
+          fx = Math.max(-1, Math.min(1, (touch.x - ball.x) / (S * 0.25)));
+          fy = Math.max(-1, Math.min(1, (touch.y - ball.y) / (S * 0.25)));
+        }
+        if (keys.x || keys.y) { fx = keys.x; fy = keys.y; }
+        ball.vx += fx * TILT.accel * dt;
+        ball.vy += fy * TILT.accel * dt;
+        const drag = Math.max(0, 1 - TILT.friction * dt);
+        ball.vx *= drag;
+        ball.vy *= drag;
+        ball.x += ball.vx * dt;
+        ball.y += ball.vy * dt;
+        const r = TILT.ball;
+        if (ball.x < r) { ball.x = r; ball.vx = -ball.vx * TILT.bounce; }
+        if (ball.x > S - r) { ball.x = S - r; ball.vx = -ball.vx * TILT.bounce; }
+        if (ball.y < r) { ball.y = r; ball.vy = -ball.vy * TILT.bounce; }
+        if (ball.y > S - r) { ball.y = S - r; ball.vy = -ball.vy * TILT.bounce; }
+        const d = Math.hypot(ball.x - hole.x, ball.y - hole.y);
+        if (d < TILT.hole - r * 0.3) {
+          ball.vx += (hole.x - ball.x) * 6 * dt;
+          ball.vy += (hole.y - ball.y) * 6 * dt;
+          settle += dt;
+          if (settle >= TILT.settle) {
+            found += 1;
+            settle = 0;
+            retrigger(stage, 'jiggle');
+            if (navigator.vibrate) { try { navigator.vibrate(40); } catch (e) { /* ignore */ } }
+            if (found >= level) {
+              done = true;
+              view.progress(1, 'Готово! Всички дупки са запълнени.');
+              setTimeout(onWin, 500);
+              return;
+            }
+            hole = placeHole();
+            view.progress(found / level, 'Браво! Дупки: ' + found + ' / ' + level);
+          }
+        } else {
+          settle = Math.max(0, settle - dt);
+        }
+      }
+
+      function draw() {
+        const k = canvas.width / S;
+        ctx.setTransform(k, 0, 0, k, 0, 0);
+        const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+        ctx.fillStyle = dark ? '#3a2c20' : '#e8cfa3';
+        ctx.fillRect(0, 0, S, S);
+        ctx.strokeStyle = dark ? 'rgba(255,230,190,.06)' : 'rgba(90,56,26,.08)';
+        ctx.lineWidth = 1;
+        for (let i = 20; i < S; i += 20) {
+          ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, S); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(S, i); ctx.stroke();
+        }
+        const pulse = 1 + Math.sin(performance.now() / 250) * 0.05;
+        ctx.fillStyle = dark ? '#120c08' : '#4a2f1b';
+        ctx.beginPath(); ctx.arc(hole.x, hole.y, TILT.hole * pulse, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#b3261e';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(hole.x, hole.y, TILT.hole + 5, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (settle / TILT.settle)); ctx.stroke();
+        ctx.fillStyle = 'rgba(0,0,0,.25)';
+        ctx.beginPath(); ctx.ellipse(ball.x + 3, ball.y + 5, TILT.ball, TILT.ball * 0.8, 0, 0, Math.PI * 2); ctx.fill();
+        const g = ctx.createRadialGradient(ball.x - 5, ball.y - 5, 2, ball.x, ball.y, TILT.ball);
+        g.addColorStop(0, '#e86a5f');
+        g.addColorStop(0.6, '#b3261e');
+        g.addColorStop(1, '#7f1713');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(ball.x, ball.y, TILT.ball, 0, Math.PI * 2); ctx.fill();
+      }
+
+      function frame(now) {
+        raf = requestAnimationFrame(frame);
+        const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+        last = now;
+        if (!done && mode !== 'idle') update(dt);
+        draw();
+      }
+
+      size();
+      canvas.addEventListener('pointerdown', onDown);
+      canvas.addEventListener('pointermove', onMove);
+      canvas.addEventListener('pointerup', onUp);
+      canvas.addEventListener('pointercancel', onUp);
+      window.addEventListener('keydown', onKey);
+      window.addEventListener('keyup', onKey);
+      window.addEventListener('resize', size);
+      view.startButton('Започни', true);
+      view.progress(0, 'Дупки: 0 / ' + level);
+      raf = requestAnimationFrame(frame);
+
+      return {
+        start,
+        destroy() {
+          cancelAnimationFrame(raf);
+          clearTimeout(waitTimer);
+          window.removeEventListener('deviceorientation', onOrientation);
+          canvas.removeEventListener('pointerdown', onDown);
+          canvas.removeEventListener('pointermove', onMove);
+          canvas.removeEventListener('pointerup', onUp);
+          canvas.removeEventListener('pointercancel', onUp);
+          window.removeEventListener('keydown', onKey);
+          window.removeEventListener('keyup', onKey);
+          window.removeEventListener('resize', size);
+          canvas.hidden = true;
+        }
+      };
+    }
+
+    function shake(level, view, onWin) {
+      const ring = $('wax-ring');
+      const button = $('wax-btn');
+      let count = 0;
+      let lastShake = 0;
+      let gotSensor = false;
+      let mode = 'idle';
+      let raf = 0;
+      let last = 0;
+      let waitTimer = 0;
+      let done = false;
+
+      function bump() {
+        if (done) return;
+        lastShake = performance.now();
+        count = Math.min(level, Math.floor(count) + 1);
+        retrigger(stage, 'jiggle');
+        if (count >= level) {
+          done = true;
+          view.progress(1, 'Печатът се пропука!');
+          setTimeout(onWin, 400);
+          return;
+        }
+        report();
+      }
+
+      function report() {
+        const n = Math.floor(count);
+        view.progress(count / level, (mode === 'tap' ? 'Тупкай бързо! ' : 'Разклащания: ') + n + ' / ' + level);
+        ring.style.setProperty('--p', String(count / level));
+      }
+
+      function onMotion(e) {
+        let magnitude = null;
+        const a = e.acceleration;
+        if (a && a.x !== null && a.x !== undefined) {
+          magnitude = Math.hypot(a.x, a.y || 0, a.z || 0);
+        } else if (e.accelerationIncludingGravity && e.accelerationIncludingGravity.x !== null) {
+          const g = e.accelerationIncludingGravity;
+          magnitude = Math.abs(Math.hypot(g.x, g.y || 0, g.z || 0) - 9.81);
+        }
+        if (magnitude === null) return;
+        gotSensor = true;
+        const now = performance.now();
+        if (magnitude > SHAKE_THRESHOLD && now - lastShake > SHAKE_GAP_MS) bump();
+      }
+
+      function useTap(message) {
+        mode = 'tap';
+        window.removeEventListener('devicemotion', onMotion);
+        ring.hidden = false;
+        button.textContent = 'Тупни!';
+        view.error(message);
+        view.startButton('', false);
+        view.fallbackButton('', null);
+        report();
+      }
+
+      function onTap(e) { e.preventDefault(); if (mode === 'tap') bump(); }
+      function onTapKey(e) { if (e.detail === 0 && mode === 'tap') bump(); }
+
+      async function start() {
+        view.error('');
+        const ok = await permit(window.DeviceMotionEvent);
+        if (!ok) { useTap('Нямам достъп до сензора за движение. Тупкай бързо по печата.'); return; }
+        window.addEventListener('devicemotion', onMotion);
+        mode = 'sensor';
+        view.startButton('', false);
+        view.fallbackButton('Нямам сензор — ще тупкам по екрана', () => useTap(''));
+        report();
+        waitTimer = setTimeout(() => { if (!gotSensor && mode === 'sensor') useTap('Този браузър не дава данни от сензора. Тупкай бързо по печата.'); }, SENSOR_WAIT_MS);
+      }
+
+      function frame(now) {
+        raf = requestAnimationFrame(frame);
+        const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+        last = now;
+        if (!done && mode !== 'idle' && count > 0 && now - lastShake > 1000) {
+          count = Math.max(0, count - SHAKE_DECAY * dt * (mode === 'tap' ? 3 : 1));
+          report();
+        }
+      }
+
+      button.addEventListener('pointerdown', onTap);
+      button.addEventListener('click', onTapKey);
+      view.startButton('Започни', true);
+      view.progress(0, 'Разклащания: 0 / ' + level);
+      raf = requestAnimationFrame(frame);
+
+      return {
+        start,
+        destroy() {
+          cancelAnimationFrame(raf);
+          clearTimeout(waitTimer);
+          window.removeEventListener('devicemotion', onMotion);
+          button.removeEventListener('pointerdown', onTap);
+          button.removeEventListener('click', onTapKey);
+          ring.hidden = true;
+          ring.style.setProperty('--p', '0');
+        }
+      };
+    }
+
+    function hold(level, view, onWin) {
+      const ring = $('wax-ring');
+      const button = $('wax-btn');
+      const fingers = level.fingers === 2 && (navigator.maxTouchPoints || 0) > 1 ? 2 : 1;
+      const pointers = new Set();
+      let keyHeld = false;
+      let progress = 0;
+      let raf = 0;
+      let last = 0;
+      let done = false;
+
+      ring.hidden = false;
+      button.textContent = fingers === 2 ? 'Задръж с 2 пръста' : 'Задръж';
+      $('sensor-text').textContent = fingers === 2
+        ? 'Сложи два пръста върху печата и ги задръж ' + level.seconds + ' секунди, докато восъкът омекне. Ако ги вдигнеш, восъкът изстива.'
+        : 'Задръж пръст върху печата ' + level.seconds + ' секунди, докато восъкът омекне. Ако го вдигнеш, восъкът изстива.';
+
+      function down(e) { e.preventDefault(); pointers.add(e.pointerId); try { button.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } }
+      function up(e) { pointers.delete(e.pointerId); }
+      function key(e) {
+        if (e.key !== ' ' && e.key !== 'Enter') return;
+        e.preventDefault();
+        keyHeld = e.type === 'keydown';
+      }
+      function block(e) { e.preventDefault(); }
+
+      function frame(now) {
+        raf = requestAnimationFrame(frame);
+        const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+        last = now;
+        if (done) return;
+        const active = pointers.size + (keyHeld ? 1 : 0) >= fingers;
+        button.classList.toggle('active', active);
+        if (active) progress += dt / level.seconds;
+        else progress = Math.max(0, progress - 2 * dt / level.seconds);
+        ring.style.setProperty('--p', String(Math.min(1, progress)));
+        const left = Math.max(0, level.seconds * (1 - progress));
+        let text = active ? 'Восъкът омеква… още ' + fmt(left) + ' сек' : (progress > 0 ? 'Восъкът изстива! Задръж пак.' : 'Задръж печата.');
+        if (!active && fingers === 2 && pointers.size === 1) text = 'Нужни са два пръста едновременно.';
+        view.progress(progress, text);
+        if (progress >= 1) {
+          done = true;
+          view.progress(1, 'Восъкът омекна!');
+          setTimeout(onWin, 300);
+        }
+      }
+
+      button.addEventListener('pointerdown', down);
+      button.addEventListener('pointerup', up);
+      button.addEventListener('pointercancel', up);
+      button.addEventListener('lostpointercapture', up);
+      button.addEventListener('keydown', key);
+      button.addEventListener('keyup', key);
+      button.addEventListener('contextmenu', block);
+      view.startButton('', false);
+      view.progress(0, 'Задръж печата.');
+      raf = requestAnimationFrame(frame);
+
+      return {
+        start() {},
+        destroy() {
+          cancelAnimationFrame(raf);
+          button.removeEventListener('pointerdown', down);
+          button.removeEventListener('pointerup', up);
+          button.removeEventListener('pointercancel', up);
+          button.removeEventListener('lostpointercapture', up);
+          button.removeEventListener('keydown', key);
+          button.removeEventListener('keyup', key);
+          button.removeEventListener('contextmenu', block);
+          button.classList.remove('active');
+          ring.hidden = true;
+          ring.style.setProperty('--p', '0');
+        }
+      };
+    }
+
+    function detectPitch(buf, sampleRate) {
+      const n = buf.length;
+      let energy = 0;
+      for (let i = 0; i < n; i++) energy += buf[i] * buf[i];
+      const rms = Math.sqrt(energy / n);
+      if (rms < SING.minRms) return { rms, hz: 0 };
+      const minLag = Math.floor(sampleRate / SING.maxHz);
+      const maxLag = Math.min(n - 64, Math.floor(sampleRate / SING.minHz));
+      let e1 = energy;
+      let e2 = energy;
+      for (let i = 0; i < minLag; i++) { e1 -= buf[n - 1 - i] * buf[n - 1 - i]; e2 -= buf[i] * buf[i]; }
+      let best = 0;
+      let bestLag = 0;
+      for (let lag = minLag; lag <= maxLag; lag++) {
+        let sum = 0;
+        for (let i = 0; i < n - lag; i++) sum += buf[i] * buf[i + lag];
+        const norm = Math.sqrt(Math.max(e1 * e2, 1e-12));
+        const r = sum / norm;
+        if (r > best) { best = r; bestLag = lag; }
+        e1 -= buf[n - 1 - lag] * buf[n - 1 - lag];
+        e2 -= buf[lag] * buf[lag];
+      }
+      if (best < SING.clarity || !bestLag) return { rms, hz: 0 };
+      return { rms, hz: sampleRate / bestLag };
+    }
+
+    function noteName(hz) {
+      const midi = Math.round(69 + 12 * Math.log2(hz / 440));
+      return NOTE_NAMES[((midi % 12) + 12) % 12];
+    }
+
+    function sing(level, view, onWin, difficulty) {
+      const note = $('sing-note');
+      let stream = null;
+      let audio = null;
+      let analyser = null;
+      let buf = null;
+      let sung = 0;
+      let raf = 0;
+      let last = 0;
+      let skip = false;
+      let done = false;
+      let fallback = null;
+
+      note.hidden = false;
+      note.textContent = '♪';
+
+      async function start() {
+        view.error('');
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { offerFallback('Този браузър не дава достъп до микрофона. Отвори линка в Chrome или Safari или задръж печата вместо това.'); return; }
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) { offerFallback('Този браузър не може да слуша звук.'); return; }
+        try {
+          audio = new AudioCtx();
+          stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+          if (audio.state === 'suspended') await audio.resume();
+        } catch (e) {
+          offerFallback('Нямам достъп до микрофона. Разреши го и опитай пак, или задръж печата вместо това.');
+          return;
+        }
+        const source = audio.createMediaStreamSource(stream);
+        analyser = audio.createAnalyser();
+        analyser.fftSize = SING.fft;
+        source.connect(analyser);
+        buf = new Float32Array(analyser.fftSize);
+        view.startButton('', false);
+        view.fallbackButton('', null);
+        view.progress(0, 'Пей! Изпято: 0 от ' + level + ' сек');
+        raf = requestAnimationFrame(frame);
+      }
+
+      function offerFallback(message) {
+        stopAudio();
+        view.error(message);
+        view.startButton('Опитай пак', true);
+        view.fallbackButton('Задръж печата вместо това', () => {
+          stopAudio();
+          note.hidden = true;
+          view.error('');
+          view.fallbackButton('', null);
+          $('sensor-title').textContent = GAME_INFO.hold.title;
+          fallback = hold(LEVELS.hold[difficulty], view, onWin);
+        });
+      }
+
+      function frame(now) {
+        raf = requestAnimationFrame(frame);
+        const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+        last = now;
+        if (done || !analyser) return;
+        skip = !skip;
+        if (skip) { if (note.dataset.on === '1') sung += dt; return; }
+        analyser.getFloatTimeDomainData(buf);
+        const p = detectPitch(buf, audio.sampleRate);
+        const voiced = p.hz > 0;
+        note.dataset.on = voiced ? '1' : '0';
+        if (voiced) {
+          sung += dt;
+          note.textContent = '♪ ' + noteName(p.hz);
+        } else {
+          note.textContent = p.rms >= SING.minRms ? '…' : '♪';
+        }
+        view.progress(sung / level, voiced ? 'Чудесно! Изпято: ' + fmt(Math.min(sung, level)) + ' от ' + level + ' сек' : 'Пей по-силно и с тон. Изпято: ' + fmt(Math.min(sung, level)) + ' от ' + level + ' сек');
+        if (sung >= level) {
+          done = true;
+          note.textContent = '🎶';
+          view.progress(1, 'Восъкът се стопи от песента!');
+          stopAudio();
+          setTimeout(onWin, 400);
+        }
+      }
+
+      function stopAudio() {
+        cancelAnimationFrame(raf);
+        if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
+        if (audio) { try { audio.close(); } catch (e) { /* ignore */ } audio = null; }
+        analyser = null;
+      }
+
+      view.startButton('🎤 Разреши микрофона и започни', true);
+      view.progress(0, 'Изпято: 0 от ' + level + ' сек');
+
+      return {
+        start,
+        destroy() {
+          stopAudio();
+          if (fallback) fallback.destroy();
+          note.hidden = true;
+        }
+      };
+    }
+
+    function create(kind, difficulty, onWin) {
+      const view = ui();
+      view.error('');
+      view.fallbackButton('', null);
+      if (kind === 'tilt') return tilt(LEVELS.tilt[difficulty], view, onWin);
+      if (kind === 'shake') return shake(LEVELS.shake[difficulty], view, onWin);
+      if (kind === 'hold') return hold(LEVELS.hold[difficulty], view, onWin);
+      return sing(LEVELS.sing[difficulty], view, onWin, difficulty);
+    }
+
+    return { create, detectPitch };
+  })();
+
+  function sealPath() {
+    const cx = 160, cy = 130, points = 28;
+    let d = '';
+    for (let i = 0; i <= points; i++) {
+      const a = (i / points) * Math.PI * 2;
+      const r = 30 + (i % 2 ? 2.4 : -1.2) + Math.sin(i * 1.7) * 1.4;
+      d += (i ? 'L' : 'M') + (cx + Math.cos(a) * r).toFixed(1) + ' ' + (cy + Math.sin(a) * r).toFixed(1);
+    }
+    $('seal-edge').setAttribute('d', d + 'Z');
+  }
+
+  function showToast(text) {
+    const toast = $('toast');
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+
+  function retrigger(el, className) {
+    if (reducedMotionQuery.matches) return;
+    el.classList.remove(className);
+    void el.offsetWidth;
+    el.classList.add(className);
+  }
+
+  let currentSensor = null;
+
+  function stopGame() {
+    if (currentGame) { currentGame.destroy(); currentGame = null; }
+    if (currentSensor) { currentSensor.destroy(); currentSensor = null; }
+  }
+
+  function showView(name) {
+    for (const key of Object.keys(views)) views[key].hidden = key !== name;
+    stage.classList.remove('open', 'cracking');
+    window.scrollTo(0, 0);
+  }
+
+  function route() {
+    stopGame();
+    const raw = location.hash.replace(/^#/, '');
+    if (!raw) { showCreate(); return; }
+    let payload;
+    try { payload = decodePayload(raw); } catch (e) { showView('error'); document.title = 'Тайно послание'; return; }
+    showUnlock(payload);
+  }
+
+  function baseUrl() {
+    return location.href.split('#')[0];
+  }
+
+  function selectedValue(name) {
+    const input = document.querySelector('input[name="' + name + '"]:checked');
+    return input ? input.value : '';
+  }
+
+  function updateChallengeUi() {
+    const kind = selectedValue('challenge');
+    const riddle = kind === 'r';
+    $('riddle-fields').hidden = !riddle;
+    $('difficulty-set').hidden = riddle;
+    $('challenge-help').textContent = GAME_INFO[kind].help(selectedValue('difficulty'));
+  }
+
+  function updateCounter() {
+    $('message-count').textContent = $('message').value.length + ' / ' + LIMITS.message;
+  }
+
+  function randomRiddle() {
+    let index;
+    do { index = Math.floor(Math.random() * RIDDLES.length); } while (index === lastRiddleIndex && RIDDLES.length > 1);
+    lastRiddleIndex = index;
+    $('question').value = RIDDLES[index].q;
+    $('answer').value = RIDDLES[index].a;
+    $('hint').value = RIDDLES[index].h;
+    hideResult();
+  }
+
+  function hideResult() {
+    $('result').hidden = true;
+  }
+
+  function showCreate() {
+    showView('create');
+    document.title = 'Тайно послание';
+    updateChallengeUi();
+    updateCounter();
+  }
+
+  async function onCreate(event) {
+    event.preventDefault();
+    const error = $('create-error');
+    error.textContent = '';
+    const name = $('from').value.trim();
+    const message = $('message').value;
+    const kind = selectedValue('challenge');
+    const difficulty = selectedValue('difficulty');
+    if (!name) { error.textContent = 'Напиши от кого е посланието.'; $('from').focus(); return; }
+    if (!message.trim()) { error.textContent = 'Посланието е празно.'; $('message').focus(); return; }
+    if (message.length > LIMITS.message) { error.textContent = 'Посланието е по-дълго от ' + LIMITS.message + ' символа.'; return; }
+    const payload = { v: PAYLOAD_VERSION, n: name.slice(0, LIMITS.name), k: kind, d: difficulty };
+    const button = $('seal-btn');
+    const question = $('question').value.trim();
+    const answer = $('answer').value;
+    if (kind === 'r') {
+      if (!question) { error.textContent = 'Напиши гатанката.'; $('question').focus(); return; }
+      if (!normalizeAnswer(answer)) { error.textContent = 'Напиши отговор на гатанката (поне една буква или цифра).'; $('answer').focus(); return; }
+    }
+    if (!cryptoAvailable()) { error.textContent = 'Този браузър не поддържа шифроване. Отвори страницата през https:// в Chrome или Safari.'; return; }
+    button.disabled = true;
+    button.textContent = 'Запечатвам…';
+    try {
+      if (kind === 'r') {
+        const sealed = await encryptMessage(message, answer);
+        Object.assign(payload, { q: question.slice(0, LIMITS.question), h: $('hint').value.trim().slice(0, LIMITS.hint) }, sealed);
+      } else {
+        Object.assign(payload, await lockWithRandomKey(message));
+      }
+    } catch (e) {
+      error.textContent = 'Не успях да запечатам посланието. Опитай отново.';
+      return;
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Запечатай и вземи линка';
+    }
+    const link = baseUrl() + '#' + encodePayload(payload);
+    $('link').value = link;
+    $('result').hidden = false;
+    $('result').scrollIntoView({ behavior: reducedMotionQuery.matches ? 'auto' : 'smooth', block: 'center' });
+    $('result').focus({ preventScroll: true });
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) { /* fall back below */ }
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.className = 'offscreen';
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    area.remove();
+    return ok;
+  }
+
+  async function onCopy() {
+    const link = $('link').value;
+    if (await copyText(link)) {
+      showToast('Линкът е копиран ✓');
+    } else {
+      $('link').focus();
+      $('link').select();
+      showToast('Задръж върху линка и избери „Копирай“.');
+    }
+  }
+
+  async function onShare() {
+    const link = $('link').value;
+    const name = $('from').value.trim();
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: OG_TITLE, text: name + ' ти изпрати запечатано послание 🔒', url: link });
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+    await onCopy();
+  }
+
+  function onPreview() {
+    location.hash = $('link').value.split('#')[1];
+  }
+
+  function formatStatus(s) {
+    if (s.state === 'won') return 'Финал! Печатът е твой.';
+    const percent = Math.floor(s.progress * 100);
+    return 'Изминат път: ' + percent + '% · Животи: ' + s.lives + ' · Печати: ' + s.seals;
+  }
+
+  function showUnlock(payload) {
+    currentPayload = payload;
+    wrongAnswers = 0;
+    showView('unlock');
+    document.title = payload.n + ' ти изпрати тайно послание';
+    $('unlock-title').textContent = 'Тайно послание от ' + payload.n;
+    $('unlock-lead').textContent = 'Писмото е запечатано с восък. ' + GAME_INFO[payload.k].title + ', за да счупиш печата.';
+    $('game-card').hidden = true;
+    $('sensor-card').hidden = true;
+    $('riddle-card').hidden = true;
+    $('letter').hidden = true;
+    $('send-own').hidden = true;
+    $('riddle-hint').hidden = true;
+    $('riddle-error').textContent = '';
+    $('guess').value = '';
+    if (!cryptoAvailable()) {
+      $('unlock-lead').textContent = 'Този браузър не може да отвори печата. Отвори линка в Chrome или Safari (през https://).';
+      return;
+    }
+    if (payload.k === 'r') {
+      $('riddle-q').textContent = payload.q;
+      $('riddle-card').hidden = false;
+    } else if (payload.k === 'run') {
+      $('game-card').hidden = false;
+      const status = $('game-status');
+      currentGame = Runner3D.create($('game'), DIFFICULTY[payload.d], {
+        onStatus: (s) => { status.textContent = formatStatus(s); },
+        onWin: onGameWon
+      });
+    } else {
+      $('sensor-title').textContent = GAME_INFO[payload.k].title;
+      $('sensor-text').textContent = GAME_INFO[payload.k].text;
+      $('sensor-card').hidden = false;
+      currentSensor = Sensors.create(payload.k, payload.d, onGameWon);
+    }
+  }
+
+  async function onGameWon() {
+    stopGame();
+    const payload = currentPayload;
+    if (!payload) return;
+    $('game-card').hidden = true;
+    $('sensor-card').hidden = true;
+    let message;
+    try {
+      message = await unlockWithKey(payload);
+    } catch (e) {
+      showView('error');
+      return;
+    }
+    reveal(payload.n, message);
+  }
+
+  function onSensorStart() {
+    if (currentSensor) currentSensor.start();
+  }
+
+  async function onGuess(event) {
+    event.preventDefault();
+    const payload = currentPayload;
+    const guess = $('guess').value;
+    const error = $('riddle-error');
+    const button = $('unlock-btn');
+    if (!normalizeAnswer(guess)) { error.textContent = 'Напиши отговор.'; $('guess').focus(); return; }
+    if (!cryptoAvailable()) { error.textContent = 'Този браузър не поддържа шифроване. Отвори линка в Chrome или Safari.'; return; }
+    button.disabled = true;
+    button.textContent = 'Проверявам…';
+    error.textContent = '';
+    let message = null;
+    try { message = await decryptMessage(payload, guess); } catch (e) { message = null; }
+    button.disabled = false;
+    button.textContent = 'Отключи';
+    if (message === null) {
+      wrongAnswers += 1;
+      error.textContent = 'Не е това. Опитай пак!';
+      retrigger($('riddle-card'), 'shake');
+      if (wrongAnswers >= WRONG_BEFORE_HINT) {
+        const hint = $('riddle-hint');
+        hint.textContent = payload.h ? '💡 Подсказка: ' + payload.h : '💡 Подателят не е оставил подсказка. Помисли още малко!';
+        hint.hidden = false;
+      }
+      $('guess').select();
+      return;
+    }
+    $('riddle-card').hidden = true;
+    reveal(payload.n, message);
+  }
+
+  function reveal(name, message) {
+    $('letter-from').textContent = 'От: ' + name;
+    $('letter-body').textContent = message;
+    $('unlock-lead').textContent = 'Печатът е счупен. Ето какво пише:';
+    stage.scrollIntoView({ behavior: reducedMotionQuery.matches ? 'auto' : 'smooth', block: 'start' });
+    const instant = reducedMotionQuery.matches;
+    stage.classList.add('cracking');
+    setTimeout(() => {
+      stage.classList.remove('cracking');
+      stage.classList.add('open');
+    }, instant ? 0 : 350);
+    setTimeout(() => {
+      $('letter').hidden = false;
+      $('letter').classList.add('fade-in');
+      $('send-own').hidden = false;
+      $('letter').focus({ preventScroll: true });
+      launchConfetti();
+    }, instant ? 0 : 1900);
+  }
+
+  function launchConfetti() {
+    if (reducedMotionQuery.matches) return;
+    const canvas = $('confetti');
+    const ctx = canvas.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const colors = ['#b3261e', '#d9453a', '#e7b54a', '#f6ead3', '#7f1713', '#c98b2b', '#5d7f45'];
+    const parts = Array.from({ length: 160 }, () => ({
+      x: Math.random() * width,
+      y: -Math.random() * height * 0.6 - 10,
+      vx: (Math.random() - 0.5) * 120,
+      vy: 120 + Math.random() * 180,
+      r: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 10,
+      w: 6 + Math.random() * 6,
+      h: 8 + Math.random() * 8,
+      c: colors[Math.floor(Math.random() * colors.length)],
+      wobble: Math.random() * 10
+    }));
+    let last = 0;
+    const started = performance.now();
+    function tick(now) {
+      const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+      last = now;
+      ctx.clearRect(0, 0, width, height);
+      let alive = 0;
+      for (const p of parts) {
+        p.vy += 160 * dt;
+        p.x += (p.vx + Math.sin(now / 300 + p.wobble) * 40) * dt;
+        p.y += p.vy * dt;
+        p.r += p.vr * dt;
+        if (p.y < height + 20) alive++;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.r);
+        ctx.scale(1, Math.cos(p.r * 1.3));
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      if (alive && now - started < 6000) requestAnimationFrame(tick);
+      else ctx.clearRect(0, 0, width, height);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function onSendOwn() {
+    history.pushState(null, '', baseUrl());
+    route();
+  }
+
+  function setupGameInput() {
+    const canvas = $('game');
+    const SWIPE = 28;
+    let start = null;
+    canvas.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      start = { x: e.clientX, y: e.clientY, used: false, id: e.pointerId };
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!start || start.used || e.pointerId !== start.id || !currentGame) return;
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
+      if (Math.abs(dx) > SWIPE && Math.abs(dx) > Math.abs(dy)) {
+        start.used = true;
+        if (dx < 0) currentGame.left(); else currentGame.right();
+      } else if (dy < -SWIPE) {
+        start.used = true;
+        currentGame.jump();
+      }
+    });
+    const end = (e) => {
+      if (!start || e.pointerId !== start.id) return;
+      if (!start.used && currentGame && e.type === 'pointerup') currentGame.jump();
+      start = null;
+    };
+    canvas.addEventListener('pointerup', end);
+    canvas.addEventListener('pointercancel', end);
+    canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    const bind = (id, action) => {
+      const button = $(id);
+      button.addEventListener('pointerdown', (e) => { e.preventDefault(); if (currentGame) currentGame[action](); });
+      button.addEventListener('click', (e) => { if (e.detail === 0 && currentGame) currentGame[action](); });
+    };
+    bind('ctl-left', 'left');
+    bind('ctl-jump', 'jump');
+    bind('ctl-right', 'right');
+
+    window.addEventListener('keydown', (e) => {
+      if (!currentGame || views.unlock.hidden) return;
+      const tag = e.target && e.target.tagName;
+      if ((tag === 'INPUT' || tag === 'TEXTAREA') || (tag === 'BUTTON' && (e.key === ' ' || e.key === 'Enter'))) return;
+      const key = e.key;
+      if (key === 'ArrowLeft' || key === 'a' || key === 'A') { e.preventDefault(); currentGame.left(); }
+      else if (key === 'ArrowRight' || key === 'd' || key === 'D') { e.preventDefault(); currentGame.right(); }
+      else if (key === ' ' || key === 'ArrowUp' || key === 'w' || key === 'W') { e.preventDefault(); currentGame.jump(); }
+    });
+    window.addEventListener('resize', () => { if (currentGame) currentGame.resize(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && currentGame) currentGame.pause(); });
+    window.addEventListener('blur', () => { if (currentGame) currentGame.pause(); });
+    if (window.matchMedia) {
+      const scheme = matchMedia('(prefers-color-scheme: dark)');
+      const refresh = () => { if (currentGame) currentGame.refreshPalette(); };
+      if (scheme.addEventListener) scheme.addEventListener('change', refresh);
+      else if (scheme.addListener) scheme.addListener(refresh);
+    }
+  }
+
+  function init() {
+    sealPath();
+    $('create-form').addEventListener('submit', onCreate);
+    $('create-form').addEventListener('input', hideResult);
+    $('create-form').addEventListener('change', (e) => {
+      if (e.target.name === 'challenge' || e.target.name === 'difficulty') updateChallengeUi();
+    });
+    $('sensor-start').addEventListener('click', onSensorStart);
+    $('message').addEventListener('input', updateCounter);
+    $('random-riddle').addEventListener('click', randomRiddle);
+    $('copy-btn').addEventListener('click', onCopy);
+    $('share-btn').addEventListener('click', onShare);
+    $('preview-btn').addEventListener('click', onPreview);
+    $('link').addEventListener('focus', (e) => e.target.select());
+    $('riddle-card').addEventListener('submit', onGuess);
+    $('riddle-card').addEventListener('animationend', (e) => { if (e.animationName === 'shake') e.currentTarget.classList.remove('shake'); });
+    $('send-own').addEventListener('click', onSendOwn);
+    $('error-create').addEventListener('click', onSendOwn);
+    window.addEventListener('hashchange', route);
+    setupGameInput();
+    route();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
