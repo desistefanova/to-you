@@ -527,6 +527,33 @@ legend { padding: 0; }
   const LIMITS = { name: 40, message: 1000, question: 300, answer: 60, hint: 120 };
   const WRONG_BEFORE_HINT = 2;
   const OG_TITLE = 'Имаш тайно послание 🔒';
+  const TRACKING = {
+    endpoint: 'https://monitordash.takecontrolsoft.eu/api/tracking/visit',
+    siteId: '87744367FE3C46499610686C733E74F7',
+    host: 'toyou.mobisync.eu'
+  };
+  const TRACK_KIND = { r: 'riddle', run: 'run', tilt: 'tilt', shake: 'shake', hold: 'hold', sing: 'sing' };
+
+  function track(event) {
+    if (location.hostname !== TRACKING.host || !window.fetch) return;
+    try {
+      fetch(TRACKING.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          siteId: TRACKING.siteId,
+          pageUrl: location.origin + '/' + event,
+          referrer: document.referrer || null,
+          screenWidth: window.screen ? window.screen.width : 0,
+          screenHeight: window.screen ? window.screen.height : 0,
+          language: navigator.language || null
+        }),
+        mode: 'cors',
+        credentials: 'omit',
+        keepalive: true
+      }).catch(() => {});
+    } catch (e) { /* tracking must never break the page */ }
+  }
 
   const RIDDLES = [
     { q: 'Седи баба на стол, облечена в сто кожуха. Който я съблича, сълзи рони.', a: 'лук', h: 'Слага се в салатата и щипе очите.' },
@@ -1931,7 +1958,7 @@ legend { padding: 0; }
     const raw = location.hash.replace(/^#/, '');
     if (!raw) { showCreate(); return; }
     let payload;
-    try { payload = decodePayload(raw); } catch (e) { showView('error'); document.title = 'Тайно послание'; return; }
+    try { payload = decodePayload(raw); } catch (e) { showView('error'); document.title = 'Тайно послание'; track('broken-link'); return; }
     showUnlock(payload);
   }
 
@@ -1971,6 +1998,7 @@ legend { padding: 0; }
   }
 
   function showCreate() {
+    track('');
     showView('create');
     document.title = 'Тайно послание';
     updateChallengeUi();
@@ -2015,6 +2043,7 @@ legend { padding: 0; }
     }
     const link = baseUrl() + '#' + encodePayload(payload);
     $('link').value = link;
+    track('sealed/' + TRACK_KIND[kind]);
     $('result').hidden = false;
     $('result').scrollIntoView({ behavior: reducedMotionQuery.matches ? 'auto' : 'smooth', block: 'center' });
     $('result').focus({ preventScroll: true });
@@ -2077,6 +2106,7 @@ legend { padding: 0; }
 
   function showUnlock(payload) {
     currentPayload = payload;
+    track('opened/' + TRACK_KIND[payload.k]);
     wrongAnswers = 0;
     showView('unlock');
     document.title = payload.n + ' ти изпрати тайно послание';
@@ -2164,6 +2194,7 @@ legend { padding: 0; }
   }
 
   function reveal(name, message) {
+    if (currentPayload) track('unsealed/' + TRACK_KIND[currentPayload.k]);
     $('letter-from').textContent = 'От: ' + name;
     $('letter-body').textContent = message;
     $('unlock-lead').textContent = 'Печатът е счупен. Ето какво пише:';
