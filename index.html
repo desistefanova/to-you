@@ -339,6 +339,80 @@ html.xmas .riddle-q { border-left-color: var(--gold); }
 html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
 #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 .wrap { position: relative; z-index: 1; }
+.segmented.games label.wide { grid-column: 1 / -1; }
+.message-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 10px; }
+.message-tools .btn { padding: 10px 4px; font-size: 15px; border-color: var(--line); }
+.message-tools .btn[aria-pressed="true"] { background: var(--wax); border-color: var(--wax); color: var(--on-wax); }
+.riddle-answer { margin: -8px 0 12px; }
+.puzzle-area { margin: 4px 0 12px; }
+.memory-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 8px; }
+.memory-card {
+  aspect-ratio: 3 / 4;
+  min-height: 56px;
+  border-radius: 12px;
+  border: 2px solid #9fbad0;
+  background: linear-gradient(160deg, #e2eef7, #a9c6dd);
+  font-size: clamp(26px, 8vw, 38px);
+  line-height: 1;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.memory-card::after { content: '❄'; color: #fff; font-size: .8em; }
+.memory-card.flipped, .memory-card.done { background: var(--field); border-color: var(--line); }
+.memory-card.flipped::after, .memory-card.done::after { content: none; }
+.memory-card.done { opacity: .5; }
+.slide-grid { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 6px; max-width: 340px; margin: 0 auto; }
+.slide-tile {
+  aspect-ratio: 1;
+  min-height: 48px;
+  border-radius: 10px;
+  border: 2px solid #b9d2e4;
+  background: linear-gradient(150deg, #f6fbfe, #cfe1ee);
+  color: #23425c;
+  font: inherit;
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: inset 0 -3px 0 rgba(35, 66, 92, .15);
+}
+.slide-tile.home { border-color: #2f6b3f; color: #2f6b3f; }
+.slide-tile.blank { visibility: hidden; }
+.bells { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 280px; margin: 0 auto; }
+.bell {
+  aspect-ratio: 1;
+  min-height: 48px;
+  border-radius: 50%;
+  border: 6px solid var(--card);
+  box-shadow: 0 0 0 2px var(--line);
+  font-size: 40px;
+  cursor: pointer;
+  opacity: .55;
+  transition: opacity .12s, transform .12s, box-shadow .12s;
+}
+.bell-0 { background: #b3261e; }
+.bell-1 { background: #2f6b3f; }
+.bell-2 { background: #c9a24a; }
+.bell-3 { background: #2f5f8a; }
+.bell.lit { opacity: 1; transform: scale(1.06); box-shadow: 0 0 0 2px var(--line), 0 0 26px rgba(255, 226, 140, .95); }
+.frost-wrap {
+  position: relative;
+  max-width: 340px;
+  aspect-ratio: 4 / 3;
+  margin: 0 auto;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 6px solid #7a5634;
+  background: radial-gradient(circle at 50% 62%, #ffd98a, #e08a2e 38%, #8e1d16 75%, #3b0d09);
+}
+.frost-under { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #fff8ef; font-weight: 700; font-size: 20px; text-align: center; }
+.frost-emoji { font-size: 56px; }
+.frost-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; transition: opacity .6s; }
+.frost-canvas.cleared { opacity: 0; }
+.memory-card:focus-visible, .slide-tile:focus-visible, .bell:focus-visible, .frost-canvas:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .foot { text-align: center; font-size: 13px; color: var(--ink-soft); margin-top: 24px; }
 [hidden] { display: none !important; }
 .fade-in { animation: fade-in .6s ease-out both; }
@@ -429,19 +503,31 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
       </div>
       <div class="field">
         <label for="message">Посланието</label>
-        <textarea id="message" maxlength="1000" placeholder="Какво искаш да кажеш?" required aria-describedby="message-count"></textarea>
-        <p class="counter" id="message-count">0 / 1000</p>
+        <div class="message-tools" role="group" aria-label="Какво да изпратиш">
+          <button type="button" class="btn btn-ghost" id="random-fortune" aria-pressed="false">🥠 Късметче</button>
+          <button type="button" class="btn btn-ghost" id="random-wish" aria-pressed="false">✨ Пожелание</button>
+          <button type="button" class="btn btn-ghost" id="own-message" aria-pressed="false">✍️ Съобщение</button>
+        </div>
+        <div id="message-box" hidden>
+          <textarea id="message" maxlength="1000" placeholder="Какво искаш да кажеш?" required aria-describedby="message-count"></textarea>
+          <p class="counter" id="message-count">0 / 1000</p>
+        </div>
       </div>
 
       <fieldset>
         <legend class="legend">Избери игра за печата</legend>
         <div class="segmented games">
+          <label class="wide"><input type="radio" name="challenge" value="any"><span>🎲 Случайна игра<small>изненада при всяко отваряне</small></span></label>
           <label><input type="radio" name="challenge" value="run" checked><span>🏃 3D писта<small>тичане и скокове</small></span></label>
           <label><input type="radio" name="challenge" value="tilt"><span>📱 Наклони<small>сензор за наклон</small></span></label>
           <label><input type="radio" name="challenge" value="shake"><span>🫨 Разклати<small>сензор за движение</small></span></label>
           <label><input type="radio" name="challenge" value="hold"><span>👆 Задръж печата<small>натиск по екрана</small></span></label>
           <label><input type="radio" name="challenge" value="sing"><span>🎤 Изпей<small>микрофон</small></span></label>
-          <label><input type="radio" name="challenge" value="r"><span>🧩 Гатанка<small>шифровано с отговора</small></span></label>
+          <label><input type="radio" name="challenge" value="r"><span>🧩 Гатанка<small>зимна гатанка</small></span></label>
+          <label><input type="radio" name="challenge" value="memory"><span>🃏 Зимни двойки<small>игра на памет</small></span></label>
+          <label><input type="radio" name="challenge" value="slide"><span>🧊 Ледени плочки<small>пъзел</small></span></label>
+          <label><input type="radio" name="challenge" value="bells"><span>🔔 Звънчета<small>повтори мелодията</small></span></label>
+          <label><input type="radio" name="challenge" value="frost"><span>❄️ Изчисти скрежа<small>търкай с пръст</small></span></label>
         </div>
       </fieldset>
 
@@ -455,21 +541,10 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
       </fieldset>
       <p class="help" id="challenge-help"></p>
 
-      <div id="riddle-fields">
-        <div class="field">
-          <label for="question">Гатанка (въпрос)</label>
-          <textarea id="question" maxlength="300" rows="3" placeholder="Например: Седи баба на стол, облечена в сто кожуха…"></textarea>
-        </div>
-        <div class="field">
-          <label for="answer">Отговор</label>
-          <input type="text" id="answer" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="answer-help">
-          <p class="help" id="answer-help">Не се гледат главни букви, пунктуация и излишни интервали.</p>
-        </div>
-        <div class="field">
-          <label for="hint">Подсказка <span class="optional">(по желание)</span></label>
-          <input type="text" id="hint" maxlength="120" autocomplete="off">
-        </div>
-        <button type="button" class="btn btn-ghost btn-small" id="random-riddle">🎲 Случайна гатанка</button>
+      <div id="riddle-fields" class="field">
+        <p class="legend">Гатанката, която ще получи</p>
+        <p class="riddle-q" id="riddle-preview" aria-live="polite"></p>
+        <p class="help riddle-answer" id="riddle-answer"></p>
       </div>
 
       <p class="error" id="create-error" role="alert"></p>
@@ -501,6 +576,7 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
       <canvas id="tilt-canvas" hidden role="img" aria-label="Дъска с восъчна капка и дупка. Наклони телефона, за да вкараш капката в дупката."></canvas>
       <div class="wax-ring" id="wax-ring" hidden><button type="button" class="wax-btn" id="wax-btn">Задръж</button></div>
       <p class="sing-note" id="sing-note" hidden aria-hidden="true">♪</p>
+      <div class="puzzle-area" id="puzzle-area" hidden></div>
       <div class="meter" id="sensor-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="sensor-title"><div class="meter-fill" id="sensor-fill"></div></div>
       <p class="game-status" id="sensor-status" role="status"></p>
       <p class="error" id="sensor-error" role="alert"></p>
@@ -568,9 +644,14 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     tilt: { easy: 2, medium: 4, hard: 6 },
     shake: { easy: 15, medium: 30, hard: 50 },
     hold: { easy: { seconds: 3, fingers: 1 }, medium: { seconds: 6, fingers: 1 }, hard: { seconds: 6, fingers: 2 } },
-    sing: { easy: 3, medium: 6, hard: 10 }
+    sing: { easy: 3, medium: 6, hard: 10 },
+    memory: { easy: 6, medium: 8, hard: 10 },
+    slide: { easy: { n: 3, shuffle: 20 }, medium: { n: 3, shuffle: 70 }, hard: { n: 4, shuffle: 90 } },
+    bells: { easy: 4, medium: 6, hard: 8 },
+    frost: { easy: 0.5, medium: 0.7, hard: 0.85 }
   };
-  const GAME_KINDS = ['run', 'tilt', 'shake', 'hold', 'sing'];
+  const GAME_KINDS = ['run', 'tilt', 'shake', 'hold', 'sing', 'memory', 'slide', 'bells', 'frost', 'any'];
+  const PUZZLE_KINDS = ['memory', 'slide', 'bells', 'frost'];
   const PAYLOAD_VERSION = 1;
   const PBKDF2_ITERATIONS = 150000;
   const SALT_BYTES = 16;
@@ -583,7 +664,7 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     siteId: '87744367FE3C46499610686C733E74F7',
     host: 'toyou.mobisync.eu'
   };
-  const TRACK_KIND = { r: 'riddle', run: 'run', tilt: 'tilt', shake: 'shake', hold: 'hold', sing: 'sing' };
+  const TRACK_KIND = { r: 'riddle', run: 'run', tilt: 'tilt', shake: 'shake', hold: 'hold', sing: 'sing', memory: 'memory', slide: 'slide', bells: 'bells', frost: 'frost', any: 'random' };
 
   function track(event) {
     if (location.hostname !== TRACKING.host || !window.fetch) return;
@@ -623,7 +704,57 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     { q: 'Бял дядо с червена шуба, нощем идва и подаръци носи.', a: 'дядо коледа', h: 'Идва по комина на Бъдни вечер.' },
     { q: 'Без крака тича, по снега се плъзга, а децата я теглят нагоре.', a: 'шейна', h: 'Возиш се на нея надолу по пързалката.' },
     { q: 'Бяла покривка цялата земя покри, а пролетта я прибра.', a: 'сняг', h: 'От него става снежен човек.' },
-    { q: 'Зиме и лете все в една дреха.', a: 'елха', h: 'Украсяваме я за Коледа.' }
+    { q: 'Зиме и лете все в една дреха.', a: 'елха', h: 'Украсяваме я за Коледа.' },
+    { q: 'Две сестрички по леда се плъзгат, а с крака не стъпват.', a: 'кънки', h: 'С тях се пързаляш на пързалката.' },
+    { q: 'Без ръце рисува по прозореца бели цветя.', a: 'скреж', h: 'Появява се на стъклото в мразовита утрин.' },
+    { q: 'Пухкав е и топъл, около врата се увива.', a: 'шал', h: 'Плетат го баби за зимата.' },
+    { q: 'Пет братчета в една къщичка живеят и от студа се крият.', a: 'ръкавица', h: 'Слагаш я на ръката.' },
+    { q: 'Яде дърва, а сит не става; грее, а слънце не е.', a: 'огън', h: 'Пали се в камината.' },
+    { q: 'Рогат е и шейна тегли, Дядо Коледа вози.', a: 'елен', h: 'Рудолф е един от тях.' },
+    { q: 'Бяло кълбо по двора търкаляш, а то все по-голямо става.', a: 'снежна топка', h: 'С нея се замерват децата.' }
+  ];
+
+  const FORTUNES = [
+    'Здраве и много усмивки през цялата година!',
+    'Предстои ти пътуване, което ще помниш цял живот.',
+    'Голяма любов чука на вратата ти — отвори!',
+    'Парите ще идват при теб като снежинки — много и отвсякъде.',
+    'Мечта, която отдавна носиш, ще се сбъдне.',
+    'Нов приятел ще влезе в живота ти и ще остане.',
+    'Успех във всичко, с което се захванеш.',
+    'Тази година ще е по-добра от миналата.',
+    'Чака те хубава изненада, когато най-малко очакваш.',
+    'Щастие в дома и топлина в сърцето.',
+    'Ще намериш нещо изгубено — и то не е само вещ.',
+    'Повишение, признание и заслужена почивка.',
+    'Смях до сълзи поне веднъж всяка седмица.',
+    'Късмет на всяка крачка и попътен вятър.',
+    'Ново начало, което ще се окаже най-доброто решение.'
+  ];
+
+  const WISHES_CHRISTMAS = [
+    'Весела Коледа! Нека домът ти е топъл, масата — пълна, а сърцето — спокойно.',
+    'Честито Рождество Христово! Мир, здраве и обич за теб и близките ти.',
+    'Нека коледната звезда осветява пътя ти през цялата нова година.',
+    'Пожелавам ти празници, пълни със смях, уют и хора, които обичаш.',
+    'Весели празници и щастлива Нова година! Нека всяко желание стане реалност.',
+    'Нека коледното чудо се случи и при теб — тихо, топло и истинско.',
+    'За здраве, за късмет, за любов — наздраве и весела Коледа!',
+    'Пожелавам ти година, в която всеки ден има повод за усмивка.',
+    'Нека снегът покрие тревогите, а пролетта донесе само хубави неща.',
+    'Благодаря ти, че те има. Весела Коледа!',
+    'Нека новата година ти донесе нови мечти и смелост да ги следваш.',
+    'Топли празници, сладък козунак и много прегръдки!'
+  ];
+
+  const WISHES_GENERAL = [
+    'Пожелавам ти ден, пълен с усмивки и хубави изненади.',
+    'Нека всичко, за което мечтаеш, се сбъдва — едно по едно.',
+    'Мисля си за теб и ти пожелавам само хубави неща.',
+    'Бъди здрав, щастлив и обичан!',
+    'Нека днес е началото на нещо прекрасно.',
+    'Пожелавам ти сили за трудните дни и хора до теб за хубавите.',
+    'Нека късметът те намира, където и да си.'
   ];
 
   const RIDDLES = [
@@ -1468,7 +1599,7 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
   let currentGame = null;
   let currentPayload = null;
   let wrongAnswers = 0;
-  let lastRiddleIndex = -1;
+  let currentRiddle = null;
   let toastTimer = 0;
 
   const GAME_INFO = {
@@ -1496,6 +1627,31 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
       title: 'Изпей на печата',
       text: 'Пей или тананикай мелодия — печатът се топи само от глас с тон, не от шум или говор шепнешком.',
       help: (d) => 'Получателят пее или тананика ' + LEVELS.sing[d] + ' секунди в микрофона.'
+    },
+    any: {
+      title: 'Изиграй случайната игра',
+      text: '',
+      help: () => 'Получателят получава изненада — различна игра при всяко отваряне на линка.'
+    },
+    memory: {
+      title: 'Намери зимните двойки',
+      text: 'Обръщай картите по две и намери всички еднакви двойки.',
+      help: (d) => 'Получателят намира ' + LEVELS.memory[d] + ' двойки зимни карти.'
+    },
+    slide: {
+      title: 'Подреди ледените плочки',
+      text: 'Докосвай плочка до празното място, за да я плъзнеш. Подреди ги от 1 нататък.',
+      help: (d) => 'Получателят подрежда ледени плочки ' + LEVELS.slide[d].n + '×' + LEVELS.slide[d].n + '.'
+    },
+    bells: {
+      title: 'Повтори звънчетата',
+      text: 'Слушай и гледай кои звънчета звънят, после ги натисни в същия ред.',
+      help: (d) => 'Получателят повтаря мелодия от ' + LEVELS.bells[d] + ' звънчета.'
+    },
+    frost: {
+      title: 'Изчисти скрежа',
+      text: 'Търкай с пръст по заскреженото стъкло, докато видиш какво свети отвътре.',
+      help: (d) => 'Получателят изчиства ' + Math.round(LEVELS.frost[d] * 100) + '% от скрежа на прозорчето.'
     },
     r: {
       title: 'Реши гатанката',
@@ -2073,7 +2229,7 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
       return sing(LEVELS.sing[difficulty], view, onWin, difficulty);
     }
 
-    return { create, detectPitch };
+    return { create, detectPitch, ui };
   })();
 
   function sealPath() {
@@ -2138,6 +2294,7 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     const riddle = kind === 'r';
     $('riddle-fields').hidden = !riddle;
     $('difficulty-set').hidden = riddle;
+    if (riddle && !currentRiddle) randomRiddle();
     $('challenge-help').textContent = GAME_INFO[kind].help(selectedValue('difficulty'));
   }
 
@@ -2145,15 +2302,41 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     $('message-count').textContent = $('message').value.length + ' / ' + LIMITS.message;
   }
 
+  function pickOther(list, current) {
+    if (list.length < 2) return list[0];
+    let item;
+    do { item = list[Math.floor(Math.random() * list.length)]; } while (item === current);
+    return item;
+  }
+
+  function riddlePool() {
+    const all = CHRISTMAS ? WINTER_RIDDLES : RIDDLES.concat(WINTER_RIDDLES);
+    return all.filter((r, i) => all.findIndex((x) => x.q === r.q) === i);
+  }
+
   function randomRiddle() {
-    let index;
-    const list = CHRISTMAS ? WINTER_RIDDLES : RIDDLES;
-    do { index = Math.floor(Math.random() * list.length); } while (index === lastRiddleIndex && list.length > 1);
-    lastRiddleIndex = index;
-    $('question').value = list[index].q;
-    $('answer').value = list[index].a;
-    $('hint').value = list[index].h;
+    currentRiddle = pickOther(riddlePool(), currentRiddle);
+    $('riddle-preview').textContent = currentRiddle.q;
+    $('riddle-answer').textContent = 'Отговор: ' + currentRiddle.a + ' · Подсказка: ' + currentRiddle.h;
     hideResult();
+  }
+
+  const MESSAGE_SOURCES = ['random-fortune', 'random-wish', 'own-message'];
+  let messageSource = '';
+  let ownText = '';
+
+  function chooseMessage(source) {
+    const message = $('message');
+    if (messageSource === 'own-message') ownText = message.value;
+    messageSource = source;
+    MESSAGE_SOURCES.forEach((id) => $(id).setAttribute('aria-pressed', String(id === source)));
+    if (source === 'random-fortune') message.value = pickOther(FORTUNES, message.value);
+    else if (source === 'random-wish') message.value = pickOther(CHRISTMAS ? WISHES_CHRISTMAS : WISHES_GENERAL, message.value);
+    else message.value = ownText;
+    $('message-box').hidden = false;
+    updateCounter();
+    hideResult();
+    if (source === 'own-message') message.focus();
   }
 
   function hideResult() {
@@ -2176,23 +2359,23 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     const kind = selectedValue('challenge');
     const difficulty = selectedValue('difficulty');
     if (!name) { error.textContent = 'Напиши от кого е посланието.'; $('from').focus(); return; }
-    if (!message.trim()) { error.textContent = 'Посланието е празно.'; $('message').focus(); return; }
+    if (!message.trim()) {
+      error.textContent = $('message-box').hidden ? 'Избери късметче, пожелание или напиши съобщение.' : 'Посланието е празно.';
+      if (!$('message-box').hidden) $('message').focus();
+      return;
+    }
     if (message.length > LIMITS.message) { error.textContent = 'Посланието е по-дълго от ' + LIMITS.message + ' символа.'; return; }
     const payload = { v: PAYLOAD_VERSION, n: name.slice(0, LIMITS.name), k: kind, d: difficulty };
     const button = $('seal-btn');
-    const question = $('question').value.trim();
-    const answer = $('answer').value;
-    if (kind === 'r') {
-      if (!question) { error.textContent = 'Напиши гатанката.'; $('question').focus(); return; }
-      if (!normalizeAnswer(answer)) { error.textContent = 'Напиши отговор на гатанката (поне една буква или цифра).'; $('answer').focus(); return; }
-    }
+    const riddle = currentRiddle;
+    if (kind === 'r' && !riddle) { error.textContent = 'Избери гатанка.'; return; }
     if (!cryptoAvailable()) { error.textContent = 'Този браузър не поддържа шифроване. Отвори страницата през https:// в Chrome или Safari.'; return; }
     button.disabled = true;
     button.textContent = 'Запечатвам…';
     try {
       if (kind === 'r') {
-        const sealed = await encryptMessage(message, answer);
-        Object.assign(payload, { q: question.slice(0, LIMITS.question), h: $('hint').value.trim().slice(0, LIMITS.hint) }, sealed);
+        const sealed = await encryptMessage(message, riddle.a);
+        Object.assign(payload, { q: riddle.q, h: riddle.h }, sealed);
       } else {
         Object.assign(payload, await lockWithRandomKey(message));
       }
@@ -2266,6 +2449,448 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     return 'Изминат път: ' + percent + '% · Животи: ' + s.lives + ' · Печати: ' + s.seals;
   }
 
+  function pickRandomGame() {
+    const touch = (navigator.maxTouchPoints || 0) > 0;
+    const pool = ['run', 'hold', 'memory', 'slide', 'bells', 'frost'].concat(touch ? ['tilt', 'shake'] : []);
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  const Puzzles = (() => {
+    const MEMORY_SYMBOLS = ['⛄', '🎄', '🎁', '🧤', '🧣', '🦌', '⛸️', '🛷', '🔔', '🕯️', '⭐', '🍪'];
+    const MEMORY_COLS = { easy: 3, medium: 4, hard: 4 };
+    const MISMATCH_MS = 750;
+    const WIN_DELAY_MS = 500;
+    const BELL_TONES = [523.25, 659.25, 783.99, 1046.5];
+    const BELL_NAMES = ['Червено звънче', 'Зелено звънче', 'Златно звънче', 'Синьо звънче'];
+    const BELL_FIRST_MS = 500;
+    const BELL_STEP_MS = 560;
+    const BELL_LIT_MS = 380;
+    const BELL_RETRY_MS = 1000;
+    const BELL_NEXT_MS = 700;
+    const FROST = { w: 320, h: 240, brush: 24, checkMs: 250, sampleStep: 4 };
+
+    function shuffle(list) {
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+      return list;
+    }
+
+    function area() {
+      const el = $('puzzle-area');
+      el.textContent = '';
+      el.hidden = false;
+      return el;
+    }
+
+    function clear() {
+      const el = $('puzzle-area');
+      el.textContent = '';
+      el.hidden = true;
+    }
+
+    function memory(difficulty, view, onWin) {
+      const pairs = LEVELS.memory[difficulty];
+      const symbols = shuffle(MEMORY_SYMBOLS.slice()).slice(0, pairs);
+      const deck = shuffle(symbols.concat(symbols));
+      const grid = document.createElement('div');
+      grid.className = 'memory-grid';
+      grid.style.setProperty('--cols', String(MEMORY_COLS[difficulty]));
+      let open = [];
+      let found = 0;
+      let moves = 0;
+      let busy = false;
+      let timer = 0;
+
+      function report() { view.progress(found / pairs, 'Двойки: ' + found + ' / ' + pairs + ' · Ходове: ' + moves); }
+
+      function hide(card) {
+        card.b.classList.remove('flipped');
+        card.b.textContent = '';
+        card.b.setAttribute('aria-label', 'Карта ' + (card.i + 1));
+      }
+
+      function flip(b, symbol, i) {
+        if (busy || b.classList.contains('flipped') || b.classList.contains('done')) return;
+        b.classList.add('flipped');
+        b.textContent = symbol;
+        b.setAttribute('aria-label', 'Карта ' + (i + 1) + ': ' + symbol);
+        open.push({ b, symbol, i });
+        if (open.length < 2) return;
+        moves += 1;
+        const [a, c] = open;
+        if (a.symbol === c.symbol) {
+          a.b.classList.add('done');
+          c.b.classList.add('done');
+          open = [];
+          found += 1;
+          report();
+          if (found === pairs) {
+            busy = true;
+            view.progress(1, 'Всички двойки са намерени с ' + moves + ' хода!');
+            timer = setTimeout(onWin, WIN_DELAY_MS);
+          }
+          return;
+        }
+        busy = true;
+        report();
+        timer = setTimeout(() => { open.forEach(hide); open = []; busy = false; }, MISMATCH_MS);
+      }
+
+      deck.forEach((symbol, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'memory-card';
+        b.setAttribute('aria-label', 'Карта ' + (i + 1));
+        b.addEventListener('click', () => flip(b, symbol, i));
+        grid.appendChild(b);
+      });
+      area().appendChild(grid);
+      view.startButton('', false);
+      report();
+      return { start() {}, destroy() { clearTimeout(timer); clear(); } };
+    }
+
+    function slide(difficulty, view, onWin) {
+      const { n, shuffle: steps } = LEVELS.slide[difficulty];
+      const size = n * n;
+      const tiles = Array.from({ length: size }, (_, i) => (i + 1) % size);
+      let blank = size - 1;
+      let moves = 0;
+      let done = false;
+      let timer = 0;
+
+      const neighbors = (i) => {
+        const r = Math.floor(i / n);
+        const c = i % n;
+        const out = [];
+        if (r > 0) out.push(i - n);
+        if (r < n - 1) out.push(i + n);
+        if (c > 0) out.push(i - 1);
+        if (c < n - 1) out.push(i + 1);
+        return out;
+      };
+      const solved = () => tiles.every((t, i) => t === (i + 1) % size);
+      const move = (i) => { tiles[blank] = tiles[i]; tiles[i] = 0; blank = i; };
+
+      let previous = -1;
+      for (let k = 0; k < steps || solved(); k++) {
+        const options = neighbors(blank).filter((x) => x !== previous);
+        const pick = options[Math.floor(Math.random() * options.length)];
+        previous = blank;
+        move(pick);
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'slide-grid';
+      grid.style.setProperty('--n', String(n));
+      const buttons = tiles.map((_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'slide-tile';
+        b.addEventListener('click', () => press(i));
+        grid.appendChild(b);
+        return b;
+      });
+
+      function render() {
+        let home = 0;
+        buttons.forEach((b, i) => {
+          const t = tiles[i];
+          const atHome = t !== 0 && t === i + 1;
+          if (atHome) home += 1;
+          b.textContent = t ? String(t) : '';
+          b.classList.toggle('blank', t === 0);
+          b.classList.toggle('home', atHome);
+          b.setAttribute('aria-label', t ? 'Плочка ' + t + (atHome ? ', на място' : '') : 'Празно място');
+          b.tabIndex = t ? 0 : -1;
+        });
+        view.progress(home / (size - 1), 'Ходове: ' + moves + ' · На място: ' + home + ' / ' + (size - 1));
+      }
+
+      function press(i) {
+        if (done || !neighbors(blank).includes(i)) return;
+        move(i);
+        moves += 1;
+        render();
+        if (solved()) {
+          done = true;
+          view.progress(1, 'Подредено с ' + moves + ' хода!');
+          timer = setTimeout(onWin, WIN_DELAY_MS);
+        }
+      }
+
+      area().appendChild(grid);
+      view.startButton('', false);
+      render();
+      return { start() {}, destroy() { clearTimeout(timer); clear(); } };
+    }
+
+    function bells(difficulty, view, onWin) {
+      const target = LEVELS.bells[difficulty];
+      const sequence = [];
+      const timers = [];
+      let input = 0;
+      let completed = 0;
+      let phase = 'idle';
+      let audio = null;
+
+      const later = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
+      const report = (text) => view.progress(completed / target, text);
+
+      const grid = document.createElement('div');
+      grid.className = 'bells';
+      const pads = BELL_NAMES.map((name, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'bell bell-' + i;
+        b.textContent = '🔔';
+        b.setAttribute('aria-label', name);
+        b.addEventListener('click', () => press(i));
+        grid.appendChild(b);
+        return b;
+      });
+
+      function tone(i) {
+        if (!audio) return;
+        const t = audio.currentTime;
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = BELL_TONES[i];
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.35, t + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
+        osc.connect(gain);
+        gain.connect(audio.destination);
+        osc.start(t);
+        osc.stop(t + 0.65);
+      }
+
+      function light(i) {
+        pads[i].classList.add('lit');
+        tone(i);
+        later(() => pads[i].classList.remove('lit'), BELL_LIT_MS);
+      }
+
+      function play() {
+        phase = 'play';
+        report('Слушай…');
+        sequence.forEach((pad, k) => later(() => light(pad), BELL_FIRST_MS + k * BELL_STEP_MS));
+        later(() => {
+          phase = 'input';
+          input = 0;
+          report('Твой ред: повтори ' + sequence.length + (sequence.length === 1 ? ' звънче.' : ' звънчета.'));
+        }, BELL_FIRST_MS + sequence.length * BELL_STEP_MS);
+      }
+
+      function nextRound() {
+        sequence.push(Math.floor(Math.random() * pads.length));
+        play();
+      }
+
+      function press(i) {
+        if (phase !== 'input') return;
+        light(i);
+        if (sequence[input] !== i) {
+          phase = 'play';
+          view.error('Грешка! Слушай отново.');
+          retrigger($('sensor-card'), 'shake');
+          later(() => { view.error(''); play(); }, BELL_RETRY_MS);
+          return;
+        }
+        input += 1;
+        if (input < sequence.length) return;
+        completed = sequence.length;
+        if (completed >= target) {
+          phase = 'done';
+          view.progress(1, 'Браво! Повтори всичките ' + target + ' звънчета.');
+          later(onWin, WIN_DELAY_MS);
+          return;
+        }
+        phase = 'wait';
+        report('Точно така!');
+        later(nextRound, BELL_NEXT_MS);
+      }
+
+      function start() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          try {
+            audio = new AudioCtx();
+            if (audio.state === 'suspended') audio.resume().catch(() => {});
+          } catch (e) {
+            audio = null;
+          }
+        }
+        view.startButton('', false);
+        nextRound();
+      }
+
+      area().appendChild(grid);
+      view.startButton('▶ Започни', true);
+      report('Натисни „Започни“ и слушай звънчетата.');
+      return {
+        start,
+        destroy() {
+          timers.forEach(clearTimeout);
+          if (audio) { try { audio.close(); } catch (e) { /* ignore */ } audio = null; }
+          clear();
+        }
+      };
+    }
+
+    function frost(difficulty, view, onWin) {
+      const goal = LEVELS.frost[difficulty];
+      const wrap = document.createElement('div');
+      wrap.className = 'frost-wrap';
+      const under = document.createElement('div');
+      under.className = 'frost-under';
+      const emoji = document.createElement('span');
+      emoji.className = 'frost-emoji';
+      emoji.textContent = '🕯️';
+      const label = document.createElement('span');
+      label.textContent = 'Вътре е топло';
+      under.append(emoji, label);
+      const canvas = document.createElement('canvas');
+      canvas.className = 'frost-canvas';
+      canvas.tabIndex = 0;
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', 'Заскрежено стъкло. Търкай с пръст или натискай интервал, за да го изчистиш.');
+      wrap.append(under, canvas);
+      area().appendChild(wrap);
+
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      let scale = 1;
+      let last = null;
+      let dirty = false;
+      let done = false;
+      let timer = 0;
+
+      function paint() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.round(rect.width * dpr));
+        canvas.height = Math.max(1, Math.round(rect.height * dpr));
+        scale = canvas.width / FROST.w;
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        const g = ctx.createLinearGradient(0, 0, FROST.w, FROST.h);
+        g.addColorStop(0, '#f3f8fc');
+        g.addColorStop(1, '#c7d9e7');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, FROST.w, FROST.h);
+        ctx.strokeStyle = 'rgba(255, 255, 255, .9)';
+        ctx.lineWidth = 1.2;
+        for (let k = 0; k < 40; k++) {
+          const x = Math.random() * FROST.w;
+          const y = Math.random() * FROST.h;
+          const r = 4 + Math.random() * 10;
+          for (let a = 0; a < 6; a++) {
+            const ang = a * Math.PI / 3;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + Math.cos(ang) * r, y + Math.sin(ang) * r);
+            ctx.stroke();
+          }
+        }
+        ctx.fillStyle = '#5f7d95';
+        ctx.font = '600 18px Rubik, system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Търкай тук', FROST.w / 2, FROST.h / 2 + 6);
+      }
+
+      function local(e) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: (e.clientX - rect.left) / rect.width * FROST.w, y: (e.clientY - rect.top) / rect.height * FROST.h };
+      }
+
+      function scrub(from, to) {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.lineCap = 'round';
+        ctx.lineWidth = FROST.brush * 2;
+        ctx.beginPath();
+        ctx.moveTo(from.x, from.y);
+        ctx.lineTo(to.x, to.y);
+        ctx.stroke();
+        ctx.globalCompositeOperation = 'source-over';
+        dirty = true;
+      }
+
+      function cleared() {
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        const step = FROST.sampleStep;
+        let total = 0;
+        let clear = 0;
+        for (let y = 0; y < canvas.height; y += step) {
+          for (let x = 0; x < canvas.width; x += step) {
+            total += 1;
+            if (data[(y * canvas.width + x) * 4 + 3] < 128) clear += 1;
+          }
+        }
+        return total ? clear / total : 0;
+      }
+
+      function check() {
+        if (!dirty || done) return;
+        dirty = false;
+        const fraction = cleared();
+        view.progress(fraction / goal, 'Изчистено: ' + Math.round(fraction * 100) + '% от ' + Math.round(goal * 100) + '%');
+        if (fraction >= goal) {
+          done = true;
+          canvas.classList.add('cleared');
+          view.progress(1, 'Стъклото е чисто!');
+          clearInterval(timer);
+          setTimeout(onWin, WIN_DELAY_MS + 300);
+        }
+      }
+
+      function down(e) {
+        if (done) return;
+        e.preventDefault();
+        last = local(e);
+        scrub(last, last);
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      }
+      function moveTo(e) {
+        if (!last || done) return;
+        const p = local(e);
+        scrub(last, p);
+        last = p;
+      }
+      function up() { last = null; }
+      function key(e) {
+        if (done || (e.key !== ' ' && e.key !== 'Enter')) return;
+        e.preventDefault();
+        const p = { x: Math.random() * FROST.w, y: Math.random() * FROST.h };
+        scrub(p, { x: p.x + 30, y: p.y + 10 });
+      }
+
+      canvas.addEventListener('pointerdown', down);
+      canvas.addEventListener('pointermove', moveTo);
+      canvas.addEventListener('pointerup', up);
+      canvas.addEventListener('pointercancel', up);
+      canvas.addEventListener('keydown', key);
+      paint();
+      timer = setInterval(check, FROST.checkMs);
+      view.startButton('', false);
+      view.progress(0, 'Изчистено: 0% от ' + Math.round(goal * 100) + '%');
+      return { start() {}, destroy() { clearInterval(timer); clear(); } };
+    }
+
+    function create(kind, difficulty, onWin) {
+      const view = Sensors.ui();
+      view.error('');
+      view.fallbackButton('', null);
+      if (kind === 'memory') return memory(difficulty, view, onWin);
+      if (kind === 'slide') return slide(difficulty, view, onWin);
+      if (kind === 'bells') return bells(difficulty, view, onWin);
+      return frost(difficulty, view, onWin);
+    }
+
+    return { create };
+  })();
+
   function showUnlock(payload) {
     currentPayload = payload;
     track('opened/' + TRACK_KIND[payload.k]);
@@ -2273,7 +2898,8 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     showView('unlock');
     document.title = payload.n + ' ти изпрати тайно послание';
     $('unlock-title').textContent = 'Тайно послание от ' + payload.n + '';
-    $('unlock-lead').textContent = (CHRISTMAS ? 'Коледното писмо е запечатано с восък. ' : 'Писмото е запечатано с восък. ') + GAME_INFO[payload.k].title + ', за да счупиш печата.';
+    const kind = payload.k === 'any' ? pickRandomGame() : payload.k;
+    $('unlock-lead').textContent = (CHRISTMAS ? 'Коледното писмо е запечатано с восък. ' : 'Писмото е запечатано с восък. ') + GAME_INFO[kind].title + ', за да счупиш печата.';
     $('game-card').hidden = true;
     $('sensor-card').hidden = true;
     $('riddle-card').hidden = true;
@@ -2286,10 +2912,10 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
       $('unlock-lead').textContent = 'Този браузър не може да отвори печата. Отвори линка в Chrome или Safari (през https://).';
       return;
     }
-    if (payload.k === 'r') {
+    if (kind === 'r') {
       $('riddle-q').textContent = payload.q;
       $('riddle-card').hidden = false;
-    } else if (payload.k === 'run') {
+    } else if (kind === 'run') {
       $('game-card').hidden = false;
       const status = $('game-status');
       currentGame = Runner3D.create($('game'), DIFFICULTY[payload.d], {
@@ -2297,10 +2923,10 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
         onWin: onGameWon
       });
     } else {
-      $('sensor-title').textContent = GAME_INFO[payload.k].title;
-      $('sensor-text').textContent = GAME_INFO[payload.k].text;
+      $('sensor-title').textContent = GAME_INFO[kind].title;
+      $('sensor-text').textContent = GAME_INFO[kind].text;
       $('sensor-card').hidden = false;
-      currentSensor = Sensors.create(payload.k, payload.d, onGameWon);
+      currentSensor = (PUZZLE_KINDS.includes(kind) ? Puzzles : Sensors).create(kind, payload.d, onGameWon);
     }
   }
 
@@ -2550,7 +3176,8 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     });
     $('sensor-start').addEventListener('click', onSensorStart);
     $('message').addEventListener('input', updateCounter);
-    $('random-riddle').addEventListener('click', randomRiddle);
+    randomRiddle();
+    MESSAGE_SOURCES.forEach((id) => $(id).addEventListener('click', () => chooseMessage(id)));
     $('copy-btn').addEventListener('click', onCopy);
     $('share-btn').addEventListener('click', onShare);
     $('preview-btn').addEventListener('click', onPreview);
