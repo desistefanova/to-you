@@ -237,6 +237,8 @@ legend { padding: 0; }
 }
 .letter-from { font-size: 14px; color: #7a5a3f; margin: 0 0 8px; }
 .letter-body { font-size: 19px; line-height: 32px; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.letter-link { color: var(--wax); text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
+.letter-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
 .result-link { font-size: 14px; }
 .offscreen { position: fixed; left: -9999px; top: 0; opacity: 0; }
 .toast {
@@ -257,8 +259,6 @@ legend { padding: 0; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
-.segmented.games { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
-.segmented.games span { min-height: 64px; }
 #tilt-canvas {
   display: block;
   width: 100%;
@@ -270,6 +270,7 @@ legend { padding: 0; }
   user-select: none;
   -webkit-user-select: none;
 }
+#tilt-canvas.wide { aspect-ratio: 16 / 10; max-width: 100%; }
 .wax-ring {
   --p: 0;
   width: 200px;
@@ -339,7 +340,10 @@ html.xmas .riddle-q { border-left-color: var(--gold); }
 html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
 #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 .wrap { position: relative; z-index: 1; }
-.segmented.games label.wide { grid-column: 1 / -1; }
+.emoji-bar { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; margin: 8px 0 0; }
+.emoji-btn { min-width: 0; min-height: 40px; padding: 4px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--field); font-size: 21px; line-height: 1; cursor: pointer; touch-action: manipulation; }
+.emoji-btn:active { transform: scale(.92); }
+.emoji-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .message-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 10px; }
 .message-tools .btn { padding: 10px 4px; font-size: 15px; border-color: var(--line); }
 .message-tools .btn[aria-pressed="true"] { background: var(--wax); border-color: var(--wax); color: var(--on-wax); }
@@ -459,6 +463,265 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     scroll-behavior: auto !important;
   }
 }
+:root {
+  --gold-top: #ffe58a;
+  --gold-mid: #ffc531;
+  --gold-bottom: #f29e0c;
+  --gold-edge: #b86f00;
+  --gold-ink: #2a1a00;
+  --gold-glow: rgba(242, 158, 12, .42);
+  --ghost-top: #ffffff;
+  --ghost-bottom: #f3ead8;
+  --ghost-edge: #d6c39c;
+  --go-top: #6ff0a4;
+  --go-bottom: #1fae5b;
+  --go-edge: #0c5c32;
+  --go-ink: #04210f;
+  --pro-top: #c58bff;
+  --pro-bottom: #7b3fe4;
+  --pro-edge: #3f1d80;
+  --arcade-top: #2f4a3b;
+  --arcade-bottom: #1b2c23;
+  --arcade-edge: #0e1813;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ghost-top: #2d3d33;
+    --ghost-bottom: #1f2b24;
+    --ghost-edge: #0c140f;
+  }
+}
+@keyframes btn-shine { 0%, 62% { left: -60%; } 100% { left: 130%; } }
+@keyframes art-float { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+@keyframes art-wobble { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+@keyframes pick-pop { from { transform: scale(.6); } to { transform: scale(1); } }
+
+.btn { border-radius: 16px; transition: transform .08s ease, box-shadow .08s ease, filter .2s ease; }
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  color: var(--gold-ink);
+  background: linear-gradient(180deg, var(--gold-top) 0%, var(--gold-mid) 48%, var(--gold-bottom) 100%);
+  box-shadow: 0 6px 0 var(--gold-edge), 0 12px 22px var(--gold-glow), inset 0 2px 0 rgba(255, 255, 255, .7);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .55);
+  margin-bottom: 6px;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .6), transparent);
+  transform: skewX(-20deg);
+  animation: btn-shine 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+.btn-primary:hover { filter: brightness(1.06) saturate(1.1); }
+.btn-primary:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--gold-edge), 0 4px 10px var(--gold-glow), inset 0 2px 0 rgba(255, 255, 255, .7); }
+.btn-ghost {
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--ghost-top), var(--ghost-bottom));
+  border: 2px solid var(--line);
+  box-shadow: 0 4px 0 var(--ghost-edge);
+  margin-bottom: 4px;
+}
+.btn-ghost:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ghost-edge); }
+.btn-ghost[aria-pressed="true"], .message-tools .btn[aria-pressed="true"] {
+  color: var(--go-ink);
+  background: linear-gradient(180deg, var(--go-top), var(--go-bottom));
+  border-color: var(--go-edge);
+  box-shadow: 0 4px 0 var(--go-edge), 0 0 18px rgba(31, 174, 91, .4);
+}
+.controls .btn { color: #ffd24a; background: linear-gradient(180deg, var(--arcade-top), var(--arcade-bottom)); border: 0; box-shadow: 0 5px 0 var(--arcade-edge), inset 0 1px 0 rgba(255, 255, 255, .15); }
+.controls .btn:active { color: var(--gold-ink); background: linear-gradient(180deg, var(--gold-top), var(--gold-bottom)); transform: translateY(4px); box-shadow: 0 1px 0 var(--gold-edge); }
+input[type="text"]:focus, textarea:focus { border-color: var(--gold-mid); box-shadow: 0 0 0 3px rgba(242, 176, 30, .28); }
+
+.segmented span {
+  font-weight: 700;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--ghost-top), var(--ghost-bottom));
+  box-shadow: 0 4px 0 var(--ghost-edge);
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.segmented label { margin-bottom: 4px; }
+.segmented input:active + span { transform: translateY(3px); box-shadow: 0 1px 0 var(--ghost-edge); }
+.segmented small { letter-spacing: .18em; color: #d49b12; font-size: 13px; }
+.segmented input:checked + span small { color: inherit; opacity: .9; }
+.segmented input[value="easy"]:checked + span { color: var(--go-ink); background: linear-gradient(180deg, var(--go-top), var(--go-bottom)); border-color: var(--go-edge); box-shadow: 0 4px 0 var(--go-edge), 0 0 18px rgba(31, 174, 91, .45); }
+.segmented input[value="medium"]:checked + span { color: var(--gold-ink); background: linear-gradient(180deg, var(--gold-top), var(--gold-bottom)); border-color: var(--gold-edge); box-shadow: 0 4px 0 var(--gold-edge), 0 0 18px var(--gold-glow); }
+.segmented input[value="hard"]:checked + span { color: #fff; background: linear-gradient(180deg, var(--pro-top), var(--pro-bottom)); border-color: var(--pro-edge); box-shadow: 0 4px 0 var(--pro-edge), 0 0 18px rgba(123, 63, 228, .45); }
+.meter { height: 16px; border-radius: 8px; }
+.meter-fill { background: linear-gradient(90deg, var(--gold-mid), var(--go-top)); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .45); }
+.emoji-btn { box-shadow: 0 3px 0 var(--ghost-edge); background: linear-gradient(180deg, var(--ghost-top), var(--ghost-bottom)); margin-bottom: 3px; }
+.emoji-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ghost-edge); }
+
+.games-legend { display: flex; align-items: baseline; justify-content: space-between; width: 100%; }
+.game-count { font-size: 13px; font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.game-gallery { margin: 0 -18px; }
+.game-track {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 18px 9% 16px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.game-track::-webkit-scrollbar { display: none; }
+.game-slide { position: relative; flex: 0 0 82%; margin: 0; scroll-snap-align: center; cursor: pointer; transform: scale(.93); opacity: .7; transition: transform .25s ease, opacity .25s ease; }
+.game-slide.selected { transform: scale(1); opacity: 1; }
+.game-slide input { position: absolute; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; margin: 0; }
+.game-card-inner {
+  position: relative;
+  display: block;
+  height: 100%;
+  padding: 8px 8px 14px;
+  border-radius: 20px;
+  color: #f4ecda;
+  background: linear-gradient(160deg, #223429, #0f1a14);
+  border: 2px solid rgba(255, 255, 255, .08);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .28);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.game-slide.selected .game-card-inner { border-color: var(--gold-mid); box-shadow: 0 0 0 3px rgba(255, 197, 49, .22), 0 0 28px rgba(255, 197, 49, .35), 0 14px 28px rgba(0, 0, 0, .3); }
+.game-slide input:focus-visible + .game-card-inner { outline: 3px solid var(--focus); outline-offset: 3px; }
+.game-meta { display: block; padding: 10px 8px 0; }
+.game-name { display: block; font-weight: 700; font-size: 18px; line-height: 1.25; }
+.game-desc { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: #c9d3c6; min-height: 4.2em; }
+.game-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tag { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; color: #f4ecda; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); }
+.game-pick { position: absolute; top: -11px; left: 0; right: 0; width: max-content; margin: 0 auto; z-index: 2; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink); background: linear-gradient(180deg, var(--gold-top), var(--gold-bottom)); box-shadow: 0 3px 0 var(--gold-edge), 0 6px 12px rgba(0, 0, 0, .3); opacity: 0; }
+.game-slide.selected .game-pick { opacity: 1; animation: pick-pop .25s ease-out; }
+.gallery-nav { display: flex; align-items: center; gap: 10px; padding: 0 18px; }
+.gallery-arrow { flex: 0 0 auto; width: 46px; height: 46px; padding: 0 0 3px; border: 0; border-radius: 50%; font: 700 26px/1 Rubik, system-ui, sans-serif; color: #ffd24a; background: linear-gradient(180deg, var(--arcade-top), var(--arcade-bottom)); box-shadow: 0 4px 0 var(--arcade-edge), inset 0 1px 0 rgba(255, 255, 255, .15); cursor: pointer; margin-bottom: 4px; }
+.gallery-arrow:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--arcade-edge); }
+.gallery-arrow:disabled { opacity: .35; cursor: default; }
+.gallery-arrow:focus-visible, .game-dot:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.game-dots { flex: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 0; }
+.game-dot { position: relative; width: 11px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; }
+.game-dot::before { content: ''; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-radius: 999px; background: var(--line); transform: translate(-50%, -50%); transition: width .2s ease, background .2s ease; }
+.game-dot[aria-current="true"] { width: 24px; }
+.game-dot[aria-current="true"]::before { width: 20px; background: linear-gradient(90deg, var(--gold-mid), var(--gold-bottom)); }
+
+.game-art { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; line-height: 1; }
+.game-art > span, .game-art > svg { position: absolute; }
+.art-badge { top: 8px; left: 8px; padding: 3px 8px; border-radius: 8px; font-size: 12px; font-weight: 700; color: #fff; background: rgba(0, 0, 0, .45); border: 1px solid rgba(255, 255, 255, .25); }
+.art-svg { inset: 8% 6%; width: 88%; height: 84%; }
+.float { animation: art-float 1.6s ease-in-out infinite alternate; }
+.wobble { animation: art-wobble .35s ease-in-out infinite alternate; }
+
+.art-any { background: radial-gradient(circle at 50% 42%, #8a5cff 0%, #3a1c8c 48%, #160a3a 100%); }
+.any-dice { left: 50%; top: 50%; margin: -34px 0 0 -34px; font-size: 64px; filter: drop-shadow(0 0 16px rgba(255, 210, 74, .75)); }
+.any-q { right: 12%; top: 14%; font-size: 40px; font-weight: 700; color: #ffd24a; text-shadow: 0 0 14px rgba(255, 210, 74, .8); }
+.any-i { font-size: 22px; opacity: .85; }
+.any-i1 { left: 9%; top: 14%; }
+.any-i2 { left: 14%; bottom: 14%; color: #fff; font-size: 26px; }
+.any-i3 { right: 10%; bottom: 14%; }
+.any-i4 { left: 30%; top: 8%; font-size: 18px; }
+.any-i5 { right: 30%; bottom: 8%; font-size: 18px; }
+
+.art-run { background: linear-gradient(180deg, #1b2a4a 0%, #4c6a92 58%, #e8f1f6 58%); }
+.run-road { left: -10%; right: -10%; bottom: 0; height: 42%; background: linear-gradient(180deg, #56677a, #2f3e4f); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); }
+.run-lane { left: 50%; bottom: 0; width: 4px; height: 42%; margin-left: -2px; background: repeating-linear-gradient(180deg, #ffd24a 0 9px, transparent 9px 18px); }
+.run-tree1 { left: 8%; bottom: 34%; font-size: 34px; }
+.run-tree2 { right: 7%; bottom: 38%; font-size: 26px; }
+.run-snowman { left: 50%; top: 44%; margin-left: -8px; font-size: 16px; }
+.run-runner { left: 50%; bottom: 4%; margin-left: -20px; font-size: 40px; }
+
+.art-duck { background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, .9) 0 1px, transparent 2px), radial-gradient(circle at 70% 15%, rgba(255, 255, 255, .8) 0 1px, transparent 2px), radial-gradient(circle at 85% 40%, rgba(255, 255, 255, .7) 0 1px, transparent 2px), linear-gradient(180deg, #12324a 0%, #3f6f8c 74%, #f4f8fb 74%); }
+.duck-svg { left: 14%; bottom: 20%; width: 27%; height: auto; }
+.duck-shout { left: 40%; top: 14%; padding: 5px 10px; border-radius: 12px; font-size: 14px; font-weight: 700; color: #1d130b; background: #fff; transform: rotate(-6deg); box-shadow: 0 3px 0 rgba(0, 0, 0, .2); }
+.duck-gift { right: 22%; bottom: 25%; font-size: 26px; }
+.duck-tree { right: 4%; bottom: 25%; font-size: 30px; }
+
+.art-maze, .art-holes { background: linear-gradient(135deg, #bfe0ef, #7fb0c8); }
+.art-maze .art-badge, .art-holes .art-badge { left: auto; right: 8px; }
+
+.art-tilt { background-color: #e8cfa3; background-image: repeating-linear-gradient(0deg, rgba(90, 56, 26, .1) 0 1px, transparent 1px 18px), repeating-linear-gradient(90deg, rgba(90, 56, 26, .1) 0 1px, transparent 1px 18px); }
+.tilt-hole { right: 24%; top: 26%; width: 44px; height: 44px; border-radius: 50%; background: #4a2f1b; box-shadow: 0 0 0 4px rgba(179, 38, 30, .35); }
+.tilt-drop { left: 26%; top: 48%; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e86a5f, #b3261e 60%, #7f1713); box-shadow: 3px 5px 6px rgba(0, 0, 0, .25); }
+.tilt-phone { left: 8%; top: 10%; font-size: 28px; transform: rotate(-18deg); }
+
+.art-chess { background: linear-gradient(135deg, #4a3020, #24160c); }
+.chess-mini { left: 50%; top: 8%; height: 84%; aspect-ratio: 1 / 1; transform: translateX(-50%); border: 3px solid #6b4a2b; border-radius: 6px; background-color: #f0dfbf; background-image: conic-gradient(#b38457 0 25%, transparent 0 50%, #b38457 0 75%, transparent 0); background-size: 50% 50%; }
+.cm { position: absolute; width: 25%; height: 25%; display: flex; align-items: center; justify-content: center; font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'Apple Symbols', 'DejaVu Sans', sans-serif; font-size: 26px; }
+.cm-bk { left: 50%; top: 0; color: #1d130b; }
+.cm-wq { left: 25%; top: 25%; color: #fffaf0; text-shadow: 0 0 1px #2b1a0e, 0 0 1px #2b1a0e, 0 0 1px #2b1a0e; }
+.cm-wn { left: 50%; top: 50%; color: #fffaf0; text-shadow: 0 0 1px #2b1a0e, 0 0 1px #2b1a0e, 0 0 1px #2b1a0e; }
+.cm-wk { left: 0; top: 75%; color: #fffaf0; text-shadow: 0 0 1px #2b1a0e, 0 0 1px #2b1a0e, 0 0 1px #2b1a0e; }
+.art-chess .art-badge { background: linear-gradient(180deg, var(--gold-top), var(--gold-bottom)); color: var(--gold-ink); border: 0; }
+
+.art-memory { background: radial-gradient(circle at 50% 30%, #2d5b8a, #12263d); }
+.mem-grid { left: 50%; top: 50%; width: 78%; transform: translate(-50%, -50%); display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.mem { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; border-radius: 8px; font-size: 16px; color: #fff; background: linear-gradient(160deg, #5b8fd6, #2f5fa8); box-shadow: 0 3px 0 #1d3f73; }
+.mem.up { font-size: 22px; background: linear-gradient(180deg, #fffdf8, #f0e6d0); box-shadow: 0 3px 0 #c9b48a, 0 0 14px rgba(255, 210, 74, .6); }
+
+.art-slide { background: linear-gradient(135deg, #1f5a6e, #0f2f3d); }
+.sl-grid { left: 50%; top: 50%; height: 84%; aspect-ratio: 1 / 1; transform: translate(-50%, -50%); display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.sl { display: flex; align-items: center; justify-content: center; border-radius: 6px; font-size: 18px; font-weight: 700; color: #0f3a4c; background: linear-gradient(160deg, #e9f7fc, #a9d8ea); box-shadow: 0 2px 0 #5f9fb8; }
+.sl.gap { background: rgba(0, 0, 0, .25); box-shadow: none; }
+
+.art-bells { background: radial-gradient(circle at 50% 100%, #4a1d3a, #1a0f24); }
+.bl { top: 38%; width: 17%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 24px; box-shadow: 0 4px 0 rgba(0, 0, 0, .35); }
+.bl-1 { left: 8%; background: #c62828; }
+.bl-2 { left: 30%; background: #2f8a4c; }
+.bl-3 { left: 52%; background: #d6a419; }
+.bl-4 { left: 74%; background: #2f6fd6; }
+.bl.lit { transform: scale(1.12); box-shadow: 0 0 0 4px rgba(255, 255, 255, .6), 0 0 26px rgba(111, 240, 164, .9); }
+.bl-notes { left: 36%; top: 10%; font-size: 22px; color: #ffd24a; }
+
+.art-frost { background: radial-gradient(circle at 55% 60%, #ffcf7a 0%, #c46a1f 35%, #3a1d0d 75%); }
+.fr-tree { left: 50%; top: 50%; margin: -24px 0 0 -22px; font-size: 46px; }
+.fr-glass { inset: 0; background: radial-gradient(circle at 54% 56%, transparent 0 21%, rgba(232, 244, 250, .55) 27%, rgba(240, 248, 252, .94) 38%); }
+.fr-frame { inset: 0; border: 6px solid #6b4a2b; background: linear-gradient(90deg, transparent calc(50% - 3px), #6b4a2b calc(50% - 3px) calc(50% + 3px), transparent calc(50% + 3px)), linear-gradient(180deg, transparent calc(50% - 3px), #6b4a2b calc(50% - 3px) calc(50% + 3px), transparent calc(50% + 3px)); border-radius: 14px; }
+.fr-finger { right: 14%; bottom: 10%; font-size: 30px; }
+
+.art-shake { background: radial-gradient(circle at 50% 50%, #2f6b3f, #0f2a19); }
+.sh-seal { left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e0574b, #b3261e 60%, #7f1713); opacity: .55; }
+.sh-phone { left: 50%; top: 50%; margin: -24px 0 0 -18px; font-size: 44px; }
+.sh-l, .sh-r { top: 36%; font-size: 30px; font-weight: 700; color: #ffd24a; letter-spacing: -.1em; }
+.sh-l { left: 22%; }
+.sh-r { right: 22%; }
+
+.art-hold { background: radial-gradient(circle at 50% 45%, #f3e3c3, #c9a878); }
+.hd-ring { left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: conic-gradient(var(--gold-mid) 0 68%, rgba(0, 0, 0, .15) 68%); }
+.hd-seal { position: absolute; inset: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e86a5f, #b3261e 60%, #7f1713); }
+.hd-finger { left: 54%; top: 46%; font-size: 40px; }
+
+.art-sing { background: linear-gradient(180deg, #2a0f3d, #6b1f6b); }
+.sg-light { left: 30%; top: 0; width: 40%; height: 100%; background: linear-gradient(180deg, rgba(255, 240, 200, .35), rgba(255, 240, 200, 0)); clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); }
+.sg-mic { left: 50%; top: 50%; margin: -26px 0 0 -24px; font-size: 48px; }
+.sg-n1 { left: 22%; top: 18%; font-size: 30px; color: #ffd24a; }
+.sg-n2 { right: 20%; top: 28%; font-size: 34px; color: #ff9bd2; animation-delay: .5s; }
+.sg-n3 { right: 34%; bottom: 10%; font-size: 22px; color: #9be7ff; }
+
+.art-riddle { background: radial-gradient(circle at 30% 30%, #fbf0d6, #e2c896); }
+.rd-q { left: 6%; top: 50%; margin-top: -40px; font-size: 80px; font-weight: 700; color: #7b3fe4; text-shadow: 0 4px 0 rgba(63, 29, 128, .25); }
+.rd-text { left: 34%; right: 6%; top: 50%; transform: translateY(-50%); font-size: 15px; line-height: 1.35; font-style: italic; color: #3b2516; }
+.rd-lock { right: 6%; bottom: 8%; font-size: 22px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary::after { animation: none; display: none; }
+  .float, .wobble, .game-slide.selected .game-pick { animation: none; }
+  .game-slide, .btn, .segmented span { transition: none; }
+}
+body.composing .stage, body.composing #create-title, body.composing #create-lead { display: none; }
+body.composing #view-create { padding-top: 4px; }
+.hero-cta { max-width: 360px; margin: 18px auto 8px; }
+.btn-hero { min-height: 62px; font-size: 18px; border-radius: 18px; }
+.hero-perks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.hero-perks li { padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--on-bg, var(--ink)); background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .2); }
+.back-btn { display: inline-flex; align-items: center; min-height: 40px; margin: -6px 0 10px -4px; padding: 6px 14px 6px 10px; border: 2px solid var(--line); border-radius: 999px; font: 700 14px/1 Rubik, system-ui, sans-serif; color: var(--ink); background: linear-gradient(180deg, var(--ghost-top), var(--ghost-bottom)); box-shadow: 0 3px 0 var(--ghost-edge); cursor: pointer; }
+.back-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ghost-edge); }
+.back-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+#create-form:focus { outline: none; }
 </style>
 </head>
 <body>
@@ -507,9 +770,18 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
 
   <section id="view-create" hidden>
     <h1 id="create-title">Изпрати тайно послание</h1>
-    <p class="lead">Напиши послание, избери игра за печата и прати линка в чата. Без регистрация и парола.</p>
+    <p class="lead" id="create-lead">Напиши послание, избери игра за печата и прати линка в чата. Без регистрация и парола.</p>
+    <div class="hero-cta" id="hero-cta">
+      <button type="button" class="btn btn-primary btn-hero" id="start-compose">✍️ Напиши тайно послание</button>
+      <ul class="hero-perks">
+        <li>🎮 15 игри</li>
+        <li>🔒 без регистрация</li>
+        <li>💬 Viber · Messenger · WhatsApp</li>
+      </ul>
+    </div>
 
-    <form id="create-form" class="card" novalidate>
+    <form id="create-form" class="card" novalidate hidden tabindex="-1">
+      <button type="button" class="back-btn" id="back-hero">‹ Назад</button>
       <div class="field">
         <label for="from">От кого</label>
         <input type="text" id="from" maxlength="40" autocomplete="nickname" placeholder="Например: Мария" required>
@@ -523,36 +795,96 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
         </div>
         <div id="message-box" hidden>
           <textarea id="message" maxlength="1000" placeholder="Какво искаш да кажеш?" required aria-describedby="message-count"></textarea>
+          <div class="emoji-bar" id="emoji-bar" role="group" aria-label="Добави емоджи"></div>
           <p class="counter" id="message-count">0 / 1000</p>
         </div>
       </div>
 
-      <fieldset>
-        <legend class="legend">Избери игра за печата</legend>
-        <div class="segmented games">
-          <label class="wide"><input type="radio" name="challenge" value="any"><span>🎲 Случайна игра<small>изненада при всяко отваряне</small></span></label>
-          <label><input type="radio" name="challenge" value="run" checked><span>🏃 3D писта<small>тичане и скокове</small></span></label>
-          <label><input type="radio" name="challenge" value="tilt"><span>📱 Наклони<small>сензор за наклон</small></span></label>
-          <label><input type="radio" name="challenge" value="maze"><span>🌀 Снежен лабиринт<small>топче с наклон</small></span></label>
-          <label><input type="radio" name="challenge" value="holes"><span>🕳️ Ледени дупки<small>топче покрай дупки</small></span></label>
-          <label><input type="radio" name="challenge" value="shake"><span>🫨 Разклати<small>сензор за движение</small></span></label>
-          <label><input type="radio" name="challenge" value="hold"><span>👆 Задръж печата<small>натиск по екрана</small></span></label>
-          <label><input type="radio" name="challenge" value="sing"><span>🎤 Изпей<small>микрофон</small></span></label>
-          <label><input type="radio" name="challenge" value="r"><span>🧩 Гатанка<small>зимна гатанка</small></span></label>
-          <label><input type="radio" name="challenge" value="chess"><span>♞ Шах и мат<small>шахматна задача</small></span></label>
-          <label><input type="radio" name="challenge" value="memory"><span>🃏 Зимни двойки<small>игра на памет</small></span></label>
-          <label><input type="radio" name="challenge" value="slide"><span>🧊 Ледени плочки<small>пъзел</small></span></label>
-          <label><input type="radio" name="challenge" value="bells"><span>🔔 Звънчета<small>повтори мелодията</small></span></label>
-          <label><input type="radio" name="challenge" value="frost"><span>❄️ Изчисти скрежа<small>търкай с пръст</small></span></label>
+      <fieldset class="games-set">
+        <legend class="legend games-legend">Избери игра за печата <span class="game-count" id="game-count" aria-hidden="true"></span></legend>
+        <div class="game-gallery">
+          <div class="game-track" id="game-track">
+            <label class="game-slide"><input type="radio" name="challenge" value="any"><span class="game-card-inner">
+              <span class="game-art art-any" aria-hidden="true"><span class="any-dice float">🎲</span><span class="any-q">?</span><span class="any-i any-i1">🦆</span><span class="any-i any-i2">♞</span><span class="any-i any-i3">❄️</span><span class="any-i any-i4">🔔</span><span class="any-i any-i5">🌀</span></span>
+              <span class="game-meta"><span class="game-name">🎲 Случайна игра</span><span class="game-desc">Изненада! При всяко отваряне на линка се пада различна игра.</span><span class="game-tags"><span class="tag">🎁 изненада</span><span class="tag">⏱ 1–3 мин</span></span></span>
+              <span class="game-pick">✓ Избрана</span></span></label>
+            <label class="game-slide"><input type="radio" name="challenge" value="run" checked><span class="game-card-inner">
+              <span class="game-art art-run" aria-hidden="true"><span class="run-road"></span><span class="run-lane"></span><span class="run-tree1">🎄</span><span class="run-tree2">🎄</span><span class="run-snowman">⛄</span><span class="run-runner float">🏃</span><span class="art-badge">3D</span></span>
+              <span class="game-meta"><span class="game-name">🏃 3D писта</span><span class="game-desc">Тичай по зимна писта, сменяй платната и прескачай препятствията до печата.</span><span class="game-tags"><span class="tag">👆 плъзгане</span><span class="tag">⏱ 1–3 мин</span></span></span>
+              <span class="game-pick">✓ Избрана</span></span></label>
+            <label class="game-slide"><input type="radio" name="challenge" value="duck"><span class="game-card-inner">
+              <span class="game-art art-duck" aria-hidden="true">
+                <svg class="duck-svg float" viewBox="0 0 60 56"><path d="M27 46v6M34 46v6" stroke="#e8772e" stroke-width="3" stroke-linecap="round"/><ellipse cx="30" cy="38" rx="15" ry="10" fill="#f5c518"/><circle cx="41" cy="24" r="8" fill="#f5c518"/><ellipse cx="27" cy="37" rx="8" ry="5" transform="rotate(-12 27 37)" fill="#e0a800"/><path d="M47 22l9 3-9 3z" fill="#e8772e"/><circle cx="43" cy="22" r="1.6" fill="#1d130b"/><path d="M33 19l15-1L24 6z" fill="#c62828"/><rect x="32" y="16" width="17" height="4" rx="2" fill="#fff"/><circle cx="24" cy="6" r="3.2" fill="#fff"/></svg>
+                <span class="duck-shout">КВААК!</span><span class="duck-gift">🎁</span><span class="duck-tree">🎄</span></span>
+              <span class="game-meta"><span class="game-name">🦆 Скачащо пате</span><span class="game-desc">Пате с коледна шапка тича по снега. Викай силно и то прескача препятствията!</span><span class="game-tags"><span class="tag">🎤 викане</span><span class="tag">⏱ ~1 мин</span></span></span>
+              <span class="game-pick">✓ Избрана</span></span></label>
+            <label class="game-slide"><input type="radio" name="challenge" value="maze"><span class="game-card-inner">
+              <span class="game-art art-maze" aria-hidden="true">
+                <svg class="art-svg" viewBox="0 0 160 90"><rect x="3" y="3" width="154" height="84" rx="6" fill="none" stroke="#fff" stroke-width="3"/><path d="M32 3v30h30v30M92 3v40h38v30M32 63h30M132 18h25M62 63v24M100 63h-8" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="17" cy="17" r="7" fill="#fff" stroke="#9cc3d6" stroke-width="1.5"/><text x="145" y="80" font-size="16" text-anchor="middle">🎁</text></svg>
+                <span class="art-badge">📱</span></span>
+              <span class="game-meta"><span class="game-name">🌀 Снежен лабиринт</span><span class="game-desc">Накланяй телефона и търкулни снежната топка през ледения лабиринт до подаръка.</span><span class="game-tags"><span class="tag">📱 наклон</span><span class="tag">⏱ 1–2 мин</span></span></span>
+              <span class="game-pick">✓ Избрана</span></span></label>
+            <label class="game-slide"><input type="radio" name="challenge" value="holes"><span class="game-card-inner">
+              <span class="game-art art-holes" aria-hidden="true">
+                <svg class="art-svg" viewBox="0 0 160 90"><rect x="0" y="28" width="124" height="4" rx="2" fill="#fff"/><rect x="36" y="58" width="124" height="4" rx="2" fill="#fff"/><circle cx="82" cy="12" r="8" fill="#0b2433" stroke="#6f9fb6" stroke-width="2"/><circle cx="66" cy="48" r="8" fill="#0b2433" stroke="#6f9fb6" stroke-width="2"/><circle cx="100" cy="74" r="8" fill="#0b2433" stroke="#6f9fb6" stroke-width="2"/><circle cx="18" cy="15" r="6" fill="#fff" stroke="#9cc3d6" stroke-width="1.5"/><text x="146" y="81" font-size="15" text-anchor="middle">🎁</text></svg>
+                <span class="art-badge">📱</span></span>
+              <span class="game-meta"><span class="game-name">🕳️ Ледени дупки</span><span class="game-desc">Води топката по ледените коридори. Пропадне ли в дупка — редът почва отначало.</span><span class="game-tags"><span class="tag">📱 наклон</span><span class="tag">⏱ 1–2 мин</span></span></span>
+              <span class="game-pick">✓ Избрана</span></span></label>
+            <label class="game-slide"><input type="radio" name="challenge" value="tilt"><span class="game-card-inner">
+              <span class="game-art art-tilt" aria-hidden="true"><span class="tilt-hole"></span><span class="tilt-drop float"></span><span class="tilt-phone">📱</span></span>
+              <span class="game-meta"><span class="game-name">📱 Наклони</span><span class="game-desc">Търкулни восъчната капка в дупката, като накланяш телефона.</span><span class="game-tags"><span class="tag">📱 наклон</span><span class="tag">⏱ ~1 мин</span></span></span>
+              <span class="game-pick">✓ Избрана</span></span></label>
+            <label class="game-slide"><input type="radio" name="challenge" value="chess"><span class="game-card-inner">
+              <span class="game-art art-chess" aria-hidden="true"><span class="chess-mini"><span class="cm cm-bk">♚</span><span class="cm cm-wq">♛</span><span class="cm cm-wn">♞</span><span class="cm cm-wk">♚</span></span><span class="art-badge">Мат в 2</span></span>
+              <span class="game-meta"><span class="game-name">♞ Шах и мат</span><span class="game-desc">Шахматна задача: дай мат с 1 или 2 хода. Компютърът се защитава.</span><span class="game-tags"><span class="tag">🧠 логика</span><span class="tag">⏱ 1–3 мин</span></span></span>
+              <span class="game-pick">✓ Избрана</span></span></label>
+            <label class="game-slide"><input type="radio" name="challenge" value="memory"><span class="game-card-inner">
+              <span class="game-art art-memory" aria-hidden="true"><span class="mem-grid"><span class="mem">❄</span><span class="mem up">⛄</span><span class="mem">❄</span><span class="mem">❄</span><span class="mem">❄</span><span class="mem">❄</span><span class="mem up">⛄</span><span class="mem">❄</span></span></span>
+              <span class="game-meta"><span class="game-name">🃏 Зимни двойки</span><span class="game-desc">Обръщай картите по две и намери всички еднакви двойки.</span><span class="game-tags"><span class="tag">🧠 памет</span><span class="tag">⏱ ~1 мин</span></span></span>
+              <span class="game-pick">✓ Избрана</span></span></label>
+            <label class="game-slide"><input type="radio" name="challenge" value="slide"><span class="game-card-inner">
+              <span class="game-art art-slide" aria-hidden="true"><span class="sl-grid"><span class="sl">1</span><span class="sl">2</span><span class="sl">3</span><span class="sl">4</span><span class="sl">5</span><span class="sl">6</span><span class="sl">7</span><span class="sl gap"></span><span class="sl">8</span></span></span>
+              <span class="game-meta"><span class="game-name">🧊 Ледени плочки</span><span class="game-desc">Плъзгай ледените плочки и ги подреди от 1 нататък.</span><span class="game-tags"><span class="tag">🧩 пъзел</span><span class="tag">⏱ 1–3 мин</span></span></span>
+              <span class="game-pick">✓ Избрана</span></span></label>
+            <label class="game-slide"><input type="radio" name="challenge" value="bells"><span class="game-card-inner">
+              <span class="game-art art-bells" aria-hidden="true"><span class="bl bl-1">🔔</span><span class="bl bl-2 lit">🔔</span><span class="bl bl-3">🔔</span><span class="bl bl-4">🔔</span><span class="bl-notes float">♪ ♫</span></span>
+              <span class="game-meta"><span class="game-name">🔔 Звънчета</span><span class="game-desc">Слушай мелодията на звънчетата и я повтори в същия ред.</span><span class="game-tags"><span class="tag">🎵 слух</span><span class="tag">⏱ ~1 мин</span></span></span>
+              <span class="game-pick">✓ Избрана</span></span></label>
+            <label class="game-slide"><input type="radio" name="challenge" value="frost"><span class="game-card-inner">
+              <span class="game-art art-frost" aria-hidden="true"><span class="fr-tree">🎄</span><span class="fr-glass"></span><span class="fr-frame"></span><span class="fr-finger float">👆</span></span>
+              <span class="game-meta"><span class="game-name">❄️ Изчисти скрежа</span><span class="game-desc">Търкай с пръст по заскреженото стъкло и виж какво свети отвътре.</span><span class="game-tags"><span class="tag">👆 търкане</span><span class="tag">⏱ &lt;1 мин</span></span></span>
+              <span class="game-pick">✓ Избрана</span></span></label>
+            <label class="game-slide"><input type="radio" name="challenge" value="shake"><span class="game-card-inner">
+              <span class="game-art art-shake" aria-hidden="true"><span class="sh-seal"></span><span class="sh-phone wobble">📱</span><span class="sh-l">((</span><span class="sh-r">))</span></span>
+              <span class="game-meta"><span class="game-name">🫨 Разклати</span><span class="game-desc">Разтръскай телефона енергично, докато восъчният печат се пропука.</span><span class="game-tags"><span class="tag">📳 движение</span><span class="tag">⏱ &lt;1 мин</span></span></span>
+              <span class="game-pick">✓ Избрана</span></span></label>
+            <label class="game-slide"><input type="radio" name="challenge" value="hold"><span class="game-card-inner">
+              <span class="game-art art-hold" aria-hidden="true"><span class="hd-ring"><span class="hd-seal"></span></span><span class="hd-finger">👆</span></span>
+              <span class="game-meta"><span class="game-name">👆 Задръж печата</span><span class="game-desc">Задръж пръст върху печата, докато восъкът се затопли и поддаде.</span><span class="game-tags"><span class="tag">👆 натиск</span><span class="tag">⏱ секунди</span></span></span>
+              <span class="game-pick">✓ Избрана</span></span></label>
+            <label class="game-slide"><input type="radio" name="challenge" value="sing"><span class="game-card-inner">
+              <span class="game-art art-sing" aria-hidden="true"><span class="sg-light"></span><span class="sg-mic">🎤</span><span class="sg-n1 float">♪</span><span class="sg-n2 float">♫</span><span class="sg-n3">♪</span></span>
+              <span class="game-meta"><span class="game-name">🎤 Изпей</span><span class="game-desc">Пей или тананикай мелодия — печатът се топи само от глас с тон.</span><span class="game-tags"><span class="tag">🎤 пеене</span><span class="tag">⏱ секунди</span></span></span>
+              <span class="game-pick">✓ Избрана</span></span></label>
+            <label class="game-slide"><input type="radio" name="challenge" value="r"><span class="game-card-inner">
+              <span class="game-art art-riddle" aria-hidden="true"><span class="rd-q">?</span><span class="rd-text">„Мост без дъски и без пирони, а зиме сам се строи…“</span><span class="rd-lock">🔐</span></span>
+              <span class="game-meta"><span class="game-name">🧩 Гатанка</span><span class="game-desc">Зимна гатанка. Посланието е шифровано с отговора — само който го знае, ще го прочете.</span><span class="game-tags"><span class="tag">🔐 шифровано</span><span class="tag">🧠 мислене</span></span></span>
+              <span class="game-pick">✓ Избрана</span></span></label>
+          </div>
+          <div class="gallery-nav">
+            <button type="button" class="gallery-arrow" id="game-prev" aria-label="Предишна игра">‹</button>
+            <div class="game-dots" id="game-dots"></div>
+            <button type="button" class="gallery-arrow" id="game-next" aria-label="Следваща игра">›</button>
+          </div>
         </div>
       </fieldset>
 
       <fieldset id="difficulty-set">
         <legend class="legend">Трудност</legend>
         <div class="segmented">
-          <label><input type="radio" name="difficulty" value="easy"><span>Лесно</span></label>
-          <label><input type="radio" name="difficulty" value="medium" checked><span>Средно</span></label>
-          <label><input type="radio" name="difficulty" value="hard"><span>Трудно</span></label>
+          <label><input type="radio" name="difficulty" value="easy"><span>Лесно<small>★☆☆</small></span></label>
+          <label><input type="radio" name="difficulty" value="medium" checked><span>Средно<small>★★☆</small></span></label>
+          <label><input type="radio" name="difficulty" value="hard"><span>Трудно<small>★★★</small></span></label>
         </div>
       </fieldset>
       <p class="help" id="challenge-help"></p>
@@ -667,9 +999,10 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     frost: { easy: 0.5, medium: 0.7, hard: 0.85 },
     maze: { easy: 5, medium: 7, hard: 9 },
     holes: { easy: { rows: 3, holes: 1 }, medium: { rows: 4, holes: 2 }, hard: { rows: 5, holes: 3 } },
-    chess: { easy: [1], medium: [2], hard: [2, 2] }
+    chess: { easy: [1], medium: [2], hard: [2, 2] },
+    duck: { easy: 6, medium: 10, hard: 15 }
   };
-  const GAME_KINDS = ['run', 'tilt', 'maze', 'holes', 'shake', 'hold', 'sing', 'memory', 'slide', 'bells', 'frost', 'chess', 'any'];
+  const GAME_KINDS = ['run', 'tilt', 'maze', 'holes', 'shake', 'hold', 'sing', 'memory', 'slide', 'bells', 'frost', 'chess', 'duck', 'any'];
   const PUZZLE_KINDS = ['memory', 'slide', 'bells', 'frost', 'chess'];
   const PAYLOAD_VERSION = 1;
   const PBKDF2_ITERATIONS = 150000;
@@ -677,13 +1010,16 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
   const IV_BYTES = 12;
   const LIMITS = { name: 40, message: 1000, question: 300, answer: 60, hint: 120 };
   const WRONG_BEFORE_HINT = 2;
+  const LINK_PATTERN = /https?:\/\/[^\s<>"']+/gi;
+  const LINK_TRAILING = /[.,;:!?)\]}»“”„]+$/;
+  const LINK_PROTOCOLS = ['https:', 'http:'];
   const OG_TITLE = 'Имаш тайно послание 🔒';
   const TRACKING = {
     endpoint: 'https://monitordash.takecontrolsoft.eu/api/tracking/visit',
     siteId: '87744367FE3C46499610686C733E74F7',
     host: 'toyou.mobisync.eu'
   };
-  const TRACK_KIND = { r: 'riddle', run: 'run', tilt: 'tilt', shake: 'shake', hold: 'hold', sing: 'sing', memory: 'memory', slide: 'slide', bells: 'bells', frost: 'frost', maze: 'maze', holes: 'holes', chess: 'chess', any: 'random' };
+  const TRACK_KIND = { r: 'riddle', run: 'run', tilt: 'tilt', shake: 'shake', hold: 'hold', sing: 'sing', memory: 'memory', slide: 'slide', bells: 'bells', frost: 'frost', maze: 'maze', holes: 'holes', chess: 'chess', duck: 'duck', any: 'random' };
 
   function track(event) {
     if (location.hostname !== TRACKING.host || !window.fetch) return;
@@ -731,6 +1067,11 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     { q: 'Яде дърва, а сит не става; грее, а слънце не е.', a: 'огън', h: 'Пали се в камината.' },
     { q: 'Рогат е и шейна тегли, Дядо Коледа вози.', a: 'елен', h: 'Рудолф е един от тях.' },
     { q: 'Бяло кълбо по двора търкаляш, а то все по-голямо става.', a: 'снежна топка', h: 'С нея се замерват децата.' }
+  ];
+
+  const EMOJIS = [
+    ['🎄', 'елха'], ['🎁', 'подарък'], ['⛄', 'снежен човек'], ['❄️', 'снежинка'], ['⭐', 'звезда'], ['🔔', 'звънче'], ['🎅', 'Дядо Коледа'], ['🦌', 'елен'], ['🍪', 'курабийка'],
+    ['❤️', 'сърце'], ['😘', 'целувка'], ['🤗', 'прегръдка'], ['😊', 'усмивка'], ['😂', 'смях'], ['🥂', 'наздраве'], ['☕', 'чаша'], ['✨', 'искри'], ['💌', 'писмо']
   ];
 
   const FORTUNES = [
@@ -1642,6 +1983,11 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
       text: 'Накланяй телефона и води снежната топка до подаръка. Заобикаляй дупките в леда — ако пропадне, почваш реда отначало.',
       help: (d) => 'Получателят води топче с наклон по ' + LEVELS.holes[d].rows + ' ледени коридора, без да пропадне в дупките.'
     },
+    duck: {
+      title: 'Помогни на патето',
+      text: 'Патето с коледна шапка тича по снега. Викай силно, когато наближи препятствие, и то ще скочи!',
+      help: (d) => 'Получателят вика в микрофона, за да прескочи патето ' + LEVELS.duck[d] + ' препятствия.'
+    },
     shake: {
       title: 'Разклати телефона',
       text: 'Разтръсквай телефона енергично, докато печатът се пропука. Ако спреш, восъкът пак се втвърдява!',
@@ -1703,6 +2049,12 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     const TILT = { size: 300, ball: 14, hole: 24, accel: 950, friction: 1.6, bounce: 0.45, maxDeg: 28, settle: 0.5 };
     const SING = { minRms: 0.012, clarity: 0.8, minHz: 80, maxHz: 1000, fft: 2048 };
     const BALL = { size: 300, accel: 720, friction: 1.4, bounce: 0.35, maxSpeed: 260, wall: 5, gap: 64, edge: 26, fallSeconds: 0.4, goal: 18 };
+    const DUCK = {
+      w: 320, h: 200, ground: 168, x: 70, jump: 360, gravity: 900, speed: 120, speedUp: 3,
+      firstGap: 1.6, gapMin: 1.3, gapMax: 2.4, hurtSeconds: 0.8, flakes: 40, fft: 1024,
+      minShout: 0.05, minFloor: 0.004, floorFactor: 5,
+      sizes: { snowman: [22, 40], gift: [22, 22], ice: [24, 26], tree: [24, 36] }
+    };
     const KEY_AXES = { ArrowLeft: ['x', -1], ArrowRight: ['x', 1], ArrowUp: ['y', -1], ArrowDown: ['y', 1] };
 
     function ui() {
@@ -2329,6 +2681,303 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
       };
     }
 
+    function duck(level, view, onWin) {
+      const canvas = $('tilt-canvas');
+      const label = canvas.getAttribute('aria-label');
+      const ctx = canvas.getContext('2d');
+      const W = DUCK.w;
+      const H = DUCK.h;
+      const ground = DUCK.ground;
+      const kinds = ['snowman', 'gift', 'ice', 'tree'];
+      const flakes = Array.from({ length: DUCK.flakes }, () => ({ x: Math.random() * W, y: Math.random() * ground, s: 0.6 + Math.random() * 1.6 }));
+      let mode = 'idle';
+      let stream = null;
+      let audio = null;
+      let analyser = null;
+      let buf = null;
+      let volume = 0;
+      let floor = DUCK.minFloor;
+      let loud = false;
+      let y = 0;
+      let vy = 0;
+      let obstacles = [];
+      let nextIn = DUCK.firstGap;
+      let cleared = 0;
+      let hits = 0;
+      let hurt = 0;
+      let note = '';
+      let t = 0;
+      let raf = 0;
+      let last = 0;
+      let done = false;
+
+      canvas.hidden = false;
+      canvas.classList.add('wide');
+      canvas.setAttribute('aria-label', 'Пате с коледна шапка тича по снега. Викай, за да скочи над препятствията.');
+
+      function size() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.round(rect.width * dpr));
+        canvas.height = Math.max(1, Math.round(rect.width * dpr * H / W));
+      }
+
+      function report() {
+        const how = mode === 'tap' ? 'Докосни, за да скочи.' : 'Викай, за да скочи!';
+        view.progress(cleared / level, (note || how) + ' Прескочени: ' + cleared + ' / ' + level + (hits ? ' · Блъсвания: ' + hits : ''));
+      }
+
+      function jump() {
+        if (done || mode === 'idle' || y > 0.5) return;
+        vy = DUCK.jump;
+      }
+
+      function begin(next) {
+        mode = next;
+        obstacles = [];
+        nextIn = DUCK.firstGap;
+        view.startButton('', false);
+        report();
+        if (!raf) raf = requestAnimationFrame(frame);
+      }
+
+      async function start() {
+        view.error('');
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { offerTap('Този браузър не дава достъп до микрофона.'); return; }
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) { offerTap('Този браузър не може да слуша звук.'); return; }
+        try {
+          audio = new AudioCtx();
+          stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+          if (audio.state === 'suspended') await audio.resume();
+        } catch (e) {
+          offerTap('Нямам достъп до микрофона. Разреши го и опитай пак.');
+          return;
+        }
+        const source = audio.createMediaStreamSource(stream);
+        analyser = audio.createAnalyser();
+        analyser.fftSize = DUCK.fft;
+        source.connect(analyser);
+        buf = new Float32Array(analyser.fftSize);
+        view.fallbackButton('Не мога да викам — ще скачам с докосване', useTap);
+        begin('voice');
+      }
+
+      function offerTap(message) {
+        stopAudio();
+        view.error(message);
+        view.startButton('Опитай пак', true);
+        view.fallbackButton('Скачай с докосване вместо това', useTap);
+      }
+
+      function useTap() {
+        stopAudio();
+        view.error('');
+        view.fallbackButton('', null);
+        begin('tap');
+      }
+
+      function listen() {
+        if (!analyser) return;
+        analyser.getFloatTimeDomainData(buf);
+        let sum = 0;
+        for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+        const rms = Math.sqrt(sum / buf.length);
+        volume = Math.max(rms, volume * 0.85);
+        const threshold = Math.max(DUCK.minShout, floor * DUCK.floorFactor);
+        if (rms < threshold) floor = Math.max(DUCK.minFloor, floor * 0.98 + rms * 0.02);
+        const now = rms >= threshold;
+        if (now && !loud) jump();
+        loud = now;
+      }
+
+      function update(dt) {
+        t += dt;
+        if (mode === 'voice') listen();
+        vy -= DUCK.gravity * dt;
+        y = Math.max(0, y + vy * dt);
+        if (y === 0 && vy < 0) vy = 0;
+        hurt = Math.max(0, hurt - dt);
+        const speed = DUCK.speed + cleared * DUCK.speedUp;
+        nextIn -= dt;
+        if (nextIn <= 0) {
+          const kind = kinds[Math.floor(Math.random() * kinds.length)];
+          obstacles.push({ kind, x: W + 20, w: DUCK.sizes[kind][0], h: DUCK.sizes[kind][1], hit: false, passed: false });
+          nextIn = DUCK.gapMin + Math.random() * (DUCK.gapMax - DUCK.gapMin);
+        }
+        const duckBox = { l: DUCK.x - 13, r: DUCK.x + 13, b: ground - y, t: ground - y - 26 };
+        obstacles.forEach((o) => {
+          o.x -= speed * dt;
+          if (!o.hit && !o.passed && duckBox.r > o.x + 3 && duckBox.l < o.x + o.w - 3 && duckBox.b > ground - o.h + 3) {
+            o.hit = true;
+            hits += 1;
+            hurt = DUCK.hurtSeconds;
+            note = mode === 'tap' ? 'Ох! Скочи малко преди препятствието.' : 'Ох! Викай малко преди препятствието.';
+            if (navigator.vibrate) { try { navigator.vibrate(100); } catch (e) { /* ignore */ } }
+            report();
+          }
+          if (!o.hit && !o.passed && o.x + o.w < duckBox.l) {
+            o.passed = true;
+            cleared += 1;
+            note = '';
+            report();
+          }
+        });
+        obstacles = obstacles.filter((o) => o.x > -40);
+        if (cleared >= level) {
+          done = true;
+          stopAudio();
+          retrigger(stage, 'jiggle');
+          view.fallbackButton('', null);
+          view.progress(1, 'Патето прескочи всичко! Печатът поддава.');
+          setTimeout(onWin, 600);
+        }
+      }
+
+      function drawObstacle(o) {
+        const x = o.x;
+        const b = ground;
+        if (o.kind === 'snowman') {
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(x + 11, b - 10, 11, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x + 11, b - 27, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#1d130b';
+          ctx.fillRect(x + 5, b - 38, 12, 4);
+          ctx.fillRect(x + 7, b - 45, 8, 7);
+          ctx.fillStyle = '#e8772e';
+          ctx.beginPath(); ctx.moveTo(x + 11, b - 28); ctx.lineTo(x + 3, b - 26); ctx.lineTo(x + 11, b - 25); ctx.fill();
+        } else if (o.kind === 'gift') {
+          ctx.fillStyle = '#b3261e';
+          ctx.fillRect(x, b - o.h, o.w, o.h);
+          ctx.fillStyle = '#d6b04a';
+          ctx.fillRect(x + o.w / 2 - 2, b - o.h, 4, o.h);
+          ctx.fillRect(x, b - o.h / 2 - 2, o.w, 4);
+          ctx.beginPath(); ctx.ellipse(x + o.w / 2 - 4, b - o.h - 3, 4, 3, 0, 0, Math.PI * 2); ctx.ellipse(x + o.w / 2 + 4, b - o.h - 3, 4, 3, 0, 0, Math.PI * 2); ctx.fill();
+        } else if (o.kind === 'ice') {
+          ctx.fillStyle = 'rgba(190, 228, 245, .95)';
+          ctx.fillRect(x, b - o.h, o.w, o.h);
+          ctx.strokeStyle = '#7fb6cf';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x + 1, b - o.h + 1, o.w - 2, o.h - 2);
+          ctx.strokeStyle = 'rgba(255,255,255,.9)';
+          ctx.beginPath(); ctx.moveTo(x + 5, b - o.h + 5); ctx.lineTo(x + 11, b - o.h + 11); ctx.stroke();
+        } else {
+          ctx.fillStyle = '#6b4a2b';
+          ctx.fillRect(x + o.w / 2 - 3, b - 6, 6, 6);
+          ctx.fillStyle = '#2f6b3f';
+          for (let i = 0; i < 3; i++) {
+            const top = b - o.h + i * 10;
+            const half = 7 + i * 3;
+            ctx.beginPath(); ctx.moveTo(x + o.w / 2, top); ctx.lineTo(x + o.w / 2 - half, top + 16); ctx.lineTo(x + o.w / 2 + half, top + 16); ctx.fill();
+          }
+          ctx.fillStyle = '#d6b04a';
+          ctx.beginPath(); ctx.arc(x + o.w / 2, b - o.h, 3, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      function drawDuck() {
+        const x = DUCK.x;
+        const b = ground - y;
+        const step = y > 0 ? 0 : Math.sin(t * 18) * 3;
+        if (hurt > 0 && Math.floor(hurt * 12) % 2 === 0) return;
+        ctx.strokeStyle = '#e8772e';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(x - 3, b - 6); ctx.lineTo(x - 3 + step, b); ctx.moveTo(x + 4, b - 6); ctx.lineTo(x + 4 - step, b); ctx.stroke();
+        ctx.fillStyle = '#f5c518';
+        ctx.beginPath(); ctx.ellipse(x, b - 14, 15, 10, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(x + 11, b - 28, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#e0a800';
+        ctx.beginPath(); ctx.ellipse(x - 3, b - 15, 8, 5, y > 0 ? -0.6 : -0.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#e8772e';
+        ctx.beginPath(); ctx.moveTo(x + 17, b - 30); ctx.lineTo(x + 26, b - 27); ctx.lineTo(x + 17, b - 24); ctx.fill();
+        ctx.fillStyle = '#1d130b';
+        ctx.beginPath(); ctx.arc(x + 13, b - 30, 1.6, 0, Math.PI * 2); ctx.fill();
+        const flop = Math.sin(t * 6) * 2 - Math.min(6, vy / 60);
+        ctx.fillStyle = '#c62828';
+        ctx.beginPath(); ctx.moveTo(x + 3, b - 33); ctx.lineTo(x + 18, b - 34); ctx.lineTo(x - 6, b - 46 + flop); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(x + 2, b - 36, 17, 4);
+        ctx.beginPath(); ctx.arc(x - 6, b - 46 + flop, 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+
+      function draw() {
+        const k = canvas.width / W;
+        ctx.setTransform(k, 0, 0, k, 0, 0);
+        const sky = ctx.createLinearGradient(0, 0, 0, ground);
+        sky.addColorStop(0, '#12324a');
+        sky.addColorStop(1, '#3f6f8c');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = 'rgba(255,255,255,.8)';
+        flakes.forEach((f) => {
+          f.y += f.s * 0.4;
+          f.x -= f.s * 0.3 + (mode === 'idle' ? 0 : 0.6);
+          if (f.y > ground) f.y = 0;
+          if (f.x < 0) f.x = W;
+          ctx.fillRect(f.x, f.y, f.s, f.s);
+        });
+        ctx.fillStyle = '#f4f8fb';
+        ctx.fillRect(0, ground, W, H - ground);
+        ctx.fillStyle = '#d7e6ef';
+        const shift = (t * (DUCK.speed + cleared * DUCK.speedUp)) % 40;
+        for (let x = -shift; x < W; x += 40) ctx.fillRect(x, ground + 8, 18, 2);
+        obstacles.forEach(drawObstacle);
+        drawDuck();
+        if (mode === 'voice') {
+          const threshold = Math.max(DUCK.minShout, floor * DUCK.floorFactor);
+          const full = threshold * 2.5;
+          ctx.fillStyle = 'rgba(0,0,0,.35)';
+          ctx.fillRect(10, 10, 70, 8);
+          ctx.fillStyle = volume >= threshold ? '#d6b04a' : '#9cc3d6';
+          ctx.fillRect(10, 10, Math.min(70, 70 * volume / full), 8);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(10 + 70 / 2.5, 8, 2, 12);
+          ctx.font = '11px sans-serif';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('🎤', 84, 14);
+        }
+      }
+
+      function frame(now) {
+        raf = requestAnimationFrame(frame);
+        const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+        last = now;
+        if (!done && mode !== 'idle') update(dt);
+        draw();
+      }
+
+      function onPointer(e) { if (mode !== 'tap') return; e.preventDefault(); jump(); }
+      function onKey(e) { if (mode !== 'tap' || (e.key !== ' ' && e.key !== 'ArrowUp')) return; e.preventDefault(); jump(); }
+
+      function stopAudio() {
+        if (stream) { stream.getTracks().forEach((tr) => tr.stop()); stream = null; }
+        if (audio) { try { audio.close(); } catch (e) { /* ignore */ } audio = null; }
+        analyser = null;
+      }
+
+      size();
+      canvas.addEventListener('pointerdown', onPointer);
+      window.addEventListener('keydown', onKey);
+      window.addEventListener('resize', size);
+      view.startButton('🎤 Разреши микрофона и започни', true);
+      report();
+      raf = requestAnimationFrame(frame);
+
+      return {
+        start,
+        destroy() {
+          cancelAnimationFrame(raf);
+          stopAudio();
+          canvas.removeEventListener('pointerdown', onPointer);
+          window.removeEventListener('keydown', onKey);
+          window.removeEventListener('resize', size);
+          canvas.classList.remove('wide');
+          canvas.setAttribute('aria-label', label);
+          canvas.hidden = true;
+        }
+      };
+    }
+
     function shake(level, view, onWin) {
       const ring = $('wax-ring');
       const button = $('wax-btn');
@@ -2646,6 +3295,7 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
       view.fallbackButton('', null);
       if (kind === 'tilt') return tilt(LEVELS.tilt[difficulty], view, onWin);
       if (kind === 'maze' || kind === 'holes') return rollBall(kind, LEVELS[kind][difficulty], view, onWin);
+      if (kind === 'duck') return duck(LEVELS.duck[difficulty], view, onWin);
       if (kind === 'shake') return shake(LEVELS.shake[difficulty], view, onWin);
       if (kind === 'hold') return hold(LEVELS.hold[difficulty], view, onWin);
       return sing(LEVELS.sing[difficulty], view, onWin, difficulty);
@@ -2673,6 +3323,27 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
   }
 
+  function renderMessage(el, text) {
+    el.textContent = '';
+    let last = 0;
+    for (const match of text.matchAll(LINK_PATTERN)) {
+      const raw = match[0].replace(LINK_TRAILING, '');
+      let url = null;
+      try { url = new URL(raw); } catch (e) { url = null; }
+      if (!url || !LINK_PROTOCOLS.includes(url.protocol)) continue;
+      el.appendChild(document.createTextNode(text.slice(last, match.index)));
+      const a = document.createElement('a');
+      a.href = url.href;
+      a.textContent = raw;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer nofollow';
+      a.className = 'letter-link';
+      el.appendChild(a);
+      last = match.index + raw.length;
+    }
+    el.appendChild(document.createTextNode(text.slice(last)));
+  }
+
   function retrigger(el, className) {
     if (reducedMotionQuery.matches) return;
     el.classList.remove(className);
@@ -2689,6 +3360,7 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
 
   function showView(name) {
     for (const key of Object.keys(views)) views[key].hidden = key !== name;
+    document.body.classList.remove('composing');
     stage.classList.remove('open', 'cracking');
     window.scrollTo(0, 0);
   }
@@ -2718,6 +3390,29 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     $('difficulty-set').hidden = riddle;
     if (riddle && !currentRiddle) randomRiddle();
     $('challenge-help').textContent = GAME_INFO[kind].help(selectedValue('difficulty'));
+  }
+
+  function insertEmoji(emoji) {
+    const message = $('message');
+    if (message.value.length + emoji.length > LIMITS.message) { showToast('Посланието е пълно.'); return; }
+    const start = message.selectionStart ?? message.value.length;
+    const end = message.selectionEnd ?? start;
+    message.setRangeText(emoji, start, end, 'end');
+    message.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  function buildEmojiBar() {
+    const bar = $('emoji-bar');
+    EMOJIS.forEach(([emoji, name]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'emoji-btn';
+      b.textContent = emoji;
+      b.setAttribute('aria-label', 'Добави ' + name);
+      b.addEventListener('mousedown', (e) => e.preventDefault());
+      b.addEventListener('click', () => insertEmoji(emoji));
+      bar.appendChild(b);
+    });
   }
 
   function updateCounter() {
@@ -2770,7 +3465,110 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     document.title = 'Тайно послание';
     updateChallengeUi();
     updateCounter();
+    setComposing(false);
   }
+
+  function setComposing(on) {
+    document.body.classList.toggle('composing', on);
+    $('create-form').hidden = !on;
+    $('hero-cta').hidden = on;
+    if (!on) $('result').hidden = true;
+    window.scrollTo(0, 0);
+    if (!on) return;
+    gallery.center(false);
+    $('create-form').focus({ preventScroll: true });
+  }
+
+  const gallery = (() => {
+    const SETTLE_MS = 140;
+    const QUIET_MS = 500;
+    let quietUntil = 0;
+    let slides = [];
+    let dots = [];
+    let settle = 0;
+
+    const track = () => $('game-track');
+    const current = () => slides.findIndex((s) => s.querySelector('input').checked);
+
+    function mark() {
+      const c = current();
+      slides.forEach((s, i) => s.classList.toggle('selected', i === c));
+      dots.forEach((d, i) => d.setAttribute('aria-current', i === c ? 'true' : 'false'));
+      $('game-count').textContent = (c + 1) + ' / ' + slides.length;
+      $('game-prev').disabled = c <= 0;
+      $('game-next').disabled = c >= slides.length - 1;
+    }
+
+    function scrollTo(i, smooth) {
+      const t = track();
+      const s = slides[i];
+      if (!s || !t.clientWidth) return;
+      t.scrollTo({ left: s.offsetLeft - (t.clientWidth - s.offsetWidth) / 2, behavior: smooth && !reducedMotionQuery.matches ? 'smooth' : 'auto' });
+    }
+
+    function pick(i, scroll) {
+      const index = Math.max(0, Math.min(slides.length - 1, i));
+      const input = slides[index].querySelector('input');
+      if (!input.checked) {
+        input.checked = true;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      if (scroll) scrollTo(index, true);
+      mark();
+    }
+
+    function nearest() {
+      const t = track();
+      const mid = t.scrollLeft + t.clientWidth / 2;
+      let best = 0;
+      let distance = Infinity;
+      slides.forEach((s, i) => {
+        const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid);
+        if (d < distance) { distance = d; best = i; }
+      });
+      return best;
+    }
+
+    function init() {
+      const t = track();
+      slides = Array.from(t.querySelectorAll('.game-slide'));
+      const holder = $('game-dots');
+      dots = slides.map((slide, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'game-dot';
+        dot.setAttribute('aria-label', 'Игра ' + (i + 1) + ': ' + slide.querySelector('.game-name').textContent);
+        dot.addEventListener('click', () => pick(i, true));
+        holder.appendChild(dot);
+        return dot;
+      });
+      t.addEventListener('scroll', () => {
+        clearTimeout(settle);
+        settle = setTimeout(() => {
+          if (!t.clientWidth || performance.now() < quietUntil) return;
+          const i = nearest();
+          if (i !== current()) pick(i, false);
+        }, SETTLE_MS);
+      }, { passive: true });
+      t.addEventListener('change', (e) => {
+        if (e.target.name !== 'challenge') return;
+        scrollTo(slides.findIndex((s) => s.querySelector('input') === e.target), true);
+        mark();
+      });
+      $('game-prev').addEventListener('click', () => pick(current() - 1, true));
+      $('game-next').addEventListener('click', () => pick(current() + 1, true));
+      window.addEventListener('resize', () => scrollTo(current(), false));
+      mark();
+    }
+
+    function center(smooth) {
+      quietUntil = performance.now() + QUIET_MS;
+      mark();
+      requestAnimationFrame(() => scrollTo(current(), smooth));
+    }
+
+    return { init, center };
+  })();
 
   async function onCreate(event) {
     event.preventDefault();
@@ -3759,7 +4557,7 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
   function reveal(name, message) {
     if (currentPayload) track('unsealed/' + TRACK_KIND[currentPayload.k]);
     $('letter-from').textContent = 'От: ' + name;
-    $('letter-body').textContent = message;
+    renderMessage($('letter-body'), message);
     $('unlock-lead').textContent = CHRISTMAS ? 'Печатът е счупен. Весела Коледа! Ето какво пише:' : 'Печатът е счупен. Ето какво пише:';
     stage.scrollIntoView({ behavior: reducedMotionQuery.matches ? 'auto' : 'smooth', block: 'start' });
     const instant = reducedMotionQuery.matches;
@@ -3832,6 +4630,7 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
   function onSendOwn() {
     history.pushState(null, '', baseUrl());
     route();
+    setComposing(true);
   }
 
   function setupGameInput() {
@@ -3951,6 +4750,8 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     });
     $('sensor-start').addEventListener('click', onSensorStart);
     $('message').addEventListener('input', updateCounter);
+    buildEmojiBar();
+    gallery.init();
     randomRiddle();
     MESSAGE_SOURCES.forEach((id) => $(id).addEventListener('click', () => chooseMessage(id)));
     $('copy-btn').addEventListener('click', onCopy);
@@ -3960,6 +4761,8 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     $('riddle-card').addEventListener('submit', onGuess);
     $('riddle-card').addEventListener('animationend', (e) => { if (e.animationName === 'shake') e.currentTarget.classList.remove('shake'); });
     $('send-own').addEventListener('click', onSendOwn);
+    $('start-compose').addEventListener('click', () => setComposing(true));
+    $('back-hero').addEventListener('click', () => setComposing(false));
     $('error-create').addEventListener('click', onSendOwn);
     window.addEventListener('hashchange', route);
     setupGameInput();
