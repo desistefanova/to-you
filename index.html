@@ -722,6 +722,10 @@ body.composing #view-create { padding-top: 4px; }
 .back-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ghost-edge); }
 .back-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 #create-form:focus { outline: none; }
+body.sealed .stage { display: none; }
+.stage.arrive { animation: stage-arrive .5s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes stage-arrive { from { opacity: 0; transform: translateY(-24px) scale(.6); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .stage.arrive { animation: none; } }
 </style>
 </head>
 <body>
@@ -3360,8 +3364,8 @@ body.composing #view-create { padding-top: 4px; }
 
   function showView(name) {
     for (const key of Object.keys(views)) views[key].hidden = key !== name;
-    document.body.classList.remove('composing');
-    stage.classList.remove('open', 'cracking');
+    document.body.classList.remove('composing', 'sealed');
+    stage.classList.remove('open', 'cracking', 'arrive');
     window.scrollTo(0, 0);
   }
 
@@ -4469,6 +4473,7 @@ body.composing #view-create { padding-top: 4px; }
     track('opened/' + TRACK_KIND[payload.k]);
     wrongAnswers = 0;
     showView('unlock');
+    document.body.classList.add('sealed');
     document.title = payload.n + ' ти изпрати тайно послание';
     $('unlock-title').textContent = 'Тайно послание от ' + payload.n + '';
     const kind = payload.k === 'any' ? pickRandomGame() : payload.k;
@@ -4554,25 +4559,32 @@ body.composing #view-create { padding-top: 4px; }
     reveal(payload.n, message);
   }
 
+  const REVEAL = { arriveMs: 700, crackMs: 350, letterMs: 1900 };
+
   function reveal(name, message) {
     if (currentPayload) track('unsealed/' + TRACK_KIND[currentPayload.k]);
     $('letter-from').textContent = 'От: ' + name;
     renderMessage($('letter-body'), message);
     $('unlock-lead').textContent = CHRISTMAS ? 'Печатът е счупен. Весела Коледа! Ето какво пише:' : 'Печатът е счупен. Ето какво пише:';
-    stage.scrollIntoView({ behavior: reducedMotionQuery.matches ? 'auto' : 'smooth', block: 'start' });
     const instant = reducedMotionQuery.matches;
-    stage.classList.add('cracking');
+    document.body.classList.remove('sealed');
+    stage.classList.add('arrive');
+    stage.scrollIntoView({ behavior: instant ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(() => {
+      stage.classList.remove('arrive');
+      stage.classList.add('cracking');
+    }, instant ? 0 : REVEAL.arriveMs);
     setTimeout(() => {
       stage.classList.remove('cracking');
       stage.classList.add('open');
-    }, instant ? 0 : 350);
+    }, instant ? 0 : REVEAL.arriveMs + REVEAL.crackMs);
     setTimeout(() => {
       $('letter').hidden = false;
       $('letter').classList.add('fade-in');
       $('send-own').hidden = false;
       $('letter').focus({ preventScroll: true });
       launchConfetti();
-    }, instant ? 0 : 1900);
+    }, instant ? 0 : REVEAL.arriveMs + REVEAL.letterMs);
   }
 
   function launchConfetti() {
