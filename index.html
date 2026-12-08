@@ -412,6 +412,19 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
 .frost-emoji { font-size: 56px; }
 .frost-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; transition: opacity .6s; }
 .frost-canvas.cleared { opacity: 0; }
+.chess-wrap { display: flex; justify-content: center; }
+.chess-board { display: grid; grid-template-columns: repeat(8, 1fr); width: 100%; max-width: 340px; border: 4px solid #6b4a2b; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 18px rgba(40, 20, 5, .28); }
+.chess-sq { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; cursor: pointer; touch-action: manipulation; font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'Apple Symbols', 'DejaVu Sans', sans-serif; font-size: clamp(22px, 8.2vw, 34px); line-height: 1; -webkit-tap-highlight-color: transparent; }
+.chess-sq.light { background: #f0dfbf; }
+.chess-sq.dark { background: #b38457; }
+.chess-sq.last { box-shadow: inset 0 0 0 100px rgba(214, 176, 74, .42); }
+.chess-sq.selected { box-shadow: inset 0 0 0 100px rgba(179, 38, 30, .28), inset 0 0 0 3px #b3261e; }
+.chess-sq.white-piece .chess-piece { color: #fffaf0; text-shadow: 0 0 1px #2b1a0e, 0 0 1px #2b1a0e, 0 0 1px #2b1a0e, 0 2px 3px rgba(0, 0, 0, .45); }
+.chess-sq.black-piece .chess-piece { color: #1d130b; text-shadow: 0 1px 0 rgba(255, 255, 255, .35); }
+.chess-sq.target::before { content: ''; position: absolute; width: 30%; height: 30%; border-radius: 50%; background: rgba(179, 38, 30, .5); }
+.chess-sq.target.black-piece::before { width: 84%; height: 84%; background: transparent; border: 3px solid rgba(179, 38, 30, .7); box-sizing: border-box; }
+.chess-coord { position: absolute; left: 2px; bottom: 1px; font: 500 9px/1 Rubik, system-ui, sans-serif; color: rgba(60, 35, 15, .75); pointer-events: none; }
+.chess-sq:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; z-index: 1; }
 .memory-card:focus-visible, .slide-tile:focus-visible, .bell:focus-visible, .frost-canvas:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .foot { text-align: center; font-size: 13px; color: var(--ink-soft); margin-top: 24px; }
 [hidden] { display: none !important; }
@@ -520,10 +533,13 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
           <label class="wide"><input type="radio" name="challenge" value="any"><span>🎲 Случайна игра<small>изненада при всяко отваряне</small></span></label>
           <label><input type="radio" name="challenge" value="run" checked><span>🏃 3D писта<small>тичане и скокове</small></span></label>
           <label><input type="radio" name="challenge" value="tilt"><span>📱 Наклони<small>сензор за наклон</small></span></label>
+          <label><input type="radio" name="challenge" value="maze"><span>🌀 Снежен лабиринт<small>топче с наклон</small></span></label>
+          <label><input type="radio" name="challenge" value="holes"><span>🕳️ Ледени дупки<small>топче покрай дупки</small></span></label>
           <label><input type="radio" name="challenge" value="shake"><span>🫨 Разклати<small>сензор за движение</small></span></label>
           <label><input type="radio" name="challenge" value="hold"><span>👆 Задръж печата<small>натиск по екрана</small></span></label>
           <label><input type="radio" name="challenge" value="sing"><span>🎤 Изпей<small>микрофон</small></span></label>
           <label><input type="radio" name="challenge" value="r"><span>🧩 Гатанка<small>зимна гатанка</small></span></label>
+          <label><input type="radio" name="challenge" value="chess"><span>♞ Шах и мат<small>шахматна задача</small></span></label>
           <label><input type="radio" name="challenge" value="memory"><span>🃏 Зимни двойки<small>игра на памет</small></span></label>
           <label><input type="radio" name="challenge" value="slide"><span>🧊 Ледени плочки<small>пъзел</small></span></label>
           <label><input type="radio" name="challenge" value="bells"><span>🔔 Звънчета<small>повтори мелодията</small></span></label>
@@ -648,10 +664,13 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     memory: { easy: 6, medium: 8, hard: 10 },
     slide: { easy: { n: 3, shuffle: 20 }, medium: { n: 3, shuffle: 70 }, hard: { n: 4, shuffle: 90 } },
     bells: { easy: 4, medium: 6, hard: 8 },
-    frost: { easy: 0.5, medium: 0.7, hard: 0.85 }
+    frost: { easy: 0.5, medium: 0.7, hard: 0.85 },
+    maze: { easy: 5, medium: 7, hard: 9 },
+    holes: { easy: { rows: 3, holes: 1 }, medium: { rows: 4, holes: 2 }, hard: { rows: 5, holes: 3 } },
+    chess: { easy: [1], medium: [2], hard: [2, 2] }
   };
-  const GAME_KINDS = ['run', 'tilt', 'shake', 'hold', 'sing', 'memory', 'slide', 'bells', 'frost', 'any'];
-  const PUZZLE_KINDS = ['memory', 'slide', 'bells', 'frost'];
+  const GAME_KINDS = ['run', 'tilt', 'maze', 'holes', 'shake', 'hold', 'sing', 'memory', 'slide', 'bells', 'frost', 'chess', 'any'];
+  const PUZZLE_KINDS = ['memory', 'slide', 'bells', 'frost', 'chess'];
   const PAYLOAD_VERSION = 1;
   const PBKDF2_ITERATIONS = 150000;
   const SALT_BYTES = 16;
@@ -664,7 +683,7 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     siteId: '87744367FE3C46499610686C733E74F7',
     host: 'toyou.mobisync.eu'
   };
-  const TRACK_KIND = { r: 'riddle', run: 'run', tilt: 'tilt', shake: 'shake', hold: 'hold', sing: 'sing', memory: 'memory', slide: 'slide', bells: 'bells', frost: 'frost', any: 'random' };
+  const TRACK_KIND = { r: 'riddle', run: 'run', tilt: 'tilt', shake: 'shake', hold: 'hold', sing: 'sing', memory: 'memory', slide: 'slide', bells: 'bells', frost: 'frost', maze: 'maze', holes: 'holes', chess: 'chess', any: 'random' };
 
   function track(event) {
     if (location.hostname !== TRACKING.host || !window.fetch) return;
@@ -1613,6 +1632,16 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
       text: 'Накланяй телефона, за да търкулнеш восъчната капка в дупката. Задръж я там за миг.',
       help: (d) => 'Получателят накланя телефона, за да вкара восъчна капка в ' + LEVELS.tilt[d] + ' дупки.'
     },
+    maze: {
+      title: 'Мини снежния лабиринт',
+      text: 'Накланяй телефона и търкаляй снежната топка през лабиринта до подаръка.',
+      help: (d) => 'Получателят накланя телефона и води топче през леден лабиринт ' + LEVELS.maze[d] + '×' + LEVELS.maze[d] + ' до подаръка.'
+    },
+    holes: {
+      title: 'Заобиколи ледените дупки',
+      text: 'Накланяй телефона и води снежната топка до подаръка. Заобикаляй дупките в леда — ако пропадне, почваш реда отначало.',
+      help: (d) => 'Получателят води топче с наклон по ' + LEVELS.holes[d].rows + ' ледени коридора, без да пропадне в дупките.'
+    },
     shake: {
       title: 'Разклати телефона',
       text: 'Разтръсквай телефона енергично, докато печатът се пропука. Ако спреш, восъкът пак се втвърдява!',
@@ -1648,6 +1677,11 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
       text: 'Слушай и гледай кои звънчета звънят, после ги натисни в същия ред.',
       help: (d) => 'Получателят повтаря мелодия от ' + LEVELS.bells[d] + ' звънчета.'
     },
+    chess: {
+      title: 'Реши шахматната задача',
+      text: 'Белите са отдолу и са на ход. Докосни фигура, после поле, и дай мат на черния цар.',
+      help: (d) => ({ easy: 'Получателят решава шахматна задача „мат с 1 ход“.', medium: 'Получателят решава шахматна задача „мат в 2 хода“.', hard: 'Получателят решава две шахматни задачи „мат в 2 хода“.' })[d]
+    },
     frost: {
       title: 'Изчисти скрежа',
       text: 'Търкай с пръст по заскреженото стъкло, докато видиш какво свети отвътре.',
@@ -1668,6 +1702,8 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     const SHAKE_DECAY = 0.8;
     const TILT = { size: 300, ball: 14, hole: 24, accel: 950, friction: 1.6, bounce: 0.45, maxDeg: 28, settle: 0.5 };
     const SING = { minRms: 0.012, clarity: 0.8, minHz: 80, maxHz: 1000, fft: 2048 };
+    const BALL = { size: 300, accel: 720, friction: 1.4, bounce: 0.35, maxSpeed: 260, wall: 5, gap: 64, edge: 26, fallSeconds: 0.4, goal: 18 };
+    const KEY_AXES = { ArrowLeft: ['x', -1], ArrowRight: ['x', 1], ArrowUp: ['y', -1], ArrowDown: ['y', 1] };
 
     function ui() {
       const fillEl = $('sensor-fill');
@@ -1903,6 +1939,391 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
           window.removeEventListener('keydown', onKey);
           window.removeEventListener('keyup', onKey);
           window.removeEventListener('resize', size);
+          canvas.hidden = true;
+        }
+      };
+    }
+
+    function tiltInput(canvas, size, onMode) {
+      let mode = 'idle';
+      let ax = 0;
+      let ay = 0;
+      let baseline = null;
+      let gotSensor = false;
+      let touch = null;
+      let waitTimer = 0;
+      const keys = { x: 0, y: 0 };
+      const clamp = (v) => Math.max(-1, Math.min(1, v));
+
+      function setMode(next, message) { mode = next; onMode(next, message || ''); }
+
+      function onOrientation(e) {
+        if (e.beta === null || e.gamma === null || e.beta === undefined) return;
+        gotSensor = true;
+        const [x, y] = axes(e.beta, e.gamma);
+        if (!baseline) baseline = [x, y];
+        ax = clamp((x - baseline[0]) / TILT.maxDeg);
+        ay = clamp((y - baseline[1]) / TILT.maxDeg);
+      }
+
+      function toLocal(e) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: (e.clientX - rect.left) / rect.width * size, y: (e.clientY - rect.top) / rect.height * size };
+      }
+      function onDown(e) { if (mode !== 'touch') return; e.preventDefault(); touch = toLocal(e); try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } }
+      function onMove(e) { if (touch) touch = toLocal(e); }
+      function onUp() { touch = null; }
+      function onKey(e) {
+        const m = KEY_AXES[e.key];
+        if (!m) return;
+        e.preventDefault();
+        if (mode === 'idle') setMode('touch', '');
+        keys[m[0]] = e.type === 'keydown' ? m[1] : 0;
+      }
+
+      async function start() {
+        const ok = await permit(window.DeviceOrientationEvent);
+        if (!ok) { setMode('touch', 'Нямам достъп до сензора за наклон. Играй с пръст.'); return; }
+        window.addEventListener('deviceorientation', onOrientation);
+        baseline = null;
+        setMode('sensor', '');
+        waitTimer = setTimeout(() => { if (!gotSensor && mode === 'sensor') setMode('touch', 'Този браузър не дава данни от сензора. Играй с пръст.'); }, SENSOR_WAIT_MS);
+      }
+
+      function force(ball) {
+        if (keys.x || keys.y) return [keys.x, keys.y];
+        if (mode === 'sensor') return [ax, ay];
+        if (mode === 'touch' && touch) return [clamp((touch.x - ball.x) / (size * 0.25)), clamp((touch.y - ball.y) / (size * 0.25))];
+        return [0, 0];
+      }
+
+      canvas.addEventListener('pointerdown', onDown);
+      canvas.addEventListener('pointermove', onMove);
+      canvas.addEventListener('pointerup', onUp);
+      canvas.addEventListener('pointercancel', onUp);
+      window.addEventListener('keydown', onKey);
+      window.addEventListener('keyup', onKey);
+
+      return {
+        start,
+        force,
+        useTouch(message) { setMode('touch', message); },
+        get mode() { return mode; },
+        destroy() {
+          clearTimeout(waitTimer);
+          window.removeEventListener('deviceorientation', onOrientation);
+          canvas.removeEventListener('pointerdown', onDown);
+          canvas.removeEventListener('pointermove', onMove);
+          canvas.removeEventListener('pointerup', onUp);
+          canvas.removeEventListener('pointercancel', onUp);
+          window.removeEventListener('keydown', onKey);
+          window.removeEventListener('keyup', onKey);
+        }
+      };
+    }
+
+    function buildMaze(n) {
+      const S = BALL.size;
+      const c = S / n;
+      const W = BALL.wall;
+      const count = n * n;
+      const right = new Array(count).fill(true);
+      const down = new Array(count).fill(true);
+      const seen = new Array(count).fill(false);
+      const stack = [0];
+      seen[0] = true;
+      while (stack.length) {
+        const i = stack[stack.length - 1];
+        const x = i % n;
+        const y = Math.floor(i / n);
+        const options = [];
+        if (x > 0 && !seen[i - 1]) options.push(i - 1);
+        if (x < n - 1 && !seen[i + 1]) options.push(i + 1);
+        if (y > 0 && !seen[i - n]) options.push(i - n);
+        if (y < n - 1 && !seen[i + n]) options.push(i + n);
+        if (!options.length) { stack.pop(); continue; }
+        const j = options[Math.floor(Math.random() * options.length)];
+        if (j === i + 1) right[i] = false;
+        else if (j === i - 1) right[j] = false;
+        else if (j === i + n) down[i] = false;
+        else down[j] = false;
+        seen[j] = true;
+        stack.push(j);
+      }
+      const dist = new Array(count).fill(-1);
+      const queue = [count - 1];
+      dist[count - 1] = 0;
+      while (queue.length) {
+        const i = queue.shift();
+        const x = i % n;
+        const near = [];
+        if (x < n - 1 && !right[i]) near.push(i + 1);
+        if (x > 0 && !right[i - 1]) near.push(i - 1);
+        if (i + n < count && !down[i]) near.push(i + n);
+        if (i - n >= 0 && !down[i - n]) near.push(i - n);
+        near.forEach((j) => { if (dist[j] < 0) { dist[j] = dist[i] + 1; queue.push(j); } });
+      }
+      const walls = [];
+      for (let i = 0; i < count; i++) {
+        const x = i % n;
+        const y = Math.floor(i / n);
+        if (x < n - 1 && right[i]) walls.push({ x: (x + 1) * c - W / 2, y: y * c - W / 2, w: W, h: c + W });
+        if (y < n - 1 && down[i]) walls.push({ x: x * c - W / 2, y: (y + 1) * c - W / 2, w: c + W, h: W });
+      }
+      const cell = (v) => Math.max(0, Math.min(n - 1, Math.floor(v / c)));
+      const start = { x: c / 2, y: c / 2 };
+      return {
+        walls,
+        holes: [],
+        radius: c * 0.26,
+        start,
+        goal: { x: S - c / 2, y: S - c / 2, r: Math.min(BALL.goal, c * 0.34) },
+        progress: (b) => 1 - dist[cell(b.y) * n + cell(b.x)] / dist[0],
+        checkpoint: () => start
+      };
+    }
+
+    function buildHoles(level) {
+      const S = BALL.size;
+      const rows = level.rows;
+      const h = S / rows;
+      const W = BALL.wall;
+      const holeR = Math.min(16, h * 0.27);
+      const walls = [];
+      const holes = [];
+      for (let i = 0; i < rows - 1; i++) {
+        const y = (i + 1) * h - W / 2;
+        walls.push(i % 2 === 0 ? { x: 0, y, w: S - BALL.gap, h: W } : { x: BALL.gap, y, w: S - BALL.gap, h: W });
+      }
+      const margin = BALL.gap + 14;
+      for (let i = 0; i < rows; i++) {
+        for (let j = 0; j < level.holes; j++) {
+          const x = margin + (S - 2 * margin) * (j + 0.5) / level.holes + (Math.random() - 0.5) * 20;
+          const top = (i + j) % 2 === 0;
+          holes.push({ x, y: i * h + (top ? holeR + 4 : h - holeR - 4), r: holeR });
+        }
+      }
+      const entry = (i) => ({ x: i % 2 === 0 ? BALL.edge : S - BALL.edge, y: i * h + h / 2 });
+      const row = (b) => Math.max(0, Math.min(rows - 1, Math.floor(b.y / h)));
+      const last = rows - 1;
+      return {
+        walls,
+        holes,
+        radius: Math.min(10, h * 0.17),
+        start: entry(0),
+        goal: { x: last % 2 === 0 ? S - BALL.edge : BALL.edge, y: last * h + h / 2, r: BALL.goal },
+        progress: (b) => {
+          const i = row(b);
+          const along = Math.max(0, Math.min(1, i % 2 === 0 ? b.x / S : 1 - b.x / S));
+          return (i + along) / rows;
+        },
+        checkpoint: (b) => entry(row(b))
+      };
+    }
+
+    function rollBall(kind, level, view, onWin) {
+      const canvas = $('tilt-canvas');
+      const label = canvas.getAttribute('aria-label');
+      const ctx = canvas.getContext('2d');
+      const S = BALL.size;
+      const course = kind === 'maze' ? buildMaze(level) : buildHoles(level);
+      const r = course.radius;
+      const ball = { x: course.start.x, y: course.start.y, vx: 0, vy: 0 };
+      let falling = null;
+      let falls = 0;
+      let shown = -1;
+      let done = false;
+      let raf = 0;
+      let last = 0;
+      let note = '';
+      const input = tiltInput(canvas, S, onMode);
+
+      canvas.hidden = false;
+      canvas.setAttribute('aria-label', kind === 'maze'
+        ? 'Леден лабиринт със снежна топка и подарък. Накланяй телефона, за да стигнеш до подаръка.'
+        : 'Ледена пързалка с дупки, снежна топка и подарък. Накланяй телефона и заобикаляй дупките.');
+
+      function size() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.round(rect.width * dpr));
+        canvas.height = canvas.width;
+      }
+
+      function report(force) {
+        const pct = Math.round(course.progress(ball) * 100);
+        if (pct === shown && !force) return;
+        shown = pct;
+        const how = input.mode === 'touch' ? 'Плъзгай с пръст (или стрелки).' : 'Накланяй телефона.';
+        const fell = course.holes.length ? ' Падания: ' + falls + '.' : '';
+        view.progress(pct / 100, (note || how) + ' Път: ' + pct + '%.' + fell);
+      }
+
+      function onMode(mode, message) {
+        view.error(message);
+        view.startButton('', false);
+        view.fallbackButton(mode === 'sensor' ? 'Нямам сензор — ще играя с пръст' : '', () => input.useTouch(''));
+        note = '';
+        report(true);
+      }
+
+      function collide() {
+        if (ball.x < r) { ball.x = r; ball.vx = Math.abs(ball.vx) * BALL.bounce; }
+        if (ball.x > S - r) { ball.x = S - r; ball.vx = -Math.abs(ball.vx) * BALL.bounce; }
+        if (ball.y < r) { ball.y = r; ball.vy = Math.abs(ball.vy) * BALL.bounce; }
+        if (ball.y > S - r) { ball.y = S - r; ball.vy = -Math.abs(ball.vy) * BALL.bounce; }
+        course.walls.forEach((w) => {
+          const px = Math.max(w.x, Math.min(ball.x, w.x + w.w));
+          const py = Math.max(w.y, Math.min(ball.y, w.y + w.h));
+          let nx = ball.x - px;
+          let ny = ball.y - py;
+          const d = Math.hypot(nx, ny);
+          if (d >= r) return;
+          if (d > 0.0001) {
+            nx /= d;
+            ny /= d;
+            ball.x = px + nx * r;
+            ball.y = py + ny * r;
+          } else {
+            const left = ball.x - w.x, rightGap = w.x + w.w - ball.x, top = ball.y - w.y, bottom = w.y + w.h - ball.y;
+            const min = Math.min(left, rightGap, top, bottom);
+            nx = min === left ? -1 : min === rightGap ? 1 : 0;
+            ny = nx ? 0 : (min === top ? -1 : 1);
+            if (nx) ball.x = (nx < 0 ? w.x : w.x + w.w) + nx * r;
+            else ball.y = (ny < 0 ? w.y : w.y + w.h) + ny * r;
+          }
+          const vn = ball.vx * nx + ball.vy * ny;
+          if (vn < 0) {
+            ball.vx -= (1 + BALL.bounce) * vn * nx;
+            ball.vy -= (1 + BALL.bounce) * vn * ny;
+          }
+        });
+      }
+
+      function update(dt) {
+        if (falling) {
+          falling.t += dt;
+          if (falling.t >= BALL.fallSeconds) {
+            const back = course.checkpoint(ball);
+            ball.x = back.x;
+            ball.y = back.y;
+            ball.vx = 0;
+            ball.vy = 0;
+            falling = null;
+            report(true);
+          }
+          return;
+        }
+        const [fx, fy] = input.force(ball);
+        ball.vx += fx * BALL.accel * dt;
+        ball.vy += fy * BALL.accel * dt;
+        const drag = Math.max(0, 1 - BALL.friction * dt);
+        ball.vx *= drag;
+        ball.vy *= drag;
+        const speed = Math.hypot(ball.vx, ball.vy);
+        if (speed > BALL.maxSpeed) { ball.vx *= BALL.maxSpeed / speed; ball.vy *= BALL.maxSpeed / speed; }
+        const steps = Math.max(1, Math.ceil(Math.hypot(ball.vx, ball.vy) * dt / (r * 0.4)));
+        for (let s = 0; s < steps; s++) {
+          ball.x += ball.vx * dt / steps;
+          ball.y += ball.vy * dt / steps;
+          collide();
+        }
+        const hole = course.holes.find((o) => Math.hypot(ball.x - o.x, ball.y - o.y) < o.r - r * 0.3);
+        if (hole) {
+          falling = { t: 0, x: hole.x, y: hole.y };
+          falls += 1;
+          note = 'Пропадна! Обратно в началото на реда.';
+          if (navigator.vibrate) { try { navigator.vibrate(120); } catch (e) { /* ignore */ } }
+          report(true);
+          return;
+        }
+        if (Math.hypot(ball.x - course.goal.x, ball.y - course.goal.y) < course.goal.r) {
+          done = true;
+          retrigger(stage, 'jiggle');
+          if (navigator.vibrate) { try { navigator.vibrate(60); } catch (e) { /* ignore */ } }
+          view.progress(1, 'Стигна до подаръка! Печатът поддава.');
+          setTimeout(onWin, 500);
+          return;
+        }
+        if (note && speed > 40) note = '';
+        report(false);
+      }
+
+      function draw() {
+        const k = canvas.width / S;
+        ctx.setTransform(k, 0, 0, k, 0, 0);
+        const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+        const ice = ctx.createLinearGradient(0, 0, S, S);
+        ice.addColorStop(0, dark ? '#1d3442' : '#eef7fb');
+        ice.addColorStop(1, dark ? '#132531' : '#cfe4ee');
+        ctx.fillStyle = ice;
+        ctx.fillRect(0, 0, S, S);
+        ctx.strokeStyle = dark ? 'rgba(200,230,255,.07)' : 'rgba(255,255,255,.7)';
+        ctx.lineWidth = 1;
+        for (let i = -S; i < S; i += 34) { ctx.beginPath(); ctx.moveTo(i, S); ctx.lineTo(i + S, 0); ctx.stroke(); }
+        course.holes.forEach((o) => {
+          const g = ctx.createRadialGradient(o.x, o.y, 1, o.x, o.y, o.r);
+          g.addColorStop(0, '#04121c');
+          g.addColorStop(0.75, dark ? '#0b2433' : '#1d4459');
+          g.addColorStop(1, dark ? '#2c5870' : '#6f9fb6');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fill();
+        });
+        const glow = 1 + Math.sin(performance.now() / 300) * 0.08;
+        ctx.fillStyle = 'rgba(201,162,74,.35)';
+        ctx.beginPath(); ctx.arc(course.goal.x, course.goal.y, course.goal.r * 1.25 * glow, 0, Math.PI * 2); ctx.fill();
+        ctx.font = Math.round(course.goal.r * 1.5) + 'px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🎁', course.goal.x, course.goal.y + 1);
+        ctx.fillStyle = dark ? 'rgba(0,0,0,.35)' : 'rgba(40,80,100,.25)';
+        course.walls.forEach((w) => ctx.fillRect(w.x + 2, w.y + 3, w.w, w.h));
+        ctx.fillStyle = dark ? '#d6e9f3' : '#ffffff';
+        course.walls.forEach((w) => ctx.fillRect(w.x, w.y, w.w, w.h));
+        ctx.strokeStyle = dark ? '#9cc3d6' : '#8fb8cc';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(1.5, 1.5, S - 3, S - 3);
+        let bx = ball.x;
+        let by = ball.y;
+        let br = r;
+        if (falling) {
+          const t = Math.min(1, falling.t / BALL.fallSeconds);
+          bx += (falling.x - bx) * t;
+          by += (falling.y - by) * t;
+          br = r * (1 - t * 0.8);
+        } else {
+          ctx.fillStyle = 'rgba(20,50,70,.25)';
+          ctx.beginPath(); ctx.ellipse(bx + 2, by + 4, br, br * 0.8, 0, 0, Math.PI * 2); ctx.fill();
+        }
+        const g = ctx.createRadialGradient(bx - br * 0.35, by - br * 0.35, 1, bx, by, br);
+        g.addColorStop(0, '#ffffff');
+        g.addColorStop(0.7, '#e6f1f7');
+        g.addColorStop(1, '#a9c6d6');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+      }
+
+      function frame(now) {
+        raf = requestAnimationFrame(frame);
+        const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+        last = now;
+        if (!done && input.mode !== 'idle') update(dt);
+        draw();
+      }
+
+      size();
+      window.addEventListener('resize', size);
+      view.startButton('Започни', true);
+      report(true);
+      raf = requestAnimationFrame(frame);
+
+      return {
+        start() { view.error(''); return input.start(); },
+        destroy() {
+          cancelAnimationFrame(raf);
+          input.destroy();
+          window.removeEventListener('resize', size);
+          canvas.setAttribute('aria-label', label);
           canvas.hidden = true;
         }
       };
@@ -2224,6 +2645,7 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
       view.error('');
       view.fallbackButton('', null);
       if (kind === 'tilt') return tilt(LEVELS.tilt[difficulty], view, onWin);
+      if (kind === 'maze' || kind === 'holes') return rollBall(kind, LEVELS[kind][difficulty], view, onWin);
       if (kind === 'shake') return shake(LEVELS.shake[difficulty], view, onWin);
       if (kind === 'hold') return hold(LEVELS.hold[difficulty], view, onWin);
       return sing(LEVELS.sing[difficulty], view, onWin, difficulty);
@@ -2451,9 +2873,142 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
 
   function pickRandomGame() {
     const touch = (navigator.maxTouchPoints || 0) > 0;
-    const pool = ['run', 'hold', 'memory', 'slide', 'bells', 'frost'].concat(touch ? ['tilt', 'shake'] : []);
+    const pool = ['run', 'hold', 'memory', 'slide', 'bells', 'frost', 'chess'].concat(touch ? ['tilt', 'maze', 'holes', 'shake'] : []);
     return pool[Math.floor(Math.random() * pool.length)];
   }
+
+  const Chess = (() => {
+    const KNIGHT = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];
+    const KING = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];
+    const ROOK = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+    const BISHOP = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+
+    const inside = (r, f) => r >= 0 && r < 8 && f >= 0 && f < 8;
+    const colorOf = (p) => (p ? (p === p.toUpperCase() ? 'w' : 'b') : '');
+    const other = (c) => (c === 'w' ? 'b' : 'w');
+    const own = (c, p) => (c === 'w' ? p.toUpperCase() : p.toLowerCase());
+
+    function parse(fen) {
+      const [rows, turn] = fen.split(' ');
+      const board = [];
+      rows.split('/').forEach((row) => {
+        for (const ch of row) {
+          if (/\d/.test(ch)) for (let i = 0; i < Number(ch); i++) board.push('');
+          else board.push(ch);
+        }
+      });
+      return { board, turn: turn || 'w' };
+    }
+
+    function attacked(board, sq, by) {
+      const r = sq >> 3;
+      const f = sq & 7;
+      const pr = by === 'w' ? r + 1 : r - 1;
+      for (const df of [-1, 1]) if (inside(pr, f + df) && board[pr * 8 + f + df] === own(by, 'p')) return true;
+      for (const [dr, df] of KNIGHT) if (inside(r + dr, f + df) && board[(r + dr) * 8 + f + df] === own(by, 'n')) return true;
+      for (const [dr, df] of KING) if (inside(r + dr, f + df) && board[(r + dr) * 8 + f + df] === own(by, 'k')) return true;
+      const rays = [[ROOK, 'r'], [BISHOP, 'b']];
+      for (const [dirs, kind] of rays) {
+        for (const [dr, df] of dirs) {
+          let rr = r + dr;
+          let ff = f + df;
+          while (inside(rr, ff)) {
+            const p = board[rr * 8 + ff];
+            if (p) {
+              if (p === own(by, kind) || p === own(by, 'q')) return true;
+              break;
+            }
+            rr += dr;
+            ff += df;
+          }
+        }
+      }
+      return false;
+    }
+
+    function pseudo(pos) {
+      const { board, turn } = pos;
+      const moves = [];
+      const add = (from, to) => moves.push({ from, to });
+      board.forEach((p, sq) => {
+        if (colorOf(p) !== turn) return;
+        const r = sq >> 3;
+        const f = sq & 7;
+        const kind = p.toLowerCase();
+        if (kind === 'p') {
+          const dr = turn === 'w' ? -1 : 1;
+          const startRow = turn === 'w' ? 6 : 1;
+          if (inside(r + dr, f) && !board[(r + dr) * 8 + f]) {
+            add(sq, (r + dr) * 8 + f);
+            if (r === startRow && !board[(r + 2 * dr) * 8 + f]) add(sq, (r + 2 * dr) * 8 + f);
+          }
+          for (const df of [-1, 1]) {
+            if (inside(r + dr, f + df) && colorOf(board[(r + dr) * 8 + f + df]) === other(turn)) add(sq, (r + dr) * 8 + f + df);
+          }
+          return;
+        }
+        const steps = kind === 'n' ? KNIGHT : kind === 'k' ? KING : null;
+        if (steps) {
+          for (const [dr, df] of steps) {
+            if (inside(r + dr, f + df) && colorOf(board[(r + dr) * 8 + f + df]) !== turn) add(sq, (r + dr) * 8 + f + df);
+          }
+          return;
+        }
+        const dirs = kind === 'r' ? ROOK : kind === 'b' ? BISHOP : ROOK.concat(BISHOP);
+        for (const [dr, df] of dirs) {
+          let rr = r + dr;
+          let ff = f + df;
+          while (inside(rr, ff)) {
+            const target = board[rr * 8 + ff];
+            if (colorOf(target) === turn) break;
+            add(sq, rr * 8 + ff);
+            if (target) break;
+            rr += dr;
+            ff += df;
+          }
+        }
+      });
+      return moves;
+    }
+
+    function apply(pos, move) {
+      const board = pos.board.slice();
+      const piece = board[move.from];
+      const lastRow = pos.turn === 'w' ? 0 : 7;
+      board[move.to] = piece.toLowerCase() === 'p' && (move.to >> 3) === lastRow ? own(pos.turn, 'q') : piece;
+      board[move.from] = '';
+      return { board, turn: other(pos.turn) };
+    }
+
+    function inCheck(pos) {
+      const king = pos.board.indexOf(own(pos.turn, 'k'));
+      return king >= 0 && attacked(pos.board, king, other(pos.turn));
+    }
+
+    function legal(pos) {
+      return pseudo(pos).filter((m) => {
+        const next = apply(pos, m);
+        const king = next.board.indexOf(own(pos.turn, 'k'));
+        return !attacked(next.board, king, next.turn);
+      });
+    }
+
+    function isMate(pos) { return inCheck(pos) && legal(pos).length === 0; }
+
+    function mateInOne(pos) { return legal(pos).filter((m) => isMate(apply(pos, m))); }
+
+    function forcesMate(after, moves) {
+      if (isMate(after)) return true;
+      if (moves <= 1) return false;
+      const replies = legal(after);
+      if (!replies.length) return false;
+      return replies.every((r) => mateInOne(apply(after, r)).length > 0);
+    }
+
+    function square(sq) { return 'abcdefgh'[sq & 7] + (8 - (sq >> 3)); }
+
+    return { parse, legal, apply, inCheck, isMate, mateInOne, forcesMate, square, colorOf };
+  })();
 
   const Puzzles = (() => {
     const MEMORY_SYMBOLS = ['⛄', '🎄', '🎁', '🧤', '🧣', '🦌', '⛸️', '🛷', '🔔', '🕯️', '⭐', '🍪'];
@@ -2468,6 +3023,44 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
     const BELL_RETRY_MS = 1000;
     const BELL_NEXT_MS = 700;
     const FROST = { w: 320, h: 240, brush: 24, checkMs: 250, sampleStep: 4 };
+    const CHESS = { replyMs: 700, wrongMs: 900, nextMs: 1200 };
+    const CHESS_GLYPHS = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
+    const CHESS_NAMES = {
+      k: ['бял цар', 'черен цар', 'цар'],
+      q: ['бяла дама', 'черна дама', 'дама'],
+      r: ['бял топ', 'черен топ', 'топ'],
+      b: ['бял офицер', 'черен офицер', 'офицер'],
+      n: ['бял кон', 'черен кон', 'кон'],
+      p: ['бяла пешка', 'черна пешка', 'пешка']
+    };
+    const CHESS_MATE_IN_ONE = [
+      '6k1/5ppp/8/8/8/8/8/R5K1 w',
+      '6k1/8/6K1/8/8/8/8/7Q w',
+      '6rk/6pp/8/6N1/8/8/8/6K1 w',
+      '7k/R7/5N2/8/8/8/8/6K1 w',
+      'rnbqkbnr/ppppp2p/5p2/6p1/4P3/8/PPPP1PPP/RNBQKBNR w',
+      'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w',
+      '6k1/5ppp/8/8/8/8/5PPP/3Q2K1 w',
+      'k7/7R/8/8/8/8/8/6RK w',
+      'k7/2K5/8/8/8/8/8/5BB1 w',
+      '3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w',
+      '6k1/5p1p/6pB/8/8/8/8/3R2K1 w',
+      '6k1/5ppp/8/8/8/8/Q4PPP/4R1K1 w'
+    ];
+    const CHESS_MATE_IN_TWO = [
+      '7k/8/8/8/8/8/R7/1R4K1 w',
+      '3k4/8/4K3/8/8/8/8/7R w',
+      'k7/8/2K5/8/8/8/8/7R w',
+      '5r1k/6pp/7N/8/8/1Q6/8/6K1 w',
+      '4k3/1Q6/8/4K3/8/8/8/8 w',
+      '3k4/1Q6/8/3K4/8/1n6/8/8 w',
+      'k7/1p6/8/5R2/2Q5/8/8/5K2 w',
+      '8/7k/8/8/8/4R3/Q6K/8 w',
+      '6k1/3QK3/1P6/8/8/8/8/8 w',
+      '7k/8/8/1K1p4/1R6/R7/8/8 w',
+      'k7/B7/8/8/8/7n/2K2Q2/8 w',
+      '8/k4N2/8/1K6/8/8/8/1Q6 w'
+    ];
 
     function shuffle(list) {
       for (let i = list.length - 1; i > 0; i--) {
@@ -2549,6 +3142,187 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
       area().appendChild(grid);
       view.startButton('', false);
       report();
+      return { start() {}, destroy() { clearTimeout(timer); clear(); } };
+    }
+
+    function chess(difficulty, view, onWin) {
+      const rounds = LEVELS.chess[difficulty];
+      const used = [];
+      const wrap = document.createElement('div');
+      wrap.className = 'chess-wrap';
+      const board = document.createElement('div');
+      board.className = 'chess-board';
+      board.setAttribute('role', 'group');
+      board.setAttribute('aria-label', 'Шахматна дъска. Белите са отдолу и са на ход.');
+      const cells = [];
+      let round = 0;
+      let depth = 1;
+      let movesLeft = 1;
+      let pos = null;
+      let selected = -1;
+      let targets = [];
+      let lastMove = null;
+      let focusSq = 52;
+      let busy = false;
+      let timer = 0;
+
+      function pickPuzzle(pool) {
+        const fresh = pool.filter((fen) => !used.includes(fen));
+        const fen = (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length || pool.length))];
+        used.push(fen);
+        return fen;
+      }
+
+      function report(note) {
+        const task = depth === 1 || movesLeft === 1
+          ? (depth === 1 ? 'Белите: мат с 1 ход.' : 'Сега мат с 1 ход.')
+          : 'Белите: мат в 2 хода.';
+        const prefix = rounds.length > 1 ? 'Задача ' + (round + 1) + ' / ' + rounds.length + ' · ' : '';
+        view.progress(round / rounds.length, prefix + (note ? note + ' ' : '') + task);
+      }
+
+      function pieceName(p) {
+        const names = CHESS_NAMES[p.toLowerCase()];
+        return Chess.colorOf(p) === 'w' ? names[0] : names[1];
+      }
+
+      function render() {
+        cells.forEach((cell, sq) => {
+          const p = pos.board[sq];
+          const dark = ((sq >> 3) + (sq & 7)) % 2 === 1;
+          cell.piece.textContent = p ? CHESS_GLYPHS[p.toLowerCase()] + '︎' : '';
+          cell.b.className = 'chess-sq ' + (dark ? 'dark' : 'light')
+            + (p ? (Chess.colorOf(p) === 'w' ? ' white-piece' : ' black-piece') : '')
+            + (sq === selected ? ' selected' : '')
+            + (targets.includes(sq) ? ' target' : '')
+            + (lastMove && (sq === lastMove.from || sq === lastMove.to) ? ' last' : '');
+          cell.b.setAttribute('aria-label', Chess.square(sq) + (p ? ', ' + pieceName(p) : '') + (targets.includes(sq) ? ', възможен ход' : ''));
+          cell.b.tabIndex = sq === focusSq ? 0 : -1;
+        });
+      }
+
+      function load() {
+        depth = rounds[round];
+        pos = Chess.parse(pickPuzzle(depth === 1 ? CHESS_MATE_IN_ONE : CHESS_MATE_IN_TWO));
+        movesLeft = depth;
+        selected = -1;
+        targets = [];
+        lastMove = null;
+        busy = false;
+        render();
+        report('');
+      }
+
+      function bestReply() {
+        const replies = shuffle(Chess.legal(pos));
+        let best = replies[0];
+        let fewest = Infinity;
+        replies.forEach((r) => {
+          const count = Chess.mateInOne(Chess.apply(pos, r)).length;
+          if (count < fewest) { fewest = count; best = r; }
+        });
+        return best;
+      }
+
+      function solved() {
+        round += 1;
+        busy = true;
+        if (navigator.vibrate) { try { navigator.vibrate(60); } catch (e) { /* ignore */ } }
+        if (round >= rounds.length) {
+          view.progress(1, 'Мат! Печатът е твой.');
+          timer = setTimeout(onWin, WIN_DELAY_MS);
+          return;
+        }
+        view.progress(round / rounds.length, 'Мат! Следва задача ' + (round + 1) + ' / ' + rounds.length + '.');
+        timer = setTimeout(load, CHESS.nextMs);
+      }
+
+      function play(move) {
+        const before = pos;
+        const beforeLast = lastMove;
+        const after = Chess.apply(pos, move);
+        selected = -1;
+        targets = [];
+        pos = after;
+        lastMove = move;
+        if (Chess.isMate(after)) { render(); solved(); return; }
+        if (movesLeft === 2 && Chess.forcesMate(after, 2)) {
+          movesLeft = 1;
+          busy = true;
+          render();
+          report('Силен ход! Черните мислят…');
+          timer = setTimeout(() => {
+            const reply = bestReply();
+            const piece = pos.board[reply.from];
+            pos = Chess.apply(pos, reply);
+            lastMove = reply;
+            busy = false;
+            render();
+            report('Черните: ' + CHESS_NAMES[piece.toLowerCase()][2] + ' ' + Chess.square(reply.from) + ' → ' + Chess.square(reply.to) + '.');
+          }, CHESS.replyMs);
+          return;
+        }
+        busy = true;
+        render();
+        report(movesLeft === 2 ? 'Този ход не води до мат в 2 хода.' : 'Това не е мат.');
+        timer = setTimeout(() => {
+          pos = before;
+          lastMove = beforeLast;
+          busy = false;
+          render();
+          report('Опитай пак.');
+        }, CHESS.wrongMs);
+      }
+
+      function onCell(sq) {
+        focusSq = sq;
+        if (busy) return;
+        if (selected >= 0 && targets.includes(sq)) { play({ from: selected, to: sq }); return; }
+        const p = pos.board[sq];
+        if (p && Chess.colorOf(p) === 'w' && sq !== selected) {
+          selected = sq;
+          targets = Chess.legal(pos).filter((m) => m.from === sq).map((m) => m.to);
+        } else {
+          selected = -1;
+          targets = [];
+        }
+        render();
+      }
+
+      function onKey(e) {
+        const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -8, ArrowDown: 8 }[e.key];
+        if (step === undefined) return;
+        e.preventDefault();
+        const next = focusSq + step;
+        if (next < 0 || next > 63 || (Math.abs(step) === 1 && (next >> 3) !== (focusSq >> 3))) return;
+        focusSq = next;
+        render();
+        cells[next].b.focus();
+      }
+
+      for (let sq = 0; sq < 64; sq++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        const piece = document.createElement('span');
+        piece.className = 'chess-piece';
+        piece.setAttribute('aria-hidden', 'true');
+        b.appendChild(piece);
+        if ((sq >> 3) === 7 || (sq & 7) === 0) {
+          const coord = document.createElement('span');
+          coord.className = 'chess-coord';
+          coord.setAttribute('aria-hidden', 'true');
+          coord.textContent = ((sq >> 3) === 7 ? 'abcdefgh'[sq & 7] : '') + ((sq & 7) === 0 ? String(8 - (sq >> 3)) : '');
+          b.appendChild(coord);
+        }
+        b.addEventListener('click', () => onCell(sq));
+        board.appendChild(b);
+        cells.push({ b, piece });
+      }
+      board.addEventListener('keydown', onKey);
+      wrap.appendChild(board);
+      area().appendChild(wrap);
+      view.startButton('', false);
+      load();
       return { start() {}, destroy() { clearTimeout(timer); clear(); } };
     }
 
@@ -2883,6 +3657,7 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
       view.error('');
       view.fallbackButton('', null);
       if (kind === 'memory') return memory(difficulty, view, onWin);
+      if (kind === 'chess') return chess(difficulty, view, onWin);
       if (kind === 'slide') return slide(difficulty, view, onWin);
       if (kind === 'bells') return bells(difficulty, view, onWin);
       return frost(difficulty, view, onWin);
