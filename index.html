@@ -722,6 +722,17 @@ body.composing #view-create { padding-top: 4px; }
 .back-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ghost-edge); }
 .back-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 #create-form:focus { outline: none; }
+.play-stage { position: relative; }
+.play-stage.waiting { min-height: 220px; }
+.play-btn { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; margin: 0; padding: 12px; border: 0; border-radius: 16px; background: radial-gradient(circle at center, rgba(20, 12, 4, .25), rgba(20, 12, 4, .5)); cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.play-btn[hidden] { display: none; }
+.play-icon { position: relative; width: 88px; height: 88px; border-radius: 50%; background: linear-gradient(180deg, var(--gold-top), var(--gold-mid) 55%, var(--gold-bottom)); box-shadow: 0 6px 0 var(--gold-edge), 0 12px 28px rgba(0, 0, 0, .45), inset 0 3px 0 rgba(255, 255, 255, .7); animation: play-pulse 1.6s ease-in-out infinite; }
+.play-icon::before { content: ''; position: absolute; left: 33px; top: 25px; border-left: 30px solid var(--gold-ink); border-top: 19px solid transparent; border-bottom: 19px solid transparent; }
+.play-label { max-width: 92%; padding: 7px 16px; border-radius: 999px; font: 700 15px/1.25 Rubik, system-ui, sans-serif; text-align: center; color: #fff; background: rgba(20, 12, 4, .78); }
+.play-btn:active .play-icon { transform: translateY(4px); box-shadow: 0 2px 0 var(--gold-edge), 0 6px 14px rgba(0, 0, 0, .4), inset 0 3px 0 rgba(255, 255, 255, .7); animation: none; }
+.play-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@keyframes play-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .play-icon { animation: none; } }
 body.sealed .stage { display: none; }
 .stage.arrive { animation: stage-arrive .5s cubic-bezier(.2, .9, .3, 1.2) both; }
 @keyframes stage-arrive { from { opacity: 0; transform: translateY(-24px) scale(.6); } to { opacity: 1; transform: none; } }
@@ -925,15 +936,17 @@ body.sealed .stage { display: none; }
     <div class="card" id="sensor-card" hidden>
       <h2 id="sensor-title"></h2>
       <p id="sensor-text"></p>
+      <div class="play-stage" id="play-stage">
       <canvas id="tilt-canvas" hidden role="img" aria-label="Дъска с восъчна капка и дупка. Наклони телефона, за да вкараш капката в дупката."></canvas>
       <div class="wax-ring" id="wax-ring" hidden><button type="button" class="wax-btn" id="wax-btn">Задръж</button></div>
       <p class="sing-note" id="sing-note" hidden aria-hidden="true">♪</p>
       <div class="puzzle-area" id="puzzle-area" hidden></div>
+      <button type="button" class="play-btn" id="sensor-start" aria-label="Започни"><span class="play-icon" aria-hidden="true"></span><span class="play-label" id="sensor-start-label">Започни</span></button>
+      </div>
       <div class="meter" id="sensor-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="sensor-title"><div class="meter-fill" id="sensor-fill"></div></div>
       <p class="game-status" id="sensor-status" role="status"></p>
       <p class="error" id="sensor-error" role="alert"></p>
       <div class="row">
-        <button type="button" class="btn btn-primary full" id="sensor-start">Започни</button>
         <button type="button" class="btn btn-ghost full" id="sensor-fallback" hidden></button>
       </div>
     </div>
@@ -2072,7 +2085,13 @@ body.sealed .stage { display: none; }
           if (text !== undefined) $('sensor-status').textContent = text;
         },
         error(text) { $('sensor-error').textContent = text || ''; },
-        startButton(label, visible) { const b = $('sensor-start'); b.textContent = label; b.hidden = !visible; },
+        startButton(label, visible) {
+          const b = $('sensor-start');
+          $('sensor-start-label').textContent = label;
+          b.setAttribute('aria-label', label || 'Започни');
+          b.hidden = !visible;
+          $('play-stage').classList.toggle('waiting', visible);
+        },
         fallbackButton(label, handler) {
           const b = $('sensor-fallback');
           b.hidden = !label;
@@ -4305,7 +4324,7 @@ body.sealed .stage { display: none; }
       }
 
       area().appendChild(grid);
-      view.startButton('▶ Започни', true);
+      view.startButton('Започни', true);
       report('Натисни „Започни“ и слушай звънчетата.');
       return {
         start,
