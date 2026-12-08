@@ -344,8 +344,8 @@ html.xmas .envelope { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); }
 .emoji-btn { min-width: 0; min-height: 40px; padding: 4px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--field); font-size: 21px; line-height: 1; cursor: pointer; touch-action: manipulation; }
 .emoji-btn:active { transform: scale(.92); }
 .emoji-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.message-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 10px; }
-.message-tools .btn { padding: 10px 4px; font-size: 15px; border-color: var(--line); }
+.message-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.message-tools .btn { flex: 1 1 0; min-width: max-content; padding: 10px 8px; font-size: 15px; border-color: var(--line); }
 .message-tools .btn[aria-pressed="true"] { background: var(--wax); border-color: var(--wax); color: var(--on-wax); }
 .riddle-answer { margin: -8px 0 12px; }
 .puzzle-area { margin: 4px 0 12px; }
@@ -563,7 +563,7 @@ input[type="text"]:focus, textarea:focus { border-color: var(--festive-mid); box
 .emoji-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ghost-edge); }
 
 .games-legend { display: flex; align-items: baseline; justify-content: space-between; width: 100%; }
-.game-count { font-size: 13px; font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.game-count { white-space: nowrap; font-size: 13px; font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .game-gallery { position: relative; margin: 0 -18px; container-type: inline-size; }
 .game-track {
   position: relative;
@@ -656,7 +656,7 @@ input[type="text"]:focus, textarea:focus { border-color: var(--festive-mid); box
 
 .art-riddle { background: radial-gradient(circle at 30% 30%, #fbf0d6, #e2c896); }
 .rd-q { left: 6%; top: 50%; margin-top: -40px; font-size: 80px; font-weight: 700; color: #7b3fe4; text-shadow: 0 4px 0 rgba(63, 29, 128, .25); }
-.rd-text { left: 34%; right: 6%; top: 50%; transform: translateY(-50%); font-size: 15px; line-height: 1.35; font-style: italic; color: #3b2516; }
+.rd-text { left: 34%; right: 16%; top: 50%; transform: translateY(-50%); font-size: 15px; line-height: 1.35; font-style: italic; color: #3b2516; }
 .rd-lock { right: 6%; bottom: 8%; font-size: 22px; }
 
 @media (prefers-reduced-motion: reduce) {
