@@ -20,7 +20,7 @@
   const LINK_PATTERN = /https?:\/\/[^\s<>"']+/gi;
   const LINK_TRAILING = /[.,;:!?)\]}»“”„]+$/;
   const LINK_PROTOCOLS = ['https:', 'http:'];
-  const SEND_URL = 'https://smg.mobisync.eu/';
+  const SEND_URL = 'https://smg.mobisync.eu/?from=toyou&start=compose';
   const OG_TITLE = 'Имаш тайно послание 🔒';
   const TRACKING = {
     endpoint: 'https://monitordash.takecontrolsoft.eu/api/tracking/visit',
