@@ -20,7 +20,7 @@
   const LINK_PATTERN = /https?:\/\/[^\s<>"']+/gi;
   const LINK_TRAILING = /[.,;:!?)\]}»“”„]+$/;
   const LINK_PROTOCOLS = ['https:', 'http:'];
-  const INVITE_TEXT = 'Изпрати тайно послание, което се отваря само след игра 🔒';
+  const SEND_URL = 'https://smg.mobisync.eu/?start=compose';
   const OG_TITLE = 'Имаш тайно послание 🔒';
   const TRACKING = {
     endpoint: 'https://monitordash.takecontrolsoft.eu/api/tracking/visit',
@@ -670,23 +670,6 @@
     await onCopy();
   }
 
-  async function onInvite() {
-    const link = baseUrl();
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: OG_TITLE, text: INVITE_TEXT, url: link });
-        return;
-      } catch (e) {
-        if (e && e.name === 'AbortError') return;
-      }
-    }
-    if (await copyText(link)) {
-      showToast('Линкът за поканата е копиран ✓');
-    } else {
-      showToast(link);
-    }
-  }
-
   function onPreview() {
     location.hash = $('link').value.split('#')[1];
   }
@@ -718,7 +701,6 @@
     $('riddle-card').hidden = true;
     $('letter').hidden = true;
     $('send-own').hidden = true;
-    $('invite').hidden = true;
     $('riddle-hint').hidden = true;
     $('riddle-error').textContent = '';
     $('guess').value = '';
@@ -818,7 +800,6 @@
       $('letter').hidden = false;
       $('letter').classList.add('fade-in');
       $('send-own').hidden = false;
-      $('invite').hidden = false;
       $('letter').focus({ preventScroll: true });
       launchConfetti();
     }, instant ? 0 : REVEAL.arriveMs + REVEAL.letterMs);
@@ -1009,8 +990,7 @@
     $('link').addEventListener('focus', (e) => e.target.select());
     $('riddle-card').addEventListener('submit', onGuess);
     $('riddle-card').addEventListener('animationend', (e) => { if (e.animationName === 'shake') e.currentTarget.classList.remove('shake'); });
-    $('send-own').addEventListener('click', onSendOwn);
-    $('invite').addEventListener('click', onInvite);
+    $('send-own').addEventListener('click', () => { location.href = SEND_URL; });
     $('start-compose').addEventListener('click', () => setComposing(true));
     $('back-hero').addEventListener('click', () => setComposing(false));
     $('error-create').addEventListener('click', onSendOwn);
