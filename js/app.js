@@ -857,10 +857,8 @@
     requestAnimationFrame(tick);
   }
 
-  function onSendOwn() {
-    history.pushState(null, '', baseUrl());
-    route();
-    setComposing(true);
+  function openNewGame() {
+    location.href = SEND_URL;
   }
 
   function setupGameInput() {
@@ -990,10 +988,10 @@
     $('link').addEventListener('focus', (e) => e.target.select());
     $('riddle-card').addEventListener('submit', onGuess);
     $('riddle-card').addEventListener('animationend', (e) => { if (e.animationName === 'shake') e.currentTarget.classList.remove('shake'); });
-    $('send-own').addEventListener('click', () => { location.href = SEND_URL; });
-    $('start-compose').addEventListener('click', () => setComposing(true));
+    $('send-own').addEventListener('click', openNewGame);
+    $('start-compose').addEventListener('click', openNewGame);
     $('back-hero').addEventListener('click', () => setComposing(false));
-    $('error-create').addEventListener('click', onSendOwn);
+    $('error-create').addEventListener('click', openNewGame);
     window.addEventListener('hashchange', route);
     setupGameInput();
     route();
