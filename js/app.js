@@ -20,7 +20,6 @@
   const LINK_PATTERN = /https?:\/\/[^\s<>"']+/gi;
   const LINK_TRAILING = /[.,;:!?)\]}»“”„]+$/;
   const LINK_PROTOCOLS = ['https:', 'http:'];
-  const SEND_URL = 'https://smg.mobisync.eu/?start=compose';
   const OG_TITLE = 'Имаш тайно послание 🔒';
   const TRACKING = {
     endpoint: 'https://monitordash.takecontrolsoft.eu/api/tracking/visit',
@@ -858,7 +857,9 @@
   }
 
   function onSendOwn() {
-    location.href = SEND_URL;
+    history.pushState(null, '', baseUrl());
+    route();
+    setComposing(true);
   }
 
   function setupGameInput() {
@@ -989,7 +990,7 @@
     $('riddle-card').addEventListener('submit', onGuess);
     $('riddle-card').addEventListener('animationend', (e) => { if (e.animationName === 'shake') e.currentTarget.classList.remove('shake'); });
     $('send-own').addEventListener('click', onSendOwn);
-    $('start-compose').addEventListener('click', onSendOwn);
+    $('start-compose').addEventListener('click', () => setComposing(true));
     $('back-hero').addEventListener('click', () => setComposing(false));
     $('error-create').addEventListener('click', onSendOwn);
     window.addEventListener('hashchange', route);
