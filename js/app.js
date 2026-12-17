@@ -20,7 +20,6 @@
   const LINK_PATTERN = /https?:\/\/[^\s<>"']+/gi;
   const LINK_TRAILING = /[.,;:!?)\]}»“”„]+$/;
   const LINK_PROTOCOLS = ['https:', 'http:'];
-  const SEND_URL = 'https://smg.mobisync.eu/?start=compose';
   const OG_TITLE = 'Имаш тайно послание 🔒';
   const TRACKING = {
     endpoint: 'https://monitordash.takecontrolsoft.eu/api/tracking/visit',
@@ -701,6 +700,7 @@
     $('riddle-card').hidden = true;
     $('letter').hidden = true;
     $('send-own').hidden = true;
+    $('mobisync-banner').hidden = true;
     $('riddle-hint').hidden = true;
     $('riddle-error').textContent = '';
     $('guess').value = '';
@@ -800,6 +800,7 @@
       $('letter').hidden = false;
       $('letter').classList.add('fade-in');
       $('send-own').hidden = false;
+      $('mobisync-banner').hidden = false;
       $('letter').focus({ preventScroll: true });
       launchConfetti();
     }, instant ? 0 : REVEAL.arriveMs + REVEAL.letterMs);
@@ -857,8 +858,10 @@
     requestAnimationFrame(tick);
   }
 
-  function openNewGame() {
-    location.href = SEND_URL;
+  function onSendOwn() {
+    history.pushState(null, '', baseUrl());
+    route();
+    setComposing(true);
   }
 
   function setupGameInput() {
@@ -988,10 +991,10 @@
     $('link').addEventListener('focus', (e) => e.target.select());
     $('riddle-card').addEventListener('submit', onGuess);
     $('riddle-card').addEventListener('animationend', (e) => { if (e.animationName === 'shake') e.currentTarget.classList.remove('shake'); });
-    $('send-own').addEventListener('click', openNewGame);
-    $('start-compose').addEventListener('click', openNewGame);
+    $('send-own').addEventListener('click', onSendOwn);
+    $('start-compose').addEventListener('click', () => setComposing(true));
     $('back-hero').addEventListener('click', () => setComposing(false));
-    $('error-create').addEventListener('click', openNewGame);
+    $('error-create').addEventListener('click', onSendOwn);
     window.addEventListener('hashchange', route);
     setupGameInput();
     route();
