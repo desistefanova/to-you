@@ -21,7 +21,7 @@
   const LINK_TRAILING = /[.,;:!?)\]}»“”„]+$/;
   const LINK_PROTOCOLS = ['https:', 'http:'];
   const POPUP_DELAY_MS = 1800;
-  const OG_TITLE = 'Имаш тайно послание 🔒';
+  const OG_TITLE = 'You have a secret message 🔒';
   const TRACKING = {
     endpoint: 'https://monitordash.takecontrolsoft.eu/api/tracking/visit',
     siteId: '87744367FE3C46499610686C733E74F7',
@@ -53,85 +53,85 @@
   document.documentElement.classList.toggle('xmas', CHRISTMAS);
 
   const WINTER_RIDDLES = [
-    { q: 'Бяла пеперуда лети, а не е пеперуда; на длан кацне — вода стане.', a: 'снежинка', h: 'Пада зиме от небето.' },
-    { q: 'Стои на двора без крака, с морков за нос и въглени за очи.', a: 'снежен човек', h: 'Правят го децата от сняг.' },
-    { q: 'Расте надолу с главата, лете я няма, а зиме блести под стряхата.', a: 'висулка', h: 'Ледена е и виси от покрива.' },
-    { q: 'Мост без дъски и без пирони, а зиме сам се строи по реката.', a: 'лед', h: 'По него се пързалят с кънки.' },
-    { q: 'Бял дядо с червена шуба, нощем идва и подаръци носи.', a: 'дядо коледа', h: 'Идва по комина на Бъдни вечер.' },
-    { q: 'Без крака тича, по снега се плъзга, а децата я теглят нагоре.', a: 'шейна', h: 'Возиш се на нея надолу по пързалката.' },
-    { q: 'Бяла покривка цялата земя покри, а пролетта я прибра.', a: 'сняг', h: 'От него става снежен човек.' },
-    { q: 'Зиме и лете все в една дреха.', a: 'елха', h: 'Украсяваме я за Коледа.' },
-    { q: 'Две сестрички по леда се плъзгат, а с крака не стъпват.', a: 'кънки', h: 'С тях се пързаляш на пързалката.' },
-    { q: 'Без ръце рисува по прозореца бели цветя.', a: 'скреж', h: 'Появява се на стъклото в мразовита утрин.' },
-    { q: 'Пухкав е и топъл, около врата се увива.', a: 'шал', h: 'Плетат го баби за зимата.' },
-    { q: 'Пет братчета в една къщичка живеят и от студа се крият.', a: 'ръкавица', h: 'Слагаш я на ръката.' },
-    { q: 'Яде дърва, а сит не става; грее, а слънце не е.', a: 'огън', h: 'Пали се в камината.' },
-    { q: 'Рогат е и шейна тегли, Дядо Коледа вози.', a: 'елен', h: 'Рудолф е един от тях.' },
-    { q: 'Бяло кълбо по двора търкаляш, а то все по-голямо става.', a: 'снежна топка', h: 'С нея се замерват децата.' }
+    { q: 'I fly like a white butterfly, but I am no butterfly; land me on your palm and I turn to water.', a: 'snowflake', h: 'It falls from the sky in winter.' },
+    { q: 'I stand in the yard with no legs, a carrot for a nose and coal for eyes.', a: 'snowman', h: 'Children build it out of snow.' },
+    { q: 'I grow upside down, I am gone in summer, and in winter I shine under the roof.', a: 'icicle', h: 'It is made of ice and hangs from the roof.' },
+    { q: 'A bridge with no planks and no nails that builds itself over the river in winter.', a: 'ice', h: 'People skate on it.' },
+    { q: 'A white-bearded old man in a red coat who comes at night and brings presents.', a: 'santa', h: 'He comes down the chimney on Christmas Eve.' },
+    { q: 'No legs, yet it races down the snow, and children pull it back up the hill.', a: 'sled', h: 'You ride it down a snowy slope.' },
+    { q: 'A white blanket covered the whole ground, and spring took it away.', a: 'snow', h: 'You can build a snowman out of it.' },
+    { q: 'Winter and summer, always in the same green dress.', a: 'tree', h: 'We decorate it for Christmas.' },
+    { q: 'Two sisters glide across the ice but never take a step.', a: 'skates', h: 'You wear them at the ice rink.' },
+    { q: 'With no hands it paints white flowers on the window.', a: 'frost', h: 'It shows up on the glass on a freezing morning.' },
+    { q: 'Soft and warm, I wrap around your neck.', a: 'scarf', h: 'Grandmas knit it for winter.' },
+    { q: 'Five little brothers live in one little house and hide from the cold.', a: 'glove', h: 'You put it on your hand.' },
+    { q: 'It eats wood but is never full; it gives warmth but is not the sun.', a: 'fire', h: 'It burns in the fireplace.' },
+    { q: 'It has antlers, pulls a sleigh and gives Santa a ride.', a: 'reindeer', h: 'Rudolph is one of them.' },
+    { q: 'You roll a white ball across the yard and it keeps getting bigger.', a: 'snowball', h: 'Children throw it at each other.' }
   ];
 
   const EMOJIS = [
-    ['🎄', 'елха'], ['🎁', 'подарък'], ['⛄', 'снежен човек'], ['❄️', 'снежинка'], ['⭐', 'звезда'], ['🔔', 'звънче'], ['🎅', 'Дядо Коледа'], ['🦌', 'елен'], ['🍪', 'курабийка'],
-    ['❤️', 'сърце'], ['😘', 'целувка'], ['🤗', 'прегръдка'], ['😊', 'усмивка'], ['😂', 'смях'], ['🥂', 'наздраве'], ['☕', 'чаша'], ['✨', 'искри'], ['💌', 'писмо']
+    ['🎄', 'Christmas tree'], ['🎁', 'present'], ['⛄', 'snowman'], ['❄️', 'snowflake'], ['⭐', 'star'], ['🔔', 'bell'], ['🎅', 'Santa'], ['🦌', 'reindeer'], ['🍪', 'cookie'],
+    ['❤️', 'heart'], ['😘', 'kiss'], ['🤗', 'hug'], ['😊', 'smile'], ['😂', 'laughter'], ['🥂', 'cheers'], ['☕', 'cup'], ['✨', 'sparkles'], ['💌', 'love letter']
   ];
 
   const FORTUNES = [
-    'Здраве и много усмивки през цялата година!',
-    'Предстои ти пътуване, което ще помниш цял живот.',
-    'Голяма любов чука на вратата ти — отвори!',
-    'Парите ще идват при теб като снежинки — много и отвсякъде.',
-    'Мечта, която отдавна носиш, ще се сбъдне.',
-    'Нов приятел ще влезе в живота ти и ще остане.',
-    'Успех във всичко, с което се захванеш.',
-    'Тази година ще е по-добра от миналата.',
-    'Чака те хубава изненада, когато най-малко очакваш.',
-    'Щастие в дома и топлина в сърцето.',
-    'Ще намериш нещо изгубено — и то не е само вещ.',
-    'Повишение, признание и заслужена почивка.',
-    'Смях до сълзи поне веднъж всяка седмица.',
-    'Късмет на всяка крачка и попътен вятър.',
-    'Ново начало, което ще се окаже най-доброто решение.'
+    'Good health and lots of smiles all year long!',
+    'A trip is coming that you will remember for the rest of your life.',
+    'A great love is knocking on your door: open it!',
+    'Money will come to you like snowflakes: plenty, and from everywhere.',
+    'A dream you have carried for a long time will come true.',
+    'A new friend will walk into your life and stay.',
+    'Success in everything you set your hand to.',
+    'This year will be better than the last.',
+    'A lovely surprise is waiting for you when you least expect it.',
+    'Happiness at home and warmth in your heart.',
+    'You will find something you lost, and it is more than a thing.',
+    'A promotion, recognition and a well-earned rest.',
+    'Laughing till you cry at least once a week.',
+    'Luck at every step and the wind at your back.',
+    'A new beginning that will turn out to be your best decision.'
   ];
 
   const WISHES_CHRISTMAS = [
-    'Весела Коледа! Нека домът ти е топъл, масата — пълна, а сърцето — спокойно.',
-    'Честито Рождество Христово! Мир, здраве и обич за теб и близките ти.',
-    'Нека коледната звезда осветява пътя ти през цялата нова година.',
-    'Пожелавам ти празници, пълни със смях, уют и хора, които обичаш.',
-    'Весели празници и щастлива Нова година! Нека всяко желание стане реалност.',
-    'Нека коледното чудо се случи и при теб — тихо, топло и истинско.',
-    'За здраве, за късмет, за любов — наздраве и весела Коледа!',
-    'Пожелавам ти година, в която всеки ден има повод за усмивка.',
-    'Нека снегът покрие тревогите, а пролетта донесе само хубави неща.',
-    'Благодаря ти, че те има. Весела Коледа!',
-    'Нека новата година ти донесе нови мечти и смелост да ги следваш.',
-    'Топли празници, сладък козунак и много прегръдки!'
+    'Merry Christmas! May your home be warm, your table full and your heart at peace.',
+    'Merry Christmas! Peace, health and love to you and everyone close to you.',
+    'May the Christmas star light your way all through the new year.',
+    'I wish you holidays full of laughter, comfort and the people you love.',
+    'Happy holidays and a happy New Year! May every wish come true.',
+    'May the Christmas miracle find you too: quiet, warm and real.',
+    'To health, to luck, to love: cheers and Merry Christmas!',
+    'I wish you a year where every day gives you a reason to smile.',
+    'May the snow cover your worries and spring bring only good things.',
+    'Thank you for being you. Merry Christmas!',
+    'May the new year bring you new dreams and the courage to follow them.',
+    'Warm holidays, sweet treats and lots of hugs!'
   ];
 
   const WISHES_GENERAL = [
-    'Пожелавам ти ден, пълен с усмивки и хубави изненади.',
-    'Нека всичко, за което мечтаеш, се сбъдва — едно по едно.',
-    'Мисля си за теб и ти пожелавам само хубави неща.',
-    'Бъди здрав, щастлив и обичан!',
-    'Нека днес е началото на нещо прекрасно.',
-    'Пожелавам ти сили за трудните дни и хора до теб за хубавите.',
-    'Нека късметът те намира, където и да си.'
+    'I wish you a day full of smiles and lovely surprises.',
+    'May everything you dream of come true, one by one.',
+    'I am thinking of you and wishing you only good things.',
+    'Be healthy, happy and loved!',
+    'May today be the start of something wonderful.',
+    'I wish you strength for the hard days and good people beside you for the happy ones.',
+    'May luck find you wherever you are.'
   ];
 
   const RIDDLES = [
-    { q: 'Седи баба на стол, облечена в сто кожуха. Който я съблича, сълзи рони.', a: 'лук', h: 'Слага се в салатата и щипе очите.' },
-    { q: 'Има сто ризи, а нито едно копче.', a: 'зелка', h: 'От нея стават сарми и туршия.' },
-    { q: 'Хвърлиш го бяло, а то падне жълто.', a: 'яйце', h: 'Снася го кокошката.' },
-    { q: 'Бяло поле, черно семе; който го сее, той си го и разбира.', a: 'писмо', h: 'Пише се и се праща по пощата.' },
-    { q: 'Два братя през баир живеят, а никога не се виждат.', a: 'очи', h: 'С тях гледаш.' },
-    { q: 'Малко черно кученце — не лае, не хапе, а в къщи не пуска.', a: 'катинар', h: 'Отваря се с ключ.' },
-    { q: 'Златна ябълка по небето се търкаля.', a: 'слънце', h: 'Грее през деня.' },
-    { q: 'Червена вратичка, а зад нея бели кокошчици.', a: 'зъби', h: 'Миеш ги с четка всяка вечер.' },
-    { q: 'Без крила лети, без крака тича, без уста вие.', a: 'вятър', h: 'Духа и люлее дърветата.' },
-    { q: 'Зиме и лете все в една дреха.', a: 'елха', h: 'Украсяваме я за Коледа.' },
-    { q: 'Без крака върви, без уста часа казва.', a: 'часовник', h: 'Има стрелки и тиктака.' },
-    { q: 'Отвън зелена, отвътре червена, с черни зрънца като мушици.', a: 'диня', h: 'Голям летен плод, много сочен.' },
-    { q: 'Гола върви, а всички облича.', a: 'игла', h: 'С нея се шие.' }
+    { q: 'A granny sits in a hundred coats; whoever undresses her sheds tears.', a: 'onion', h: 'It goes in salads and stings your eyes.' },
+    { q: 'It wears a hundred shirts and not a single button.', a: 'cabbage', h: 'Its leaves wrap tightly into a round head.' },
+    { q: 'Throw it up white and it comes down yellow.', a: 'egg', h: 'A hen lays it.' },
+    { q: 'A white field with black seeds; only the one who sowed them understands them.', a: 'letter', h: 'You write it and send it by post.' },
+    { q: 'Two brothers live on either side of a hill and never see each other.', a: 'eyes', h: 'You see with them.' },
+    { q: 'A little black dog that does not bark or bite, yet lets no one into the house.', a: 'lock', h: 'It opens with a key.' },
+    { q: 'A golden apple rolls across the sky.', a: 'sun', h: 'It shines during the day.' },
+    { q: 'A red little door with white little hens behind it.', a: 'teeth', h: 'You brush them every night.' },
+    { q: 'It flies with no wings, runs with no legs and howls with no mouth.', a: 'wind', h: 'It blows and sways the trees.' },
+    { q: 'Winter and summer, always in the same green dress.', a: 'tree', h: 'We decorate it for Christmas.' },
+    { q: 'It runs with no legs and tells the time with no mouth.', a: 'clock', h: 'It has hands and it ticks.' },
+    { q: 'Green outside, red inside, with black seeds like little flies.', a: 'watermelon', h: 'A big, juicy summer fruit.' },
+    { q: 'It goes about bare, yet it dresses everyone.', a: 'needle', h: 'You sew with it.' }
   ];
 
   const textEncoder = new TextEncoder();
@@ -174,7 +174,7 @@
     if (!raw || typeof raw !== 'object' || raw.v !== PAYLOAD_VERSION) throw new Error('bad payload');
     if (!Object.prototype.hasOwnProperty.call(DIFFICULTY, raw.d)) throw new Error('bad difficulty');
     if (typeof raw.i !== 'string' || typeof raw.c !== 'string') throw new Error('bad cipher');
-    const payload = { v: raw.v, n: clip(raw.n, LIMITS.name).trim() || 'Някой', k: raw.k, d: raw.d, i: raw.i, c: raw.c };
+    const payload = { v: raw.v, n: clip(raw.n, LIMITS.name).trim() || 'Someone', k: raw.k, d: raw.d, i: raw.i, c: raw.c };
     if (raw.k === 'r') {
       if (typeof raw.q !== 'string' || typeof raw.s !== 'string') throw new Error('bad riddle');
       payload.q = clip(raw.q, LIMITS.question);
@@ -245,79 +245,79 @@
 
   const GAME_INFO = {
     run: {
-      title: 'Мини 3D пистата',
-      text: 'Тичай до финала. Кактусите се прескачат, скалите се заобикалят, а оградите — само със скок.',
-      help: (d) => 'Получателят тича по 3D писта около ' + Math.round(DIFFICULTY[d].seconds / 60) + ' мин, за да стигне до печата.'
+      title: 'Run the 3D track',
+      text: 'Run to the finish. Jump over cacti, go around rocks, and fences can only be jumped.',
+      help: (d) => 'They run a 3D track for about ' + Math.round(DIFFICULTY[d].seconds / 60) + ' min to reach the seal.'
     },
     tilt: {
-      title: 'Наклони телефона',
-      text: 'Накланяй телефона, за да търкулнеш восъчната капка в дупката. Задръж я там за миг.',
-      help: (d) => 'Получателят накланя телефона, за да вкара восъчна капка в ' + LEVELS.tilt[d] + ' дупки.'
+      title: 'Tilt your phone',
+      text: 'Tilt your phone to roll the wax drop into the hole. Keep it there for a moment.',
+      help: (d) => 'They tilt the phone to roll a wax drop into ' + LEVELS.tilt[d] + ' holes.'
     },
     maze: {
-      title: 'Мини снежния лабиринт',
-      text: 'Накланяй телефона и търкаляй снежната топка през лабиринта до подаръка.',
-      help: (d) => 'Получателят накланя телефона и води топче през леден лабиринт ' + LEVELS.maze[d] + '×' + LEVELS.maze[d] + ' до подаръка.'
+      title: 'Get through the snow maze',
+      text: 'Tilt your phone and roll the snowball through the maze to the gift.',
+      help: (d) => 'They tilt the phone to roll a ball through a ' + LEVELS.maze[d] + '×' + LEVELS.maze[d] + ' ice maze to the gift.'
     },
     holes: {
-      title: 'Заобиколи ледените дупки',
-      text: 'Накланяй телефона и води снежната топка до подаръка. Заобикаляй дупките в леда — ако пропадне, почваш реда отначало.',
-      help: (d) => 'Получателят води топче с наклон по ' + LEVELS.holes[d].rows + ' ледени коридора, без да пропадне в дупките.'
+      title: 'Steer around the ice holes',
+      text: 'Tilt your phone and guide the snowball to the gift. Avoid the holes in the ice: if it falls in, the row starts over.',
+      help: (d) => 'They tilt the phone to guide a ball along ' + LEVELS.holes[d].rows + ' icy corridors without falling into the holes.'
     },
     duck: {
-      title: 'Помогни на патето',
-      text: 'Патето с коледна шапка тича по снега. Викай силно, когато наближи препятствие, и то ще скочи!',
-      help: (d) => 'Получателят вика в микрофона, за да прескочи патето ' + LEVELS.duck[d] + ' препятствия.'
+      title: 'Help the duck',
+      text: 'The duck in a Santa hat runs through the snow. Shout loud when an obstacle comes and it will jump!',
+      help: (d) => 'They shout into the microphone so the duck jumps ' + LEVELS.duck[d] + ' obstacles.'
     },
     shake: {
-      title: 'Разклати телефона',
-      text: 'Разтръсквай телефона енергично, докато печатът се пропука. Ако спреш, восъкът пак се втвърдява!',
-      help: (d) => 'Получателят разтръсква телефона ' + LEVELS.shake[d] + ' пъти, за да се пропука печатът.'
+      title: 'Shake your phone',
+      text: 'Shake your phone hard until the seal cracks. If you stop, the wax hardens again!',
+      help: (d) => 'They shake the phone ' + LEVELS.shake[d] + ' times to crack the seal.'
     },
     hold: {
-      title: 'Затопли восъка',
+      title: 'Warm up the wax',
       text: '',
-      help: (d) => 'Получателят задържа ' + (LEVELS.hold[d].fingers === 2 ? 'два пръста' : 'пръст') + ' върху печата ' + LEVELS.hold[d].seconds + ' секунди.'
+      help: (d) => 'They hold ' + (LEVELS.hold[d].fingers === 2 ? 'two fingers' : 'a finger') + ' on the seal for ' + LEVELS.hold[d].seconds + ' seconds.'
     },
     sing: {
-      title: 'Изпей на печата',
-      text: 'Пей или тананикай мелодия — печатът се топи само от глас с тон, не от шум или говор шепнешком.',
-      help: (d) => 'Получателят пее или тананика ' + LEVELS.sing[d] + ' секунди в микрофона.'
+      title: 'Sing to the seal',
+      text: 'Sing or hum a tune: the seal melts only for a voice that holds a note, not for noise or whispering.',
+      help: (d) => 'They sing or hum into the microphone for ' + LEVELS.sing[d] + ' seconds.'
     },
     any: {
-      title: 'Изиграй случайната игра',
+      title: 'Play the surprise game',
       text: '',
-      help: () => 'Получателят получава изненада — различна игра при всяко отваряне на линка.'
+      help: () => 'They get a surprise: a different game every time the link is opened.'
     },
     memory: {
-      title: 'Намери зимните двойки',
-      text: 'Обръщай картите по две и намери всички еднакви двойки.',
-      help: (d) => 'Получателят намира ' + LEVELS.memory[d] + ' двойки зимни карти.'
+      title: 'Find the winter pairs',
+      text: 'Turn the cards two at a time and find all the matching pairs.',
+      help: (d) => 'They find ' + LEVELS.memory[d] + ' pairs of winter cards.'
     },
     slide: {
-      title: 'Подреди ледените плочки',
-      text: 'Докосвай плочка до празното място, за да я плъзнеш. Подреди ги от 1 нататък.',
-      help: (d) => 'Получателят подрежда ледени плочки ' + LEVELS.slide[d].n + '×' + LEVELS.slide[d].n + '.'
+      title: 'Put the ice tiles in order',
+      text: 'Tap a tile next to the empty space to slide it. Put them in order from 1 up.',
+      help: (d) => 'They put ' + LEVELS.slide[d].n + '×' + LEVELS.slide[d].n + ' ice tiles in order.'
     },
     bells: {
-      title: 'Повтори звънчетата',
-      text: 'Слушай и гледай кои звънчета звънят, после ги натисни в същия ред.',
-      help: (d) => 'Получателят повтаря мелодия от ' + LEVELS.bells[d] + ' звънчета.'
+      title: 'Play the bells back',
+      text: 'Watch and listen to which bells ring, then tap them in the same order.',
+      help: (d) => 'They play back a tune of ' + LEVELS.bells[d] + ' bells.'
     },
     chess: {
-      title: 'Реши шахматната задача',
-      text: 'Белите са отдолу и са на ход. Докосни фигура, после поле, и дай мат на черния цар.',
-      help: (d) => ({ easy: 'Получателят решава шахматна задача „мат с 1 ход“.', medium: 'Получателят решава шахматна задача „мат в 2 хода“.', hard: 'Получателят решава две шахматни задачи „мат в 2 хода“.' })[d]
+      title: 'Solve the chess problem',
+      text: 'White is at the bottom and to move. Tap a piece, then a square, and checkmate the black king.',
+      help: (d) => ({ easy: 'They solve a “mate in 1” chess problem.', medium: 'They solve a “mate in 2” chess problem.', hard: 'They solve two “mate in 2” chess problems.' })[d]
     },
     frost: {
-      title: 'Изчисти скрежа',
-      text: 'Търкай с пръст по заскреженото стъкло, докато видиш какво свети отвътре.',
-      help: (d) => 'Получателят изчиства ' + Math.round(LEVELS.frost[d] * 100) + '% от скрежа на прозорчето.'
+      title: 'Clear the frost',
+      text: 'Rub the frosted glass with your finger until you see what glows behind it.',
+      help: (d) => 'They clear ' + Math.round(LEVELS.frost[d] * 100) + '% of the frost from the window.'
     },
     r: {
-      title: 'Реши гатанката',
+      title: 'Solve the riddle',
       text: '',
-      help: () => 'Получателят решава гатанка. Посланието е шифровано с отговора — без него не може да се прочете дори от кода.'
+      help: () => 'They solve a riddle. The message is encrypted with the answer: without it, not even the code can read it.'
     }
   };
   for (const [kind, info] of Object.entries(GAME_INFO)) window.SecretGames.titles[kind] = info.title;
@@ -398,7 +398,7 @@
     const raw = location.hash.replace(/^#/, '');
     if (!raw) { showCreate(); return; }
     let payload;
-    try { payload = decodePayload(raw); } catch (e) { showView('error'); document.title = 'Тайно послание'; track('broken-link'); return; }
+    try { payload = decodePayload(raw); } catch (e) { showView('error'); document.title = 'Secret Message'; track('broken-link'); return; }
     showUnlock(payload);
   }
 
@@ -422,7 +422,7 @@
 
   function insertEmoji(emoji) {
     const message = $('message');
-    if (message.value.length + emoji.length > LIMITS.message) { showToast('Посланието е пълно.'); return; }
+    if (message.value.length + emoji.length > LIMITS.message) { showToast('The message is full.'); return; }
     const start = message.selectionStart ?? message.value.length;
     const end = message.selectionEnd ?? start;
     message.setRangeText(emoji, start, end, 'end');
@@ -436,7 +436,7 @@
       b.type = 'button';
       b.className = 'emoji-btn';
       b.textContent = emoji;
-      b.setAttribute('aria-label', 'Добави ' + name);
+      b.setAttribute('aria-label', 'Add ' + name);
       b.addEventListener('mousedown', (e) => e.preventDefault());
       b.addEventListener('click', () => insertEmoji(emoji));
       bar.appendChild(b);
@@ -462,7 +462,7 @@
   function randomRiddle() {
     currentRiddle = pickOther(riddlePool(), currentRiddle);
     $('riddle-preview').textContent = currentRiddle.q;
-    $('riddle-answer').textContent = 'Отговор: ' + currentRiddle.a + ' · Подсказка: ' + currentRiddle.h;
+    $('riddle-answer').textContent = 'Answer: ' + currentRiddle.a + ' · Hint: ' + currentRiddle.h;
     hideResult();
   }
 
@@ -490,7 +490,7 @@
 
   function showCreate() {
     showView('create');
-    document.title = 'Тайно послание';
+    document.title = 'Secret Message';
     updateChallengeUi();
     updateCounter();
     setComposing(false);
@@ -565,7 +565,7 @@
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.className = 'game-dot';
-        dot.setAttribute('aria-label', 'Игра ' + (i + 1) + ': ' + slide.querySelector('.game-name').textContent);
+        dot.setAttribute('aria-label', 'Game ' + (i + 1) + ': ' + slide.querySelector('.game-name').textContent);
         dot.addEventListener('click', () => pick(i, true));
         holder.appendChild(dot);
         return dot;
@@ -606,20 +606,20 @@
     const message = $('message').value;
     const kind = selectedValue('challenge');
     const difficulty = selectedValue('difficulty');
-    if (!name) { error.textContent = 'Напиши от кого е посланието.'; $('from').focus(); return; }
+    if (!name) { error.textContent = 'Write who the message is from.'; $('from').focus(); return; }
     if (!message.trim()) {
-      error.textContent = $('message-box').hidden ? 'Избери късметче, пожелание или напиши съобщение.' : 'Посланието е празно.';
+      error.textContent = $('message-box').hidden ? 'Pick a fortune or a wish, or write a message.' : 'The message is empty.';
       if (!$('message-box').hidden) $('message').focus();
       return;
     }
-    if (message.length > LIMITS.message) { error.textContent = 'Посланието е по-дълго от ' + LIMITS.message + ' символа.'; return; }
+    if (message.length > LIMITS.message) { error.textContent = 'The message is longer than ' + LIMITS.message + ' characters.'; return; }
     const payload = { v: PAYLOAD_VERSION, n: name.slice(0, LIMITS.name), k: kind, d: difficulty };
     const button = $('seal-btn');
     const riddle = currentRiddle;
-    if (kind === 'r' && !riddle) { error.textContent = 'Избери гатанка.'; return; }
-    if (!cryptoAvailable()) { error.textContent = 'Този браузър не поддържа шифроване. Отвори страницата през https:// в Chrome или Safari.'; return; }
+    if (kind === 'r' && !riddle) { error.textContent = 'Pick a riddle.'; return; }
+    if (!cryptoAvailable()) { error.textContent = 'This browser does not support encryption. Open the page over https:// in Chrome or Safari.'; return; }
     button.disabled = true;
-    button.textContent = 'Запечатвам…';
+    button.textContent = 'Sealing…';
     try {
       if (kind === 'r') {
         const sealed = await encryptMessage(message, riddle.a);
@@ -628,11 +628,11 @@
         Object.assign(payload, await lockWithRandomKey(message));
       }
     } catch (e) {
-      error.textContent = 'Не успях да запечатам посланието. Опитай отново.';
+      error.textContent = 'The message could not be sealed. Please try again.';
       return;
     } finally {
       button.disabled = false;
-      button.textContent = 'Запечатай и вземи линка';
+      button.textContent = 'Seal it and get the link';
     }
     const link = baseUrl() + '#' + encodePayload(payload);
     $('link').value = link;
@@ -665,11 +665,11 @@
   async function onCopy() {
     const link = $('link').value;
     if (await copyText(link)) {
-      showToast('Линкът е копиран ✓');
+      showToast('Link copied ✓');
     } else {
       $('link').focus();
       $('link').select();
-      showToast('Задръж върху линка и избери „Копирай“.');
+      showToast('Press and hold the link, then choose “Copy”.');
     }
   }
 
@@ -678,7 +678,7 @@
     const name = $('from').value.trim();
     if (navigator.share) {
       try {
-        await navigator.share({ title: OG_TITLE, text: name + ' ти изпрати запечатано послание 🔒', url: link });
+        await navigator.share({ title: OG_TITLE, text: name + ' sent you a sealed message 🔒', url: link });
         return;
       } catch (e) {
         if (e && e.name === 'AbortError') return;
@@ -692,9 +692,9 @@
   }
 
   function formatStatus(s) {
-    if (s.state === 'won') return 'Финал! Печатът е твой.';
+    if (s.state === 'won') return 'Finish! The seal is yours.';
     const percent = Math.floor(s.progress * 100);
-    return 'Изминат път: ' + percent + '% · Животи: ' + s.lives + ' · Печати: ' + s.seals;
+    return 'Distance: ' + percent + '% · Lives: ' + s.lives + ' · Seals: ' + s.seals;
   }
 
   function pickRandomGame() {
@@ -709,10 +709,10 @@
     wrongAnswers = 0;
     showView('unlock');
     document.body.classList.add('sealed');
-    document.title = payload.n + ' ти изпрати тайно послание';
-    $('unlock-title').textContent = 'Тайно послание от ' + payload.n + '';
+    document.title = payload.n + ' sent you a secret message';
+    $('unlock-title').textContent = 'A secret message from ' + payload.n;
     const kind = payload.k === 'any' ? pickRandomGame() : payload.k;
-    $('unlock-lead').textContent = (CHRISTMAS ? 'Коледното писмо е запечатано с восък. ' : 'Писмото е запечатано с восък. ') + GAME_INFO[kind].title + ', за да счупиш печата.';
+    $('unlock-lead').textContent = (CHRISTMAS ? 'The Christmas letter is sealed with wax. ' : 'The letter is sealed with wax. ') + GAME_INFO[kind].title + ' to break the seal.';
     $('game-card').hidden = true;
     $('sensor-card').hidden = true;
     $('riddle-card').hidden = true;
@@ -723,7 +723,7 @@
     $('riddle-error').textContent = '';
     $('guess').value = '';
     if (!cryptoAvailable()) {
-      $('unlock-lead').textContent = 'Този браузър не може да отвори печата. Отвори линка в Chrome или Safari (през https://).';
+      $('unlock-lead').textContent = 'This browser cannot open the seal. Open the link in Chrome or Safari (over https://).';
       return;
     }
     if (kind === 'r') {
@@ -770,22 +770,22 @@
     const guess = $('guess').value;
     const error = $('riddle-error');
     const button = $('unlock-btn');
-    if (!normalizeAnswer(guess)) { error.textContent = 'Напиши отговор.'; $('guess').focus(); return; }
-    if (!cryptoAvailable()) { error.textContent = 'Този браузър не поддържа шифроване. Отвори линка в Chrome или Safari.'; return; }
+    if (!normalizeAnswer(guess)) { error.textContent = 'Write an answer.'; $('guess').focus(); return; }
+    if (!cryptoAvailable()) { error.textContent = 'This browser does not support encryption. Open the link in Chrome or Safari.'; return; }
     button.disabled = true;
-    button.textContent = 'Проверявам…';
+    button.textContent = 'Checking…';
     error.textContent = '';
     let message = null;
     try { message = await decryptMessage(payload, guess); } catch (e) { message = null; }
     button.disabled = false;
-    button.textContent = 'Отключи';
+    button.textContent = 'Unlock';
     if (message === null) {
       wrongAnswers += 1;
-      error.textContent = 'Не е това. Опитай пак!';
+      error.textContent = 'Not quite. Try again!';
       retrigger($('riddle-card'), 'shake');
       if (wrongAnswers >= WRONG_BEFORE_HINT) {
         const hint = $('riddle-hint');
-        hint.textContent = payload.h ? '💡 Подсказка: ' + payload.h : '💡 Подателят не е оставил подсказка. Помисли още малко!';
+        hint.textContent = payload.h ? '💡 Hint: ' + payload.h : '💡 The sender left no hint. Think a little longer!';
         hint.hidden = false;
       }
       $('guess').select();
@@ -799,9 +799,9 @@
 
   function reveal(name, message) {
     if (currentPayload) track('unsealed/' + TRACK_KIND[currentPayload.k]);
-    $('letter-from').textContent = 'От: ' + name;
+    $('letter-from').textContent = 'From: ' + name;
     renderMessage($('letter-body'), message);
-    $('unlock-lead').textContent = CHRISTMAS ? 'Печатът е счупен. Весела Коледа! Ето какво пише:' : 'Печатът е счупен. Ето какво пише:';
+    $('unlock-lead').textContent = CHRISTMAS ? 'The seal is broken. Merry Christmas! Here is what it says:' : 'The seal is broken. Here is what it says:';
     const instant = reducedMotionQuery.matches;
     document.body.classList.remove('sealed');
     stage.classList.add('arrive');
@@ -943,8 +943,8 @@
 
   function applySeason() {
     if (!CHRISTMAS) return;
-    $('create-title').textContent = 'Изпрати коледно тайно послание';
-    $('game-help').textContent = 'Плъзни наляво/надясно, за да смениш платното, докосни, за да скочиш. На клавиатура: стрелки и интервал. Елхичките се прескачат, снежните човеци се заобикалят, а оградите — само със скок.';
+    $('create-title').textContent = 'Send a Christmas secret message';
+    $('game-help').textContent = 'Swipe left or right to switch lanes, tap to jump. On a keyboard: arrows and space. Jump over the little trees, go around the snowmen, and fences can only be jumped.';
     startSnow();
   }
 

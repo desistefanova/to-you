@@ -127,8 +127,8 @@
 
     canvas.hidden = false;
     canvas.setAttribute('aria-label', kind === 'maze'
-      ? 'Леден лабиринт със снежна топка и подарък. Накланяй телефона, за да стигнеш до подаръка.'
-      : 'Ледена пързалка с дупки, снежна топка и подарък. Накланяй телефона и заобикаляй дупките.');
+      ? 'An icy maze with a snowball and a present. Tilt your phone to reach the present.'
+      : 'An ice rink with holes, a snowball and a present. Tilt your phone and steer around the holes.');
 
     function size() {
       const rect = canvas.getBoundingClientRect();
@@ -141,15 +141,15 @@
       const pct = Math.round(course.progress(ball) * 100);
       if (pct === shown && !force) return;
       shown = pct;
-      const how = input.mode === 'touch' ? 'Плъзгай с пръст (или стрелки).' : 'Накланяй телефона.';
-      const fell = course.holes.length ? ' Падания: ' + falls + '.' : '';
-      view.progress(pct / 100, (note || how) + ' Път: ' + pct + '%.' + fell);
+      const how = input.mode === 'touch' ? 'Swipe with your finger (or use the arrow keys).' : 'Tilt your phone.';
+      const fell = course.holes.length ? ' Falls: ' + falls + '.' : '';
+      view.progress(pct / 100, (note || how) + ' Distance: ' + pct + '%.' + fell);
     }
 
     function onMode(mode, message) {
       view.error(message);
       view.startButton('', false);
-      view.fallbackButton(mode === 'sensor' ? 'Нямам сензор — ще играя с пръст' : '', () => input.useTouch(''));
+      view.fallbackButton(mode === 'sensor' ? 'No sensor — I’ll play with my finger' : '', () => input.useTouch(''));
       note = '';
       report(true);
     }
@@ -219,7 +219,7 @@
       if (hole) {
         falling = { t: 0, x: hole.x, y: hole.y };
         falls += 1;
-        note = 'Пропадна! Обратно в началото на реда.';
+        note = 'You fell in! Back to the start of the row.';
         if (navigator.vibrate) { try { navigator.vibrate(120); } catch (e) { /* ignore */ } }
         report(true);
         return;
@@ -228,7 +228,7 @@
         done = true;
         jiggle();
         if (navigator.vibrate) { try { navigator.vibrate(60); } catch (e) { /* ignore */ } }
-        view.progress(1, 'Стигна до подаръка! Печатът поддава.');
+        view.progress(1, 'You reached the present! The seal gives way.');
         setTimeout(onWin, 500);
         return;
       }
@@ -300,7 +300,7 @@
 
     size();
     window.addEventListener('resize', size);
-    view.startButton('Започни', true);
+    view.startButton('Start', true);
     report(true);
     raf = requestAnimationFrame(frame);
 

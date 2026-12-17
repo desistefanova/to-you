@@ -55,10 +55,10 @@
         b.textContent = t ? String(t) : '';
         b.classList.toggle('blank', t === 0);
         b.classList.toggle('home', atHome);
-        b.setAttribute('aria-label', t ? 'Плочка ' + t + (atHome ? ', на място' : '') : 'Празно място');
+        b.setAttribute('aria-label', t ? 'Tile ' + t + (atHome ? ', in place' : '') : 'Empty space');
         b.tabIndex = t ? 0 : -1;
       });
-      view.progress(home / (size - 1), 'Ходове: ' + moves + ' · На място: ' + home + ' / ' + (size - 1));
+      view.progress(home / (size - 1), 'Moves: ' + moves + ' · In place: ' + home + ' / ' + (size - 1));
     }
 
     function press(i) {
@@ -68,7 +68,7 @@
       render();
       if (solved()) {
         done = true;
-        view.progress(1, 'Подредено с ' + moves + ' хода!');
+        view.progress(1, 'Solved in ' + moves + ' moves!');
         timer = setTimeout(onWin, WIN_DELAY_MS);
       }
     }

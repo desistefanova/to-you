@@ -43,7 +43,7 @@
 
     canvas.hidden = false;
     canvas.classList.add('wide');
-    canvas.setAttribute('aria-label', 'Пате с коледна шапка тича по снега. Викай, за да скочи над препятствията.');
+    canvas.setAttribute('aria-label', 'A duckling in a Santa hat runs through the snow. Shout to make it jump over the obstacles.');
 
     function size() {
       const rect = canvas.getBoundingClientRect();
@@ -53,8 +53,8 @@
     }
 
     function report() {
-      const how = mode === 'tap' ? 'Докосни, за да скочи.' : 'Викай, за да скочи!';
-      view.progress(cleared / level, (note || how) + ' Прескочени: ' + cleared + ' / ' + level + (hits ? ' · Блъсвания: ' + hits : ''));
+      const how = mode === 'tap' ? 'Tap to jump.' : 'Shout to jump!';
+      view.progress(cleared / level, (note || how) + ' Cleared: ' + cleared + ' / ' + level + (hits ? ' · Bumps: ' + hits : ''));
     }
 
     function jump() {
@@ -73,15 +73,15 @@
 
     async function start() {
       view.error('');
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { offerTap('Този браузър не дава достъп до микрофона.'); return; }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { offerTap('This browser gives no access to the microphone.'); return; }
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) { offerTap('Този браузър не може да слуша звук.'); return; }
+      if (!AudioCtx) { offerTap('This browser can’t listen to sound.'); return; }
       try {
         audio = new AudioCtx();
         stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
         if (audio.state === 'suspended') await audio.resume();
       } catch (e) {
-        offerTap('Нямам достъп до микрофона. Разреши го и опитай пак.');
+        offerTap('No access to the microphone. Allow it and try again.');
         return;
       }
       const source = audio.createMediaStreamSource(stream);
@@ -89,15 +89,15 @@
       analyser.fftSize = DUCK.fft;
       source.connect(analyser);
       buf = new Float32Array(analyser.fftSize);
-      view.fallbackButton('Не мога да викам — ще скачам с докосване', useTap);
+      view.fallbackButton('I can’t shout — I’ll jump by tapping', useTap);
       begin('voice');
     }
 
     function offerTap(message) {
       stopAudio();
       view.error(message);
-      view.startButton('Опитай пак', true);
-      view.fallbackButton('Скачай с докосване вместо това', useTap);
+      view.startButton('Try again', true);
+      view.fallbackButton('Jump by tapping instead', useTap);
     }
 
     function useTap() {
@@ -142,7 +142,7 @@
           o.hit = true;
           hits += 1;
           hurt = DUCK.hurtSeconds;
-          note = mode === 'tap' ? 'Ох! Скочи малко преди препятствието.' : 'Ох! Викай малко преди препятствието.';
+          note = mode === 'tap' ? 'Ouch! Jump a little before the obstacle.' : 'Ouch! Shout a little before the obstacle.';
           if (navigator.vibrate) { try { navigator.vibrate(100); } catch (e) { /* ignore */ } }
           report();
         }
@@ -159,7 +159,7 @@
         stopAudio();
         jiggle();
         view.fallbackButton('', null);
-        view.progress(1, 'Патето прескочи всичко! Печатът поддава.');
+        view.progress(1, 'The duckling cleared everything! The seal gives way.');
         setTimeout(onWin, 600);
       }
     }
@@ -289,7 +289,7 @@
     canvas.addEventListener('pointerdown', onPointer);
     window.addEventListener('keydown', onKey);
     window.addEventListener('resize', size);
-    view.startButton('🎤 Разреши микрофона и започни', true);
+    view.startButton('🎤 Allow the microphone and start', true);
     report();
     raf = requestAnimationFrame(frame);
 

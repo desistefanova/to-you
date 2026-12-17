@@ -27,7 +27,7 @@
       jiggle();
       if (count >= level) {
         done = true;
-        view.progress(1, 'Печатът се пропука!');
+        view.progress(1, 'The seal cracked!');
         setTimeout(onWin, 400);
         return;
       }
@@ -36,7 +36,7 @@
 
     function report() {
       const n = Math.floor(count);
-      view.progress(count / level, (mode === 'tap' ? 'Тупкай бързо! ' : 'Разклащания: ') + n + ' / ' + level);
+      view.progress(count / level, (mode === 'tap' ? 'Tap fast! ' : 'Shakes: ') + n + ' / ' + level);
       ring.style.setProperty('--p', String(count / level));
     }
 
@@ -59,7 +59,7 @@
       mode = 'tap';
       window.removeEventListener('devicemotion', onMotion);
       ring.hidden = false;
-      button.textContent = 'Тупни!';
+      button.textContent = 'Tap!';
       view.error(message);
       view.startButton('', false);
       view.fallbackButton('', null);
@@ -72,13 +72,13 @@
     async function start() {
       view.error('');
       const ok = await permit(window.DeviceMotionEvent);
-      if (!ok) { useTap('Нямам достъп до сензора за движение. Тупкай бързо по печата.'); return; }
+      if (!ok) { useTap('No access to the motion sensor. Tap the seal fast.'); return; }
       window.addEventListener('devicemotion', onMotion);
       mode = 'sensor';
       view.startButton('', false);
-      view.fallbackButton('Нямам сензор — ще тупкам по екрана', () => useTap(''));
+      view.fallbackButton('No sensor — I’ll tap the screen', () => useTap(''));
       report();
-      waitTimer = setTimeout(() => { if (!gotSensor && mode === 'sensor') useTap('Този браузър не дава данни от сензора. Тупкай бързо по печата.'); }, SENSOR_WAIT_MS);
+      waitTimer = setTimeout(() => { if (!gotSensor && mode === 'sensor') useTap('This browser gives no sensor data. Tap the seal fast.'); }, SENSOR_WAIT_MS);
     }
 
     function frame(now) {
@@ -93,8 +93,8 @@
 
     button.addEventListener('pointerdown', onTap);
     button.addEventListener('click', onTapKey);
-    view.startButton('Започни', true);
-    view.progress(0, 'Разклащания: 0 / ' + level);
+    view.startButton('Start', true);
+    view.progress(0, 'Shakes: 0 / ' + level);
     raf = requestAnimationFrame(frame);
 
     return {

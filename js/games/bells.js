@@ -5,7 +5,7 @@
   const LEVELS = { bells: { easy: 4, medium: 6, hard: 8 } };
 
   const BELL_TONES = [523.25, 659.25, 783.99, 1046.5];
-  const BELL_NAMES = ['Червено звънче', 'Зелено звънче', 'Златно звънче', 'Синьо звънче'];
+  const BELL_NAMES = ['Red bell', 'Green bell', 'Gold bell', 'Blue bell'];
   const BELL_FIRST_MS = 500;
   const BELL_STEP_MS = 560;
   const BELL_LIT_MS = 380;
@@ -61,12 +61,12 @@
 
     function play() {
       phase = 'play';
-      report('Слушай…');
+      report('Listen…');
       sequence.forEach((pad, k) => later(() => light(pad), BELL_FIRST_MS + k * BELL_STEP_MS));
       later(() => {
         phase = 'input';
         input = 0;
-        report('Твой ред: повтори ' + sequence.length + (sequence.length === 1 ? ' звънче.' : ' звънчета.'));
+        report('Your turn: repeat ' + sequence.length + (sequence.length === 1 ? ' bell.' : ' bells.'));
       }, BELL_FIRST_MS + sequence.length * BELL_STEP_MS);
     }
 
@@ -80,7 +80,7 @@
       light(i);
       if (sequence[input] !== i) {
         phase = 'play';
-        view.error('Грешка! Слушай отново.');
+        view.error('Oops! Listen again.');
         retrigger($('sensor-card'), 'shake');
         later(() => { view.error(''); play(); }, BELL_RETRY_MS);
         return;
@@ -90,12 +90,12 @@
       completed = sequence.length;
       if (completed >= target) {
         phase = 'done';
-        view.progress(1, 'Браво! Повтори всичките ' + target + ' звънчета.');
+        view.progress(1, 'Well done! You repeated all ' + target + ' bells.');
         later(onWin, WIN_DELAY_MS);
         return;
       }
       phase = 'wait';
-      report('Точно така!');
+      report('That’s right!');
       later(nextRound, BELL_NEXT_MS);
     }
 
@@ -114,8 +114,8 @@
     }
 
     area().appendChild(grid);
-    view.startButton('Започни', true);
-    report('Натисни „Започни“ и слушай звънчетата.');
+    view.startButton('Start', true);
+    report('Press “Start” and listen to the bells.');
     return {
       start,
       destroy() {

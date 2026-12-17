@@ -16,13 +16,13 @@
     emoji.className = 'frost-emoji';
     emoji.textContent = '🕯️';
     const label = document.createElement('span');
-    label.textContent = 'Вътре е топло';
+    label.textContent = 'It’s warm inside';
     under.append(emoji, label);
     const canvas = document.createElement('canvas');
     canvas.className = 'frost-canvas';
     canvas.tabIndex = 0;
     canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', 'Заскрежено стъкло. Търкай с пръст или натискай интервал, за да го изчистиш.');
+    canvas.setAttribute('aria-label', 'Frosted glass. Rub it with your finger or press Space to clear it.');
     wrap.append(under, canvas);
     area().appendChild(wrap);
 
@@ -62,7 +62,7 @@
       ctx.fillStyle = '#5f7d95';
       ctx.font = '600 18px Rubik, system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('Търкай тук', FROST.w / 2, FROST.h / 2 + 6);
+      ctx.fillText('Rub here', FROST.w / 2, FROST.h / 2 + 6);
     }
 
     function local(e) {
@@ -100,11 +100,11 @@
       if (!dirty || done) return;
       dirty = false;
       const fraction = cleared();
-      view.progress(fraction / goal, 'Изчистено: ' + Math.round(fraction * 100) + '% от ' + Math.round(goal * 100) + '%');
+      view.progress(fraction / goal, 'Cleared: ' + Math.round(fraction * 100) + '% of ' + Math.round(goal * 100) + '%');
       if (fraction >= goal) {
         done = true;
         canvas.classList.add('cleared');
-        view.progress(1, 'Стъклото е чисто!');
+        view.progress(1, 'The glass is clear!');
         clearInterval(timer);
         setTimeout(onWin, WIN_DELAY_MS + 300);
       }
@@ -139,7 +139,7 @@
     paint();
     timer = setInterval(check, FROST.checkMs);
     view.startButton('', false);
-    view.progress(0, 'Изчистено: 0% от ' + Math.round(goal * 100) + '%');
+    view.progress(0, 'Cleared: 0% of ' + Math.round(goal * 100) + '%');
     return { start() {}, destroy() { clearInterval(timer); clear(); } };
   }
 
