@@ -20,6 +20,7 @@
   const LINK_PATTERN = /https?:\/\/[^\s<>"']+/gi;
   const LINK_TRAILING = /[.,;:!?)\]}»“”„]+$/;
   const LINK_PROTOCOLS = ['https:', 'http:'];
+  const POPUP_DELAY_MS = 1800;
   const OG_TITLE = 'Имаш тайно послание 🔒';
   const TRACKING = {
     endpoint: 'https://monitordash.takecontrolsoft.eu/api/tracking/visit',
@@ -332,6 +333,22 @@
     $('seal-edge').setAttribute('d', d + 'Z');
   }
 
+  let popupTimer = 0;
+
+  function openPopup() {
+    const popup = $('mobisync-popup');
+    if (popup.open || views.unlock.hidden) return;
+    if (popup.showModal) popup.showModal(); else popup.setAttribute('open', '');
+    $('mobisync-close').focus();
+  }
+
+  function closePopup() {
+    clearTimeout(popupTimer);
+    const popup = $('mobisync-popup');
+    if (!popup.open) return;
+    if (popup.close) popup.close(); else popup.removeAttribute('open');
+  }
+
   function showToast(text) {
     const toast = $('toast');
     toast.textContent = text;
@@ -377,6 +394,7 @@
 
   function route() {
     stopGame();
+    closePopup();
     const raw = location.hash.replace(/^#/, '');
     if (!raw) { showCreate(); return; }
     let payload;
@@ -700,7 +718,7 @@
     $('riddle-card').hidden = true;
     $('letter').hidden = true;
     $('send-own').hidden = true;
-    $('mobisync-banner').hidden = true;
+    closePopup();
     $('riddle-hint').hidden = true;
     $('riddle-error').textContent = '';
     $('guess').value = '';
@@ -800,7 +818,7 @@
       $('letter').hidden = false;
       $('letter').classList.add('fade-in');
       $('send-own').hidden = false;
-      $('mobisync-banner').hidden = false;
+      popupTimer = setTimeout(openPopup, POPUP_DELAY_MS);
       $('letter').focus({ preventScroll: true });
       launchConfetti();
     }, instant ? 0 : REVEAL.arriveMs + REVEAL.letterMs);
@@ -995,6 +1013,8 @@
     $('start-compose').addEventListener('click', () => setComposing(true));
     $('back-hero').addEventListener('click', () => setComposing(false));
     $('error-create').addEventListener('click', onSendOwn);
+    $('mobisync-close').addEventListener('click', closePopup);
+    $('mobisync-popup').addEventListener('click', (e) => { if (e.target === e.currentTarget) closePopup(); });
     window.addEventListener('hashchange', route);
     setupGameInput();
     route();
