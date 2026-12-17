@@ -20,7 +20,7 @@
   const LINK_PATTERN = /https?:\/\/[^\s<>"']+/gi;
   const LINK_TRAILING = /[.,;:!?)\]}»“”„]+$/;
   const LINK_PROTOCOLS = ['https:', 'http:'];
-  const POPUP_DELAY_MS = 1800;
+  const POPUP_DELAY_MS = 5000;
   const OG_TITLE = 'You have a secret message 🔒';
   const TRACKING = {
     endpoint: 'https://monitordash.takecontrolsoft.eu/api/tracking/visit',
@@ -338,13 +338,14 @@
   function openPopup() {
     const popup = $('mobisync-popup');
     if (popup.open || views.unlock.hidden) return;
-    if (popup.showModal) popup.showModal(); else popup.setAttribute('open', '');
-    $('mobisync-close').focus();
+    if (popup.show) popup.show(); else popup.setAttribute('open', '');
+    document.body.classList.add('ms-open');
   }
 
   function closePopup() {
     clearTimeout(popupTimer);
     const popup = $('mobisync-popup');
+    document.body.classList.remove('ms-open');
     if (!popup.open) return;
     if (popup.close) popup.close(); else popup.removeAttribute('open');
   }
@@ -1014,7 +1015,7 @@
     $('back-hero').addEventListener('click', () => setComposing(false));
     $('error-create').addEventListener('click', onSendOwn);
     $('mobisync-close').addEventListener('click', closePopup);
-    $('mobisync-popup').addEventListener('click', (e) => { if (e.target === e.currentTarget) closePopup(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePopup(); });
     window.addEventListener('hashchange', route);
     setupGameInput();
     route();
