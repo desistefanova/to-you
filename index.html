@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="bg">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Тайно послание</title>
-<meta name="description" content="Писмо с восъчен печат само за теб. Изиграй играта и счупи печата, за да го прочетеш.">
+<title>Secret Message</title>
+<meta name="description" content="A letter with a wax seal, just for you. Win the game and break the seal to read it.">
 <meta name="theme-color" content="#d8b98d" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1f1812" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
@@ -13,15 +13,15 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Плик с червен восъчен печат и надпис „Имаш тайно послание“">
-<meta property="og:locale" content="bg_BG">
-<meta property="og:site_name" content="Тайно послание">
-<meta property="og:title" content="Имаш тайно послание 🔒">
-<meta property="og:description" content="Писмо с восъчен печат само за теб. Изиграй играта и счупи печата, за да го прочетеш.">
+<meta property="og:image:alt" content="An envelope with a red wax seal and the words “You have a secret message”">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Secret Message">
+<meta property="og:title" content="You have a secret message 🔒">
+<meta property="og:description" content="A letter with a wax seal, just for you. Win the game and break the seal to read it.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://toyou.mobisync.eu/og-image.jpg">
-<meta name="twitter:title" content="Имаш тайно послание 🔒">
-<meta name="twitter:description" content="Писмо с восъчен печат само за теб. Изиграй играта и счупи печата, за да го прочетеш.">
+<meta name="twitter:title" content="You have a secret message 🔒">
+<meta name="twitter:description" content="A letter with a wax seal, just for you. Win the game and break the seal to read it.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='14' width='56' height='38' rx='5' fill='%23e9d3ab'/%3E%3Cpath d='M4 16 32 38 60 16' fill='none' stroke='%23b8935f' stroke-width='3'/%3E%3Ccircle cx='32' cy='38' r='10' fill='%23b3261e'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://toyou.mobisync.eu/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -707,11 +707,11 @@ body.sealed .stage { display: none; }
 </head>
 <body>
 <main class="wrap">
-  <div class="brand"><span class="brand-dot" aria-hidden="true"></span>Тайно послание</div>
+  <div class="brand"><span class="brand-dot" aria-hidden="true"></span>Secret Message</div>
 
   <div class="stage" id="stage">
     <svg class="envelope" viewBox="0 -70 320 280" role="img" aria-labelledby="env-title">
-      <title id="env-title">Плик, запечатан с червен восъчен печат</title>
+      <title id="env-title">An envelope sealed with red wax</title>
       <defs>
         <clipPath id="clip-l"><rect x="100" y="80" width="60" height="100"/></clipPath>
         <clipPath id="clip-r"><rect x="160" y="80" width="60" height="100"/></clipPath>
@@ -750,142 +750,142 @@ body.sealed .stage { display: none; }
   </div>
 
   <section id="view-create" hidden>
-    <h1 id="create-title">Изпрати тайно послание</h1>
-    <p class="lead" id="create-lead">Напиши послание, избери игра за печата и прати линка в чата. Без регистрация и парола.</p>
+    <h1 id="create-title">Send a secret message</h1>
+    <p class="lead" id="create-lead">Write a message, pick a game for the seal and send the link in any chat. No sign-up, no password.</p>
     <div class="hero-cta" id="hero-cta">
-      <button type="button" class="btn btn-primary btn-hero" id="start-compose">✍️ Напиши тайно послание</button>
+      <button type="button" class="btn btn-primary btn-hero" id="start-compose">✍️ Write a secret message</button>
       <ul class="hero-perks">
-        <li>🎮 15 игри</li>
-        <li>🔒 без регистрация</li>
+        <li>🎮 15 games</li>
+        <li>🔒 no sign-up</li>
         <li>💬 Viber · Messenger · WhatsApp</li>
       </ul>
     </div>
 
     <form id="create-form" class="card" novalidate hidden tabindex="-1">
-      <button type="button" class="back-btn" id="back-hero">‹ Назад</button>
+      <button type="button" class="back-btn" id="back-hero">‹ Back</button>
       <div class="field">
-        <label for="from">От кого</label>
-        <input type="text" id="from" maxlength="40" autocomplete="nickname" placeholder="Например: Мария" required>
+        <label for="from">From</label>
+        <input type="text" id="from" maxlength="40" autocomplete="nickname" placeholder="For example: Maria" required>
       </div>
       <div class="field">
-        <label for="message">Посланието</label>
-        <div class="message-tools" role="group" aria-label="Какво да изпратиш">
-          <button type="button" class="btn btn-ghost" id="random-fortune" aria-pressed="false">🥠 Късметче</button>
-          <button type="button" class="btn btn-ghost" id="random-wish" aria-pressed="false">✨ Пожелание</button>
-          <button type="button" class="btn btn-ghost" id="own-message" aria-pressed="false">✍️ Съобщение</button>
+        <label for="message">Your message</label>
+        <div class="message-tools" role="group" aria-label="What to send">
+          <button type="button" class="btn btn-ghost" id="random-fortune" aria-pressed="false">🥠 Fortune</button>
+          <button type="button" class="btn btn-ghost" id="random-wish" aria-pressed="false">✨ Wish</button>
+          <button type="button" class="btn btn-ghost" id="own-message" aria-pressed="false">✍️ Message</button>
         </div>
         <div id="message-box" hidden>
-          <textarea id="message" maxlength="1000" placeholder="Какво искаш да кажеш?" required aria-describedby="message-count"></textarea>
-          <div class="emoji-bar" id="emoji-bar" role="group" aria-label="Добави емоджи"></div>
+          <textarea id="message" maxlength="1000" placeholder="What do you want to say?" required aria-describedby="message-count"></textarea>
+          <div class="emoji-bar" id="emoji-bar" role="group" aria-label="Add an emoji"></div>
           <p class="counter" id="message-count">0 / 1000</p>
         </div>
       </div>
 
       <fieldset class="games-set">
-        <legend class="legend games-legend">Избери игра за печата <span class="game-count" id="game-count" aria-hidden="true"></span></legend>
+        <legend class="legend games-legend">Pick a game for the seal <span class="game-count" id="game-count" aria-hidden="true"></span></legend>
         <div class="game-gallery">
           <div class="game-track" id="game-track">
             <label class="game-slide"><input type="radio" name="challenge" value="any"><span class="game-card-inner">
               <span class="game-art art-any" aria-hidden="true"><span class="any-dice float">🎲</span><span class="any-q">?</span><span class="any-i any-i1">🦆</span><span class="any-i any-i2">♞</span><span class="any-i any-i3">❄️</span><span class="any-i any-i4">🔔</span><span class="any-i any-i5">🌀</span></span>
-              <span class="game-meta"><span class="game-name">🎲 Случайна игра</span><span class="game-desc">Изненада! При всяко отваряне на линка се пада различна игра.</span><span class="game-tags"><span class="tag">🎁 изненада</span><span class="tag">⏱ 1–3 мин</span></span></span>
-              <span class="game-pick">✓ Избрана</span></span></label>
+              <span class="game-meta"><span class="game-name">🎲 Random game</span><span class="game-desc">A surprise! Every time the link is opened, a different game comes up.</span><span class="game-tags"><span class="tag">🎁 surprise</span><span class="tag">⏱ 1–3 min</span></span></span>
+              <span class="game-pick">✓ Selected</span></span></label>
             <label class="game-slide"><input type="radio" name="challenge" value="run" checked><span class="game-card-inner">
               <span class="game-art shot art-run" aria-hidden="true"><img class="art-shot" src="img/games/run.webp" alt="" loading="lazy" decoding="async"><span class="art-badge">3D</span></span>
-              <span class="game-meta"><span class="game-name">🏃 3D писта</span><span class="game-desc">Тичай по зимна писта, сменяй платната и прескачай препятствията до печата.</span><span class="game-tags"><span class="tag">👆 плъзгане</span><span class="tag">⏱ 1–3 мин</span></span></span>
-              <span class="game-pick">✓ Избрана</span></span></label>
+              <span class="game-meta"><span class="game-name">🏃 3D track</span><span class="game-desc">Run along a winter track, switch lanes and jump the obstacles to reach the seal.</span><span class="game-tags"><span class="tag">👆 swipe</span><span class="tag">⏱ 1–3 min</span></span></span>
+              <span class="game-pick">✓ Selected</span></span></label>
             <label class="game-slide"><input type="radio" name="challenge" value="duck"><span class="game-card-inner">
               <span class="game-art shot art-duck" aria-hidden="true"><img class="art-shot" src="img/games/duck.webp" alt="" loading="lazy" decoding="async"></span>
-              <span class="game-meta"><span class="game-name">🦆 Скачащо пате</span><span class="game-desc">Пате с коледна шапка тича по снега. Викай силно и то прескача препятствията!</span><span class="game-tags"><span class="tag">🎤 викане</span><span class="tag">⏱ ~1 мин</span></span></span>
-              <span class="game-pick">✓ Избрана</span></span></label>
+              <span class="game-meta"><span class="game-name">🦆 Jumping duck</span><span class="game-desc">A duck in a Santa hat runs through the snow. Shout loud and it jumps the obstacles!</span><span class="game-tags"><span class="tag">🎤 shouting</span><span class="tag">⏱ ~1 min</span></span></span>
+              <span class="game-pick">✓ Selected</span></span></label>
             <label class="game-slide"><input type="radio" name="challenge" value="maze"><span class="game-card-inner">
               <span class="game-art shot art-maze" aria-hidden="true"><img class="art-shot contain" src="img/games/maze.webp" alt="" loading="lazy" decoding="async"><span class="art-badge">📱</span></span>
-              <span class="game-meta"><span class="game-name">🌀 Снежен лабиринт</span><span class="game-desc">Накланяй телефона и търкулни снежната топка през ледения лабиринт до подаръка.</span><span class="game-tags"><span class="tag">📱 наклон</span><span class="tag">⏱ 1–2 мин</span></span></span>
-              <span class="game-pick">✓ Избрана</span></span></label>
+              <span class="game-meta"><span class="game-name">🌀 Snow maze</span><span class="game-desc">Tilt your phone and roll the snowball through the icy maze to the gift.</span><span class="game-tags"><span class="tag">📱 tilt</span><span class="tag">⏱ 1–2 min</span></span></span>
+              <span class="game-pick">✓ Selected</span></span></label>
             <label class="game-slide"><input type="radio" name="challenge" value="holes"><span class="game-card-inner">
               <span class="game-art shot art-holes" aria-hidden="true"><img class="art-shot contain" src="img/games/holes.webp" alt="" loading="lazy" decoding="async"><span class="art-badge">📱</span></span>
-              <span class="game-meta"><span class="game-name">🕳️ Ледени дупки</span><span class="game-desc">Води топката по ледените коридори. Пропадне ли в дупка — редът почва отначало.</span><span class="game-tags"><span class="tag">📱 наклон</span><span class="tag">⏱ 1–2 мин</span></span></span>
-              <span class="game-pick">✓ Избрана</span></span></label>
+              <span class="game-meta"><span class="game-name">🕳️ Ice holes</span><span class="game-desc">Guide the ball along the icy corridors. If it falls into a hole, the row starts over.</span><span class="game-tags"><span class="tag">📱 tilt</span><span class="tag">⏱ 1–2 min</span></span></span>
+              <span class="game-pick">✓ Selected</span></span></label>
             <label class="game-slide"><input type="radio" name="challenge" value="tilt"><span class="game-card-inner">
               <span class="game-art shot art-tilt" aria-hidden="true"><img class="art-shot contain" src="img/games/tilt.webp" alt="" loading="lazy" decoding="async"></span>
-              <span class="game-meta"><span class="game-name">📱 Наклони</span><span class="game-desc">Търкулни восъчната капка в дупката, като накланяш телефона.</span><span class="game-tags"><span class="tag">📱 наклон</span><span class="tag">⏱ ~1 мин</span></span></span>
-              <span class="game-pick">✓ Избрана</span></span></label>
+              <span class="game-meta"><span class="game-name">📱 Tilt</span><span class="game-desc">Roll the wax drop into the hole by tilting your phone.</span><span class="game-tags"><span class="tag">📱 tilt</span><span class="tag">⏱ ~1 min</span></span></span>
+              <span class="game-pick">✓ Selected</span></span></label>
             <label class="game-slide"><input type="radio" name="challenge" value="chess"><span class="game-card-inner">
-              <span class="game-art shot art-chess" aria-hidden="true"><img class="art-shot contain" src="img/games/chess.webp" alt="" loading="lazy" decoding="async"><span class="art-badge">Мат в 2</span></span>
-              <span class="game-meta"><span class="game-name">♞ Шах и мат</span><span class="game-desc">Шахматна задача: дай мат с 1 или 2 хода. Компютърът се защитава.</span><span class="game-tags"><span class="tag">🧠 логика</span><span class="tag">⏱ 1–3 мин</span></span></span>
-              <span class="game-pick">✓ Избрана</span></span></label>
+              <span class="game-art shot art-chess" aria-hidden="true"><img class="art-shot contain" src="img/games/chess.webp" alt="" loading="lazy" decoding="async"><span class="art-badge">Mate in 2</span></span>
+              <span class="game-meta"><span class="game-name">♞ Checkmate</span><span class="game-desc">A chess problem: give mate in 1 or 2 moves. The computer defends.</span><span class="game-tags"><span class="tag">🧠 logic</span><span class="tag">⏱ 1–3 min</span></span></span>
+              <span class="game-pick">✓ Selected</span></span></label>
             <label class="game-slide"><input type="radio" name="challenge" value="memory"><span class="game-card-inner">
               <span class="game-art shot art-memory" aria-hidden="true"><img class="art-shot" src="img/games/memory.webp" alt="" loading="lazy" decoding="async"></span>
-              <span class="game-meta"><span class="game-name">🃏 Зимни двойки</span><span class="game-desc">Обръщай картите по две и намери всички еднакви двойки.</span><span class="game-tags"><span class="tag">🧠 памет</span><span class="tag">⏱ ~1 мин</span></span></span>
-              <span class="game-pick">✓ Избрана</span></span></label>
+              <span class="game-meta"><span class="game-name">🃏 Winter pairs</span><span class="game-desc">Turn the cards two at a time and find all the matching pairs.</span><span class="game-tags"><span class="tag">🧠 memory</span><span class="tag">⏱ ~1 min</span></span></span>
+              <span class="game-pick">✓ Selected</span></span></label>
             <label class="game-slide"><input type="radio" name="challenge" value="slide"><span class="game-card-inner">
               <span class="game-art shot art-slide" aria-hidden="true"><img class="art-shot contain" src="img/games/slide.webp" alt="" loading="lazy" decoding="async"></span>
-              <span class="game-meta"><span class="game-name">🧊 Ледени плочки</span><span class="game-desc">Плъзгай ледените плочки и ги подреди от 1 нататък.</span><span class="game-tags"><span class="tag">🧩 пъзел</span><span class="tag">⏱ 1–3 мин</span></span></span>
-              <span class="game-pick">✓ Избрана</span></span></label>
+              <span class="game-meta"><span class="game-name">🧊 Ice tiles</span><span class="game-desc">Slide the ice tiles and put them in order from 1 up.</span><span class="game-tags"><span class="tag">🧩 puzzle</span><span class="tag">⏱ 1–3 min</span></span></span>
+              <span class="game-pick">✓ Selected</span></span></label>
             <label class="game-slide"><input type="radio" name="challenge" value="bells"><span class="game-card-inner">
               <span class="game-art shot art-bells" aria-hidden="true"><img class="art-shot contain" src="img/games/bells.webp" alt="" loading="lazy" decoding="async"></span>
-              <span class="game-meta"><span class="game-name">🔔 Звънчета</span><span class="game-desc">Слушай мелодията на звънчетата и я повтори в същия ред.</span><span class="game-tags"><span class="tag">🎵 слух</span><span class="tag">⏱ ~1 мин</span></span></span>
-              <span class="game-pick">✓ Избрана</span></span></label>
+              <span class="game-meta"><span class="game-name">🔔 Bells</span><span class="game-desc">Listen to the bells and play the tune back in the same order.</span><span class="game-tags"><span class="tag">🎵 listening</span><span class="tag">⏱ ~1 min</span></span></span>
+              <span class="game-pick">✓ Selected</span></span></label>
             <label class="game-slide"><input type="radio" name="challenge" value="frost"><span class="game-card-inner">
               <span class="game-art shot art-frost" aria-hidden="true"><img class="art-shot" src="img/games/frost.webp" alt="" loading="lazy" decoding="async"></span>
-              <span class="game-meta"><span class="game-name">❄️ Изчисти скрежа</span><span class="game-desc">Търкай с пръст по заскреженото стъкло и виж какво свети отвътре.</span><span class="game-tags"><span class="tag">👆 търкане</span><span class="tag">⏱ &lt;1 мин</span></span></span>
-              <span class="game-pick">✓ Избрана</span></span></label>
+              <span class="game-meta"><span class="game-name">❄️ Clear the frost</span><span class="game-desc">Rub the frosted glass with your finger and see what glows behind it.</span><span class="game-tags"><span class="tag">👆 rubbing</span><span class="tag">⏱ &lt;1 min</span></span></span>
+              <span class="game-pick">✓ Selected</span></span></label>
             <label class="game-slide"><input type="radio" name="challenge" value="shake"><span class="game-card-inner">
               <span class="game-art art-shake" aria-hidden="true"><span class="sh-seal"></span><span class="sh-phone wobble">📱</span><span class="sh-l">((</span><span class="sh-r">))</span></span>
-              <span class="game-meta"><span class="game-name">🫨 Разклати</span><span class="game-desc">Разтръскай телефона енергично, докато восъчният печат се пропука.</span><span class="game-tags"><span class="tag">📳 движение</span><span class="tag">⏱ &lt;1 мин</span></span></span>
-              <span class="game-pick">✓ Избрана</span></span></label>
+              <span class="game-meta"><span class="game-name">🫨 Shake</span><span class="game-desc">Shake your phone hard until the wax seal cracks.</span><span class="game-tags"><span class="tag">📳 motion</span><span class="tag">⏱ &lt;1 min</span></span></span>
+              <span class="game-pick">✓ Selected</span></span></label>
             <label class="game-slide"><input type="radio" name="challenge" value="hold"><span class="game-card-inner">
               <span class="game-art shot art-hold" aria-hidden="true"><img class="art-shot" src="img/games/hold.webp" alt="" loading="lazy" decoding="async"></span>
-              <span class="game-meta"><span class="game-name">👆 Задръж печата</span><span class="game-desc">Задръж пръст върху печата, докато восъкът се затопли и поддаде.</span><span class="game-tags"><span class="tag">👆 натиск</span><span class="tag">⏱ секунди</span></span></span>
-              <span class="game-pick">✓ Избрана</span></span></label>
+              <span class="game-meta"><span class="game-name">👆 Hold the seal</span><span class="game-desc">Hold your finger on the seal until the wax warms up and gives way.</span><span class="game-tags"><span class="tag">👆 press</span><span class="tag">⏱ seconds</span></span></span>
+              <span class="game-pick">✓ Selected</span></span></label>
             <label class="game-slide"><input type="radio" name="challenge" value="sing"><span class="game-card-inner">
               <span class="game-art art-sing" aria-hidden="true"><span class="sg-light"></span><span class="sg-mic">🎤</span><span class="sg-n1 float">♪</span><span class="sg-n2 float">♫</span><span class="sg-n3">♪</span></span>
-              <span class="game-meta"><span class="game-name">🎤 Изпей</span><span class="game-desc">Пей или тананикай мелодия — печатът се топи само от глас с тон.</span><span class="game-tags"><span class="tag">🎤 пеене</span><span class="tag">⏱ секунди</span></span></span>
-              <span class="game-pick">✓ Избрана</span></span></label>
+              <span class="game-meta"><span class="game-name">🎤 Sing</span><span class="game-desc">Sing or hum a tune: the seal melts only for a voice that holds a note.</span><span class="game-tags"><span class="tag">🎤 singing</span><span class="tag">⏱ seconds</span></span></span>
+              <span class="game-pick">✓ Selected</span></span></label>
             <label class="game-slide"><input type="radio" name="challenge" value="r"><span class="game-card-inner">
-              <span class="game-art art-riddle" aria-hidden="true"><span class="rd-q">?</span><span class="rd-text">„Мост без дъски и без пирони, а зиме сам се строи…“</span><span class="rd-lock">🔐</span></span>
-              <span class="game-meta"><span class="game-name">🧩 Гатанка</span><span class="game-desc">Зимна гатанка. Посланието е шифровано с отговора — само който го знае, ще го прочете.</span><span class="game-tags"><span class="tag">🔐 шифровано</span><span class="tag">🧠 мислене</span></span></span>
-              <span class="game-pick">✓ Избрана</span></span></label>
+              <span class="game-art art-riddle" aria-hidden="true"><span class="rd-q">?</span><span class="rd-text">“A bridge with no planks and no nails that builds itself in winter…”</span><span class="rd-lock">🔐</span></span>
+              <span class="game-meta"><span class="game-name">🧩 Riddle</span><span class="game-desc">A winter riddle. The message is encrypted with the answer: only someone who knows it can read it.</span><span class="game-tags"><span class="tag">🔐 encrypted</span><span class="tag">🧠 thinking</span></span></span>
+              <span class="game-pick">✓ Selected</span></span></label>
           </div>
           <div class="gallery-nav">
-            <button type="button" class="gallery-arrow" id="game-prev" aria-label="Предишна игра">‹</button>
+            <button type="button" class="gallery-arrow" id="game-prev" aria-label="Previous game">‹</button>
             <div class="game-dots" id="game-dots"></div>
-            <button type="button" class="gallery-arrow" id="game-next" aria-label="Следваща игра">›</button>
+            <button type="button" class="gallery-arrow" id="game-next" aria-label="Next game">›</button>
           </div>
         </div>
       </fieldset>
 
       <fieldset id="difficulty-set">
-        <legend class="legend">Трудност</legend>
+        <legend class="legend">Difficulty</legend>
         <div class="segmented">
-          <label><input type="radio" name="difficulty" value="easy"><span>Лесно<small>★☆☆</small></span></label>
-          <label><input type="radio" name="difficulty" value="medium" checked><span>Средно<small>★★☆</small></span></label>
-          <label><input type="radio" name="difficulty" value="hard"><span>Трудно<small>★★★</small></span></label>
+          <label><input type="radio" name="difficulty" value="easy"><span>Easy<small>★☆☆</small></span></label>
+          <label><input type="radio" name="difficulty" value="medium" checked><span>Medium<small>★★☆</small></span></label>
+          <label><input type="radio" name="difficulty" value="hard"><span>Hard<small>★★★</small></span></label>
         </div>
       </fieldset>
       <p class="help" id="challenge-help"></p>
 
       <div id="riddle-fields" class="field">
-        <p class="legend">Гатанката, която ще получи</p>
+        <p class="legend">The riddle they will get</p>
         <p class="riddle-q" id="riddle-preview" aria-live="polite"></p>
         <p class="help riddle-answer" id="riddle-answer"></p>
       </div>
 
       <p class="error" id="create-error" role="alert"></p>
-      <div class="row"><button type="submit" class="btn btn-primary full" id="seal-btn">Запечатай и вземи линка</button></div>
+      <div class="row"><button type="submit" class="btn btn-primary full" id="seal-btn">Seal it and get the link</button></div>
     </form>
 
     <div class="card" id="result" hidden tabindex="-1">
-      <h2>Посланието е запечатано ✉️</h2>
+      <h2>Your message is sealed ✉️</h2>
       <div class="field">
-        <label for="link">Твоят линк</label>
+        <label for="link">Your link</label>
         <input type="text" id="link" class="result-link" readonly>
       </div>
       <div class="row">
-        <button type="button" class="btn btn-primary" id="copy-btn">Копирай</button>
-        <button type="button" class="btn btn-ghost" id="share-btn">Сподели</button>
-        <button type="button" class="btn btn-ghost full" id="preview-btn">Пробвай как изглежда</button>
+        <button type="button" class="btn btn-primary" id="copy-btn">Copy</button>
+        <button type="button" class="btn btn-ghost" id="share-btn">Share</button>
+        <button type="button" class="btn btn-ghost full" id="preview-btn">See how it looks</button>
       </div>
-      <p class="help">Посланието е само в линка — няма сървър и база данни.</p>
+      <p class="help">The message lives only in the link: no server, no database.</p>
     </div>
   </section>
 
@@ -897,11 +897,11 @@ body.sealed .stage { display: none; }
       <h2 id="sensor-title"></h2>
       <p id="sensor-text"></p>
       <div class="play-stage" id="play-stage">
-      <canvas id="tilt-canvas" hidden role="img" aria-label="Дъска с восъчна капка и дупка. Наклони телефона, за да вкараш капката в дупката."></canvas>
-      <div class="wax-ring" id="wax-ring" hidden><button type="button" class="wax-btn" id="wax-btn">Задръж</button></div>
+      <canvas id="tilt-canvas" hidden role="img" aria-label="A board with a wax drop and a hole. Tilt your phone to roll the drop into the hole."></canvas>
+      <div class="wax-ring" id="wax-ring" hidden><button type="button" class="wax-btn" id="wax-btn">Hold</button></div>
       <p class="sing-note" id="sing-note" hidden aria-hidden="true">♪</p>
       <div class="puzzle-area" id="puzzle-area" hidden></div>
-      <button type="button" class="play-btn" id="sensor-start" aria-label="Започни"><span class="play-icon" aria-hidden="true"></span><span class="play-label" id="sensor-start-label">Започни</span></button>
+      <button type="button" class="play-btn" id="sensor-start" aria-label="Start"><span class="play-icon" aria-hidden="true"></span><span class="play-label" id="sensor-start-label">Start</span></button>
       </div>
       <div class="meter" id="sensor-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="sensor-title"><div class="meter-fill" id="sensor-fill"></div></div>
       <p class="game-status" id="sensor-status" role="status"></p>
@@ -912,28 +912,28 @@ body.sealed .stage { display: none; }
     </div>
 
     <div class="card" id="game-card">
-      <h2 id="game-heading">Мини пистата до печата</h2>
+      <h2 id="game-heading">Run the track to the seal</h2>
       <div class="game-wrap">
-        <canvas id="game" tabindex="0" role="img" aria-label="3D игра: тичаш по пистата, сменяш платното с плъзгане наляво или надясно и скачаш с докосване."></canvas>
+        <canvas id="game" tabindex="0" role="img" aria-label="3D game: run along the track, swipe left or right to switch lanes and tap to jump."></canvas>
       </div>
-      <div class="controls" aria-label="Управление">
-        <button type="button" class="btn" id="ctl-left" aria-label="Наляво">◀</button>
-        <button type="button" class="btn" id="ctl-jump" aria-label="Скок">▲</button>
-        <button type="button" class="btn" id="ctl-right" aria-label="Надясно">▶</button>
+      <div class="controls" aria-label="Controls">
+        <button type="button" class="btn" id="ctl-left" aria-label="Left">◀</button>
+        <button type="button" class="btn" id="ctl-jump" aria-label="Jump">▲</button>
+        <button type="button" class="btn" id="ctl-right" aria-label="Right">▶</button>
       </div>
       <p class="game-status" id="game-status" role="status"></p>
-      <p class="help" id="game-help">Плъзни наляво/надясно, за да смениш платното, докосни, за да скочиш. На клавиатура: стрелки и интервал. Кактусите се прескачат, скалите се заобикалят, а оградите — само със скок.</p>
+      <p class="help" id="game-help">Swipe left or right to switch lanes, tap to jump. On a keyboard: arrows and space. Jump over cacti, go around rocks, and fences can only be jumped.</p>
     </div>
 
     <form class="card" id="riddle-card" hidden novalidate>
-      <h2>Реши гатанката, за да счупиш печата</h2>
+      <h2>Solve the riddle to break the seal</h2>
       <p class="riddle-q" id="riddle-q"></p>
       <div class="field">
-        <label for="guess">Твоят отговор</label>
+        <label for="guess">Your answer</label>
         <input type="text" id="guess" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60">
       </div>
       <p class="error" id="riddle-error" role="alert"></p>
-      <button type="submit" class="btn btn-primary" id="unlock-btn">Отключи</button>
+      <button type="submit" class="btn btn-primary" id="unlock-btn">Unlock</button>
       <p class="hint" id="riddle-hint" role="status" hidden></p>
     </form>
 
@@ -941,7 +941,7 @@ body.sealed .stage { display: none; }
       <p class="letter-from" id="letter-from"></p>
       <p class="letter-body" id="letter-body"></p>
     </article>
-    <button type="button" class="btn btn-primary" id="send-own" hidden>Изпрати и ти тайно послание</button>
+    <button type="button" class="btn btn-primary" id="send-own" hidden>Send a secret message too</button>
   </section>
 
   <dialog class="ms-popup" id="mobisync-popup" aria-labelledby="ms-title">
@@ -955,31 +955,31 @@ body.sealed .stage { display: none; }
   </dialog>
 
   <section id="view-error" hidden>
-    <h1>Този линк не става 😕</h1>
-    <p class="lead">Изглежда повреден или непълен. Помоли подателя да го изпрати отново — понякога чатът отрязва дългите линкове.</p>
-    <button type="button" class="btn btn-primary" id="error-create">Създай свое послание</button>
+    <h1>This link doesn’t work 😕</h1>
+    <p class="lead">It looks broken or incomplete. Ask the sender to send it again: chats sometimes cut long links.</p>
+    <button type="button" class="btn btn-primary" id="error-create">Create your own message</button>
   </section>
 
-  <p class="foot">Посланието пътува само в линка. Нищо не се записва на сървър.</p>
+  <p class="foot">The message travels only in the link. Nothing is stored on a server.</p>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="snow" aria-hidden="true" hidden></canvas>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<script src="js/game-kit.js?v=20261218-2"></script>
-<script src="js/games/runner3d.js?v=20261218-2"></script>
-<script src="js/games/chess-engine.js?v=20261218-2"></script>
-<script src="js/games/tilt.js?v=20261218-2"></script>
-<script src="js/games/roll-ball.js?v=20261218-2"></script>
-<script src="js/games/duck.js?v=20261218-2"></script>
-<script src="js/games/shake.js?v=20261218-2"></script>
-<script src="js/games/hold.js?v=20261218-2"></script>
-<script src="js/games/sing.js?v=20261218-2"></script>
-<script src="js/games/memory.js?v=20261218-2"></script>
-<script src="js/games/chess.js?v=20261218-2"></script>
-<script src="js/games/slide.js?v=20261218-2"></script>
-<script src="js/games/bells.js?v=20261218-2"></script>
-<script src="js/games/frost.js?v=20261218-2"></script>
-<script src="js/app.js?v=20261218-2"></script>
+<script src="js/game-kit.js?v=20261218-en"></script>
+<script src="js/games/runner3d.js?v=20261218-en"></script>
+<script src="js/games/chess-engine.js?v=20261218-en"></script>
+<script src="js/games/tilt.js?v=20261218-en"></script>
+<script src="js/games/roll-ball.js?v=20261218-en"></script>
+<script src="js/games/duck.js?v=20261218-en"></script>
+<script src="js/games/shake.js?v=20261218-en"></script>
+<script src="js/games/hold.js?v=20261218-en"></script>
+<script src="js/games/sing.js?v=20261218-en"></script>
+<script src="js/games/memory.js?v=20261218-en"></script>
+<script src="js/games/chess.js?v=20261218-en"></script>
+<script src="js/games/slide.js?v=20261218-en"></script>
+<script src="js/games/bells.js?v=20261218-en"></script>
+<script src="js/games/frost.js?v=20261218-en"></script>
+<script src="js/app.js?v=20261218-en"></script>
 </body>
 </html>

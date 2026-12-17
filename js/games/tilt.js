@@ -74,20 +74,20 @@
       view.error(message);
       view.startButton('', false);
       view.fallbackButton('', null);
-      view.progress(found / level, 'Плъзгай с пръст (или стрелки), за да буташ капката. Дупки: ' + found + ' / ' + level);
+      view.progress(found / level, 'Swipe with your finger (or use the arrow keys) to push the drop. Holes: ' + found + ' / ' + level);
     }
 
     async function start() {
       view.error('');
       const ok = await permit(window.DeviceOrientationEvent);
-      if (!ok) { useTouch('Нямам достъп до сензора за наклон. Играй с пръст.'); return; }
+      if (!ok) { useTouch('No access to the tilt sensor. Play with your finger.'); return; }
       window.addEventListener('deviceorientation', onOrientation);
       mode = 'sensor';
       baseline = null;
       view.startButton('', false);
-      view.fallbackButton('Нямам сензор — ще играя с пръст', () => useTouch(''));
-      view.progress(found / level, 'Наклони телефона. Дупки: ' + found + ' / ' + level);
-      waitTimer = setTimeout(() => { if (!gotSensor && mode === 'sensor') useTouch('Този браузър не дава данни от сензора. Играй с пръст.'); }, SENSOR_WAIT_MS);
+      view.fallbackButton('No sensor — I’ll play with my finger', () => useTouch(''));
+      view.progress(found / level, 'Tilt your phone. Holes: ' + found + ' / ' + level);
+      waitTimer = setTimeout(() => { if (!gotSensor && mode === 'sensor') useTouch('This browser gives no sensor data. Play with your finger.'); }, SENSOR_WAIT_MS);
     }
 
     function update(dt) {
@@ -123,12 +123,12 @@
           if (navigator.vibrate) { try { navigator.vibrate(40); } catch (e) { /* ignore */ } }
           if (found >= level) {
             done = true;
-            view.progress(1, 'Готово! Всички дупки са запълнени.');
+            view.progress(1, 'Done! All the holes are filled.');
             setTimeout(onWin, 500);
             return;
           }
           hole = placeHole();
-          view.progress(found / level, 'Браво! Дупки: ' + found + ' / ' + level);
+          view.progress(found / level, 'Well done! Holes: ' + found + ' / ' + level);
         }
       } else {
         settle = Math.max(0, settle - dt);
@@ -179,8 +179,8 @@
     window.addEventListener('keydown', onKey);
     window.addEventListener('keyup', onKey);
     window.addEventListener('resize', size);
-    view.startButton('Започни', true);
-    view.progress(0, 'Дупки: 0 / ' + level);
+    view.startButton('Start', true);
+    view.progress(0, 'Holes: 0 / ' + level);
     raf = requestAnimationFrame(frame);
 
     return {

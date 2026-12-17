@@ -21,19 +21,19 @@
     let busy = false;
     let timer = 0;
 
-    function report() { view.progress(found / pairs, 'Двойки: ' + found + ' / ' + pairs + ' · Ходове: ' + moves); }
+    function report() { view.progress(found / pairs, 'Pairs: ' + found + ' / ' + pairs + ' · Moves: ' + moves); }
 
     function hide(card) {
       card.b.classList.remove('flipped');
       card.b.textContent = '';
-      card.b.setAttribute('aria-label', 'Карта ' + (card.i + 1));
+      card.b.setAttribute('aria-label', 'Card ' + (card.i + 1));
     }
 
     function flip(b, symbol, i) {
       if (busy || b.classList.contains('flipped') || b.classList.contains('done')) return;
       b.classList.add('flipped');
       b.textContent = symbol;
-      b.setAttribute('aria-label', 'Карта ' + (i + 1) + ': ' + symbol);
+      b.setAttribute('aria-label', 'Card ' + (i + 1) + ': ' + symbol);
       open.push({ b, symbol, i });
       if (open.length < 2) return;
       moves += 1;
@@ -46,7 +46,7 @@
         report();
         if (found === pairs) {
           busy = true;
-          view.progress(1, 'Всички двойки са намерени с ' + moves + ' хода!');
+          view.progress(1, 'All pairs found in ' + moves + ' moves!');
           timer = setTimeout(onWin, WIN_DELAY_MS);
         }
         return;
@@ -60,7 +60,7 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'memory-card';
-      b.setAttribute('aria-label', 'Карта ' + (i + 1));
+      b.setAttribute('aria-label', 'Card ' + (i + 1));
       b.addEventListener('click', () => flip(b, symbol, i));
       grid.appendChild(b);
     });

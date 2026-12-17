@@ -4,7 +4,7 @@
   const { $, fmt } = window.SecretGames;
   const LEVELS = { sing: { easy: 3, medium: 6, hard: 10 } };
 
-  const NOTE_NAMES = ['До', 'До♯', 'Ре', 'Ре♯', 'Ми', 'Фа', 'Фа♯', 'Сол', 'Сол♯', 'Ла', 'Ла♯', 'Си'];
+  const NOTE_NAMES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
 
   const SING = { minRms: 0.012, clarity: 0.8, minHz: 80, maxHz: 1000, fft: 2048 };
 
@@ -57,15 +57,15 @@
 
     async function start() {
       view.error('');
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { offerFallback('Този браузър не дава достъп до микрофона. Отвори линка в Chrome или Safari или задръж печата вместо това.'); return; }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { offerFallback('This browser gives no access to the microphone. Open the link in Chrome or Safari, or hold the seal instead.'); return; }
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) { offerFallback('Този браузър не може да слуша звук.'); return; }
+      if (!AudioCtx) { offerFallback('This browser can’t listen to sound.'); return; }
       try {
         audio = new AudioCtx();
         stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
         if (audio.state === 'suspended') await audio.resume();
       } catch (e) {
-        offerFallback('Нямам достъп до микрофона. Разреши го и опитай пак, или задръж печата вместо това.');
+        offerFallback('No access to the microphone. Allow it and try again, or hold the seal instead.');
         return;
       }
       const source = audio.createMediaStreamSource(stream);
@@ -75,15 +75,15 @@
       buf = new Float32Array(analyser.fftSize);
       view.startButton('', false);
       view.fallbackButton('', null);
-      view.progress(0, 'Пей! Изпято: 0 от ' + level + ' сек');
+      view.progress(0, 'Sing! Sung: 0 of ' + level + ' s');
       raf = requestAnimationFrame(frame);
     }
 
     function offerFallback(message) {
       stopAudio();
       view.error(message);
-      view.startButton('Опитай пак', true);
-      view.fallbackButton('Задръж печата вместо това', () => {
+      view.startButton('Try again', true);
+      view.fallbackButton('Hold the seal instead', () => {
         stopAudio();
         note.hidden = true;
         view.error('');
@@ -109,11 +109,11 @@
       } else {
         note.textContent = p.rms >= SING.minRms ? '…' : '♪';
       }
-      view.progress(sung / level, voiced ? 'Чудесно! Изпято: ' + fmt(Math.min(sung, level)) + ' от ' + level + ' сек' : 'Пей по-силно и с тон. Изпято: ' + fmt(Math.min(sung, level)) + ' от ' + level + ' сек');
+      view.progress(sung / level, voiced ? 'Wonderful! Sung: ' + fmt(Math.min(sung, level)) + ' of ' + level + ' s' : 'Sing louder and hold a tune. Sung: ' + fmt(Math.min(sung, level)) + ' of ' + level + ' s');
       if (sung >= level) {
         done = true;
         note.textContent = '🎶';
-        view.progress(1, 'Восъкът се стопи от песента!');
+        view.progress(1, 'Your song melted the wax!');
         stopAudio();
         setTimeout(onWin, 400);
       }
@@ -126,8 +126,8 @@
       analyser = null;
     }
 
-    view.startButton('🎤 Разреши микрофона и започни', true);
-    view.progress(0, 'Изпято: 0 от ' + level + ' сек');
+    view.startButton('🎤 Allow the microphone and start', true);
+    view.progress(0, 'Sung: 0 of ' + level + ' s');
 
     return {
       start,

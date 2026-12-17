@@ -7,12 +7,12 @@
   const CHESS = { replyMs: 700, wrongMs: 900, nextMs: 1200 };
   const CHESS_GLYPHS = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
   const CHESS_NAMES = {
-    k: ['бял цар', 'черен цар', 'цар'],
-    q: ['бяла дама', 'черна дама', 'дама'],
-    r: ['бял топ', 'черен топ', 'топ'],
-    b: ['бял офицер', 'черен офицер', 'офицер'],
-    n: ['бял кон', 'черен кон', 'кон'],
-    p: ['бяла пешка', 'черна пешка', 'пешка']
+    k: ['white king', 'black king', 'king'],
+    q: ['white queen', 'black queen', 'queen'],
+    r: ['white rook', 'black rook', 'rook'],
+    b: ['white bishop', 'black bishop', 'bishop'],
+    n: ['white knight', 'black knight', 'knight'],
+    p: ['white pawn', 'black pawn', 'pawn']
   };
   const CHESS_MATE_IN_ONE = [
     '6k1/5ppp/8/8/8/8/8/R5K1 w',
@@ -51,7 +51,7 @@
     const board = document.createElement('div');
     board.className = 'chess-board';
     board.setAttribute('role', 'group');
-    board.setAttribute('aria-label', 'Шахматна дъска. Белите са отдолу и са на ход.');
+    board.setAttribute('aria-label', 'Chessboard. White is at the bottom and to move.');
     const cells = [];
     let round = 0;
     let depth = 1;
@@ -73,9 +73,9 @@
 
     function report(note) {
       const task = depth === 1 || movesLeft === 1
-        ? (depth === 1 ? 'Белите: мат с 1 ход.' : 'Сега мат с 1 ход.')
-        : 'Белите: мат в 2 хода.';
-      const prefix = rounds.length > 1 ? 'Задача ' + (round + 1) + ' / ' + rounds.length + ' · ' : '';
+        ? (depth === 1 ? 'White to play: mate in 1.' : 'Now mate in 1.')
+        : 'White to play: mate in 2.';
+      const prefix = rounds.length > 1 ? 'Puzzle ' + (round + 1) + ' / ' + rounds.length + ' · ' : '';
       view.progress(round / rounds.length, prefix + (note ? note + ' ' : '') + task);
     }
 
@@ -94,7 +94,7 @@
           + (sq === selected ? ' selected' : '')
           + (targets.includes(sq) ? ' target' : '')
           + (lastMove && (sq === lastMove.from || sq === lastMove.to) ? ' last' : '');
-        cell.b.setAttribute('aria-label', Chess.square(sq) + (p ? ', ' + pieceName(p) : '') + (targets.includes(sq) ? ', възможен ход' : ''));
+        cell.b.setAttribute('aria-label', Chess.square(sq) + (p ? ', ' + pieceName(p) : '') + (targets.includes(sq) ? ', possible move' : ''));
         cell.b.tabIndex = sq === focusSq ? 0 : -1;
       });
     }
@@ -127,11 +127,11 @@
       busy = true;
       if (navigator.vibrate) { try { navigator.vibrate(60); } catch (e) { /* ignore */ } }
       if (round >= rounds.length) {
-        view.progress(1, 'Мат! Печатът е твой.');
+        view.progress(1, 'Checkmate! The seal is yours.');
         timer = setTimeout(onWin, WIN_DELAY_MS);
         return;
       }
-      view.progress(round / rounds.length, 'Мат! Следва задача ' + (round + 1) + ' / ' + rounds.length + '.');
+      view.progress(round / rounds.length, 'Checkmate! Next up: puzzle ' + (round + 1) + ' / ' + rounds.length + '.');
       timer = setTimeout(load, CHESS.nextMs);
     }
 
@@ -148,7 +148,7 @@
         movesLeft = 1;
         busy = true;
         render();
-        report('Силен ход! Черните мислят…');
+        report('Strong move! Black is thinking…');
         timer = setTimeout(() => {
           const reply = bestReply();
           const piece = pos.board[reply.from];
@@ -156,19 +156,19 @@
           lastMove = reply;
           busy = false;
           render();
-          report('Черните: ' + CHESS_NAMES[piece.toLowerCase()][2] + ' ' + Chess.square(reply.from) + ' → ' + Chess.square(reply.to) + '.');
+          report('Black: ' + CHESS_NAMES[piece.toLowerCase()][2] + ' ' + Chess.square(reply.from) + ' → ' + Chess.square(reply.to) + '.');
         }, CHESS.replyMs);
         return;
       }
       busy = true;
       render();
-      report(movesLeft === 2 ? 'Този ход не води до мат в 2 хода.' : 'Това не е мат.');
+      report(movesLeft === 2 ? 'This move doesn’t lead to mate in 2.' : 'That’s not checkmate.');
       timer = setTimeout(() => {
         pos = before;
         lastMove = beforeLast;
         busy = false;
         render();
-        report('Опитай пак.');
+        report('Try again.');
       }, CHESS.wrongMs);
     }
 

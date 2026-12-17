@@ -510,7 +510,7 @@ window.SecretGames.Runner3D = (() => {
         else if (o.kind === 'rock') drawRock(o);
         else if (o.kind === 'fence') drawFence(o);
         else if (o.kind === 'seal') drawSealCoin(o);
-        else if (o.kind === 'gate' || o.kind === 'flag') drawGate(o, 'ФИНАЛ');
+        else if (o.kind === 'gate' || o.kind === 'flag') drawGate(o, 'FINISH');
       }
       ctx.globalAlpha = 1;
     }
@@ -583,13 +583,13 @@ window.SecretGames.Runner3D = (() => {
     function drawOverlay() {
       if (state === 'ready') {
         const minutes = Math.round(config.seconds / 60);
-        panel(['Докосни, за да тръгнеш', 'Път: около ' + minutes + ' мин', '◀ плъзни ▶ · докосни = скок'], 250);
+        panel(['Tap to start', 'Route: about ' + minutes + ' min', '◀ swipe ▶ · tap = jump'], 250);
       } else if (state === 'paused') {
-        panel(['Пауза', 'Докосни, за да продължиш'], 250);
+        panel(['Paused', 'Tap to continue'], 250);
       } else if (state === 'crashed') {
-        panel(['Ох! Докосни за нов опит', checkpoint > 0 ? 'Продължаваш от контролна точка ' + checkpoint : 'Започваш отначало'], 250);
+        panel(['Ouch! Tap to try again', checkpoint > 0 ? 'You continue from checkpoint ' + checkpoint : 'You start from the beginning'], 250);
       } else if (state === 'won') {
-        panel(['Браво! Стигна до печата 🎉'], 250);
+        panel(['Well done! You reached the seal 🎉'], 250);
       }
     }
 
@@ -617,7 +617,7 @@ window.SecretGames.Runner3D = (() => {
         state = 'crashed';
         crashedAt = performance.now();
       } else {
-        banner = 'Ох! Остават ' + lives + (lives === 1 ? ' живот' : ' живота');
+        banner = 'Ouch! ' + lives + (lives === 1 ? ' life left' : ' lives left');
         bannerTime = 1.2;
       }
       reportStatus();
@@ -662,7 +662,7 @@ window.SecretGames.Runner3D = (() => {
       const reached = Math.floor(pz / checkpointStep);
       if (reached > checkpoint && reached < CHECKPOINTS) {
         checkpoint = reached;
-        banner = 'Контролна точка ' + checkpoint + ' ✓';
+        banner = 'Checkpoint ' + checkpoint + ' ✓';
         bannerTime = 1.6;
         reportStatus();
       }
