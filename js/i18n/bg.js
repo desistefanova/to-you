@@ -381,6 +381,7 @@ window.SecretLang.add('bg', {
     'Holes: 0 / ': 'Дупки: 0 / '
   },
   page: {
+    "Language": "Език",
     "Close": "Затвори",
     "MobiSync logo": "Логото на MobiSync",
     "Apps that bring people together. Follow us for new games and secrets.": "Приложения, които събират хората. Последвай ни за нови игри и тайни.",

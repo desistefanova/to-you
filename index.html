@@ -108,6 +108,12 @@ body {
   font-size: 13px;
   color: var(--ink-soft);
 }
+.top-bar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; }
+.top-bar .brand { margin: 0; justify-content: flex-start; }
+.lang-switch { flex: 0 0 auto; display: flex; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22); }
+.lang-switch a { min-width: 40px; min-height: 32px; display: flex; align-items: center; justify-content: center; padding: 0 10px; border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: #f4ecda; text-decoration: none; }
+.lang-switch a[aria-current="true"] { background: linear-gradient(180deg, var(--festive-top), var(--festive-bottom)); color: var(--festive-ink); box-shadow: 0 2px 0 var(--festive-edge); }
+.lang-switch a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--wax); box-shadow: inset 0 -2px 0 var(--wax-dark); }
 h1 { font-size: 26px; line-height: 1.2; margin: 8px 0 6px; text-align: center; }
 h2 { font-size: 20px; margin: 0 0 12px; }
@@ -707,7 +713,10 @@ body.sealed .stage { display: none; }
 </head>
 <body>
 <main class="wrap">
+  <header class="top-bar">
   <div class="brand"><span class="brand-dot" aria-hidden="true"></span>Secret Message</div>
+  <nav class="lang-switch" aria-label="Language"><a href="./" hreflang="en" lang="en" data-lang="en">EN</a><a href="./?lang=bg" hreflang="bg" lang="bg" data-lang="bg">BG</a></nav>
+  </header>
 
   <div class="stage" id="stage">
     <svg class="envelope" viewBox="0 -70 320 280" role="img" aria-labelledby="env-title">
@@ -966,22 +975,22 @@ body.sealed .stage { display: none; }
 <canvas id="snow" aria-hidden="true" hidden></canvas>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<script src="js/i18n.js?v=20261224-bg1"></script>
-<script src="js/i18n/bg.js?v=20261224-bg1"></script>
-<script src="js/game-kit.js?v=20261224-bg1"></script>
-<script src="js/games/runner3d.js?v=20261224-bg1"></script>
-<script src="js/games/chess-engine.js?v=20261224-bg1"></script>
-<script src="js/games/tilt.js?v=20261224-bg1"></script>
-<script src="js/games/roll-ball.js?v=20261224-bg1"></script>
-<script src="js/games/duck.js?v=20261224-bg1"></script>
-<script src="js/games/shake.js?v=20261224-bg1"></script>
-<script src="js/games/hold.js?v=20261224-bg1"></script>
-<script src="js/games/sing.js?v=20261224-bg1"></script>
-<script src="js/games/memory.js?v=20261224-bg1"></script>
-<script src="js/games/chess.js?v=20261224-bg1"></script>
-<script src="js/games/slide.js?v=20261224-bg1"></script>
-<script src="js/games/bells.js?v=20261224-bg1"></script>
-<script src="js/games/frost.js?v=20261224-bg1"></script>
-<script src="js/app.js?v=20261224-bg1"></script>
+<script src="js/i18n.js?v=20261224-bg2"></script>
+<script src="js/i18n/bg.js?v=20261224-bg2"></script>
+<script src="js/game-kit.js?v=20261224-bg2"></script>
+<script src="js/games/runner3d.js?v=20261224-bg2"></script>
+<script src="js/games/chess-engine.js?v=20261224-bg2"></script>
+<script src="js/games/tilt.js?v=20261224-bg2"></script>
+<script src="js/games/roll-ball.js?v=20261224-bg2"></script>
+<script src="js/games/duck.js?v=20261224-bg2"></script>
+<script src="js/games/shake.js?v=20261224-bg2"></script>
+<script src="js/games/hold.js?v=20261224-bg2"></script>
+<script src="js/games/sing.js?v=20261224-bg2"></script>
+<script src="js/games/memory.js?v=20261224-bg2"></script>
+<script src="js/games/chess.js?v=20261224-bg2"></script>
+<script src="js/games/slide.js?v=20261224-bg2"></script>
+<script src="js/games/bells.js?v=20261224-bg2"></script>
+<script src="js/games/frost.js?v=20261224-bg2"></script>
+<script src="js/app.js?v=20261224-bg2"></script>
 </body>
 </html>

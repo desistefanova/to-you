@@ -35,8 +35,26 @@ window.SecretLang = (() => {
     if (done !== text) node.nodeValue = raw.replace(text, done);
   }
 
+  function urlFor(code) {
+    const url = new URL(location.href);
+    if (code === DEFAULT_LANG) url.searchParams.delete(QUERY_KEY); else url.searchParams.set(QUERY_KEY, code);
+    return url.toString();
+  }
+
+  function setupSwitch() {
+    document.querySelectorAll('[data-lang]').forEach((link) => {
+      const code = link.getAttribute('data-lang');
+      if (code === lang) link.setAttribute('aria-current', 'true');
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (code !== lang) location.href = urlFor(code);
+      });
+    });
+  }
+
   function translatePage() {
     document.documentElement.lang = lang;
+    setupSwitch();
     if (lang === DEFAULT_LANG) return;
     const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
     const nodes = [];
