@@ -1,6 +1,8 @@
 (() => {
   'use strict';
 
+  const { t: tr } = window.SecretLang;
+
   const { $, retrigger, shuffle, area, clear, WIN_DELAY_MS } = window.SecretGames;
   const LEVELS = { slide: { easy: { n: 3, shuffle: 20 }, medium: { n: 3, shuffle: 70 }, hard: { n: 4, shuffle: 90 } } };
 
@@ -55,10 +57,10 @@
         b.textContent = t ? String(t) : '';
         b.classList.toggle('blank', t === 0);
         b.classList.toggle('home', atHome);
-        b.setAttribute('aria-label', t ? 'Tile ' + t + (atHome ? ', in place' : '') : 'Empty space');
+        b.setAttribute('aria-label', t ? tr('Tile ') + t + (atHome ? tr(', in place') : '') : tr('Empty space'));
         b.tabIndex = t ? 0 : -1;
       });
-      view.progress(home / (size - 1), 'Moves: ' + moves + ' · In place: ' + home + ' / ' + (size - 1));
+      view.progress(home / (size - 1), tr('Moves: ') + moves + tr(' · In place: ') + home + ' / ' + (size - 1));
     }
 
     function press(i) {
@@ -68,7 +70,7 @@
       render();
       if (solved()) {
         done = true;
-        view.progress(1, 'Solved in ' + moves + ' moves!');
+        view.progress(1, tr('Solved in ') + moves + tr(' moves!'));
         timer = setTimeout(onWin, WIN_DELAY_MS);
       }
     }

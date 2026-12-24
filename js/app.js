@@ -1,6 +1,8 @@
 (() => {
   'use strict';
 
+  const { t: tr } = window.SecretLang;
+
   'use strict';
 
   const { $, christmas: CHRISTMAS, retrigger } = window.SecretGames;
@@ -21,7 +23,7 @@
   const LINK_TRAILING = /[.,;:!?)\]}»“”„]+$/;
   const LINK_PROTOCOLS = ['https:', 'http:'];
   const POPUP_DELAY_MS = 4000;
-  const OG_TITLE = 'You have a secret message 🔒';
+  const OG_TITLE = tr('You have a secret message 🔒');
   const TRACKING = {
     endpoint: 'https://monitordash.takecontrolsoft.eu/api/tracking/visit',
     siteId: '87744367FE3C46499610686C733E74F7',
@@ -53,85 +55,85 @@
   document.documentElement.classList.toggle('xmas', CHRISTMAS);
 
   const WINTER_RIDDLES = [
-    { q: 'I fly like a white butterfly, but I am no butterfly; land me on your palm and I turn to water.', a: 'snowflake', h: 'It falls from the sky in winter.' },
-    { q: 'I stand in the yard with no legs, a carrot for a nose and coal for eyes.', a: 'snowman', h: 'Children build it out of snow.' },
-    { q: 'I grow upside down, I am gone in summer, and in winter I shine under the roof.', a: 'icicle', h: 'It is made of ice and hangs from the roof.' },
-    { q: 'A bridge with no planks and no nails that builds itself over the river in winter.', a: 'ice', h: 'People skate on it.' },
-    { q: 'A white-bearded old man in a red coat who comes at night and brings presents.', a: 'santa', h: 'He comes down the chimney on Christmas Eve.' },
-    { q: 'No legs, yet it races down the snow, and children pull it back up the hill.', a: 'sled', h: 'You ride it down a snowy slope.' },
-    { q: 'A white blanket covered the whole ground, and spring took it away.', a: 'snow', h: 'You can build a snowman out of it.' },
-    { q: 'Winter and summer, always in the same green dress.', a: 'tree', h: 'We decorate it for Christmas.' },
-    { q: 'Two sisters glide across the ice but never take a step.', a: 'skates', h: 'You wear them at the ice rink.' },
-    { q: 'With no hands it paints white flowers on the window.', a: 'frost', h: 'It shows up on the glass on a freezing morning.' },
-    { q: 'Soft and warm, I wrap around your neck.', a: 'scarf', h: 'Grandmas knit it for winter.' },
-    { q: 'Five little brothers live in one little house and hide from the cold.', a: 'glove', h: 'You put it on your hand.' },
-    { q: 'It eats wood but is never full; it gives warmth but is not the sun.', a: 'fire', h: 'It burns in the fireplace.' },
-    { q: 'It has antlers, pulls a sleigh and gives Santa a ride.', a: 'reindeer', h: 'Rudolph is one of them.' },
-    { q: 'You roll a white ball across the yard and it keeps getting bigger.', a: 'snowball', h: 'Children throw it at each other.' }
+    { q: tr('I fly like a white butterfly, but I am no butterfly; land me on your palm and I turn to water.'), a: tr('snowflake'), h: tr('It falls from the sky in winter.') },
+    { q: tr('I stand in the yard with no legs, a carrot for a nose and coal for eyes.'), a: tr('snowman'), h: tr('Children build it out of snow.') },
+    { q: tr('I grow upside down, I am gone in summer, and in winter I shine under the roof.'), a: tr('icicle'), h: tr('It is made of ice and hangs from the roof.') },
+    { q: tr('A bridge with no planks and no nails that builds itself over the river in winter.'), a: tr('ice'), h: tr('People skate on it.') },
+    { q: tr('A white-bearded old man in a red coat who comes at night and brings presents.'), a: tr('santa'), h: tr('He comes down the chimney on Christmas Eve.') },
+    { q: tr('No legs, yet it races down the snow, and children pull it back up the hill.'), a: tr('sled'), h: tr('You ride it down a snowy slope.') },
+    { q: tr('A white blanket covered the whole ground, and spring took it away.'), a: tr('snow'), h: tr('You can build a snowman out of it.') },
+    { q: tr('Winter and summer, always in the same green dress.'), a: tr('tree'), h: tr('We decorate it for Christmas.') },
+    { q: tr('Two sisters glide across the ice but never take a step.'), a: tr('skates'), h: tr('You wear them at the ice rink.') },
+    { q: tr('With no hands it paints white flowers on the window.'), a: tr('frost'), h: tr('It shows up on the glass on a freezing morning.') },
+    { q: tr('Soft and warm, I wrap around your neck.'), a: tr('scarf'), h: tr('Grandmas knit it for winter.') },
+    { q: tr('Five little brothers live in one little house and hide from the cold.'), a: tr('glove'), h: tr('You put it on your hand.') },
+    { q: tr('It eats wood but is never full; it gives warmth but is not the sun.'), a: tr('fire'), h: tr('It burns in the fireplace.') },
+    { q: tr('It has antlers, pulls a sleigh and gives Santa a ride.'), a: tr('reindeer'), h: tr('Rudolph is one of them.') },
+    { q: tr('You roll a white ball across the yard and it keeps getting bigger.'), a: tr('snowball'), h: tr('Children throw it at each other.') }
   ];
 
   const EMOJIS = [
-    ['🎄', 'Christmas tree'], ['🎁', 'present'], ['⛄', 'snowman'], ['❄️', 'snowflake'], ['⭐', 'star'], ['🔔', 'bell'], ['🎅', 'Santa'], ['🦌', 'reindeer'], ['🍪', 'cookie'],
-    ['❤️', 'heart'], ['😘', 'kiss'], ['🤗', 'hug'], ['😊', 'smile'], ['😂', 'laughter'], ['🥂', 'cheers'], ['☕', 'cup'], ['✨', 'sparkles'], ['💌', 'love letter']
+    ['🎄', tr('Christmas tree')], ['🎁', tr('present')], ['⛄', tr('snowman')], ['❄️', tr('snowflake')], ['⭐', tr('star')], ['🔔', tr('bell')], ['🎅', tr('Santa')], ['🦌', tr('reindeer')], ['🍪', tr('cookie')],
+    ['❤️', tr('heart')], ['😘', tr('kiss')], ['🤗', tr('hug')], ['😊', tr('smile')], ['😂', tr('laughter')], ['🥂', tr('cheers')], ['☕', tr('cup')], ['✨', tr('sparkles')], ['💌', tr('love letter')]
   ];
 
   const FORTUNES = [
-    'Good health and lots of smiles all year long!',
-    'A trip is coming that you will remember for the rest of your life.',
-    'A great love is knocking on your door: open it!',
-    'Money will come to you like snowflakes: plenty, and from everywhere.',
-    'A dream you have carried for a long time will come true.',
-    'A new friend will walk into your life and stay.',
-    'Success in everything you set your hand to.',
-    'This year will be better than the last.',
-    'A lovely surprise is waiting for you when you least expect it.',
-    'Happiness at home and warmth in your heart.',
-    'You will find something you lost, and it is more than a thing.',
-    'A promotion, recognition and a well-earned rest.',
-    'Laughing till you cry at least once a week.',
-    'Luck at every step and the wind at your back.',
-    'A new beginning that will turn out to be your best decision.'
+    tr('Good health and lots of smiles all year long!'),
+    tr('A trip is coming that you will remember for the rest of your life.'),
+    tr('A great love is knocking on your door: open it!'),
+    tr('Money will come to you like snowflakes: plenty, and from everywhere.'),
+    tr('A dream you have carried for a long time will come true.'),
+    tr('A new friend will walk into your life and stay.'),
+    tr('Success in everything you set your hand to.'),
+    tr('This year will be better than the last.'),
+    tr('A lovely surprise is waiting for you when you least expect it.'),
+    tr('Happiness at home and warmth in your heart.'),
+    tr('You will find something you lost, and it is more than a thing.'),
+    tr('A promotion, recognition and a well-earned rest.'),
+    tr('Laughing till you cry at least once a week.'),
+    tr('Luck at every step and the wind at your back.'),
+    tr('A new beginning that will turn out to be your best decision.')
   ];
 
   const WISHES_CHRISTMAS = [
-    'Merry Christmas! May your home be warm, your table full and your heart at peace.',
-    'Merry Christmas! Peace, health and love to you and everyone close to you.',
-    'May the Christmas star light your way all through the new year.',
-    'I wish you holidays full of laughter, comfort and the people you love.',
-    'Happy holidays and a happy New Year! May every wish come true.',
-    'May the Christmas miracle find you too: quiet, warm and real.',
-    'To health, to luck, to love: cheers and Merry Christmas!',
-    'I wish you a year where every day gives you a reason to smile.',
-    'May the snow cover your worries and spring bring only good things.',
-    'Thank you for being you. Merry Christmas!',
-    'May the new year bring you new dreams and the courage to follow them.',
-    'Warm holidays, sweet treats and lots of hugs!'
+    tr('Merry Christmas! May your home be warm, your table full and your heart at peace.'),
+    tr('Merry Christmas! Peace, health and love to you and everyone close to you.'),
+    tr('May the Christmas star light your way all through the new year.'),
+    tr('I wish you holidays full of laughter, comfort and the people you love.'),
+    tr('Happy holidays and a happy New Year! May every wish come true.'),
+    tr('May the Christmas miracle find you too: quiet, warm and real.'),
+    tr('To health, to luck, to love: cheers and Merry Christmas!'),
+    tr('I wish you a year where every day gives you a reason to smile.'),
+    tr('May the snow cover your worries and spring bring only good things.'),
+    tr('Thank you for being you. Merry Christmas!'),
+    tr('May the new year bring you new dreams and the courage to follow them.'),
+    tr('Warm holidays, sweet treats and lots of hugs!')
   ];
 
   const WISHES_GENERAL = [
-    'I wish you a day full of smiles and lovely surprises.',
-    'May everything you dream of come true, one by one.',
-    'I am thinking of you and wishing you only good things.',
-    'Be healthy, happy and loved!',
-    'May today be the start of something wonderful.',
-    'I wish you strength for the hard days and good people beside you for the happy ones.',
-    'May luck find you wherever you are.'
+    tr('I wish you a day full of smiles and lovely surprises.'),
+    tr('May everything you dream of come true, one by one.'),
+    tr('I am thinking of you and wishing you only good things.'),
+    tr('Be healthy, happy and loved!'),
+    tr('May today be the start of something wonderful.'),
+    tr('I wish you strength for the hard days and good people beside you for the happy ones.'),
+    tr('May luck find you wherever you are.')
   ];
 
   const RIDDLES = [
-    { q: 'A granny sits in a hundred coats; whoever undresses her sheds tears.', a: 'onion', h: 'It goes in salads and stings your eyes.' },
-    { q: 'It wears a hundred shirts and not a single button.', a: 'cabbage', h: 'Its leaves wrap tightly into a round head.' },
-    { q: 'Throw it up white and it comes down yellow.', a: 'egg', h: 'A hen lays it.' },
-    { q: 'A white field with black seeds; only the one who sowed them understands them.', a: 'letter', h: 'You write it and send it by post.' },
-    { q: 'Two brothers live on either side of a hill and never see each other.', a: 'eyes', h: 'You see with them.' },
-    { q: 'A little black dog that does not bark or bite, yet lets no one into the house.', a: 'lock', h: 'It opens with a key.' },
-    { q: 'A golden apple rolls across the sky.', a: 'sun', h: 'It shines during the day.' },
-    { q: 'A red little door with white little hens behind it.', a: 'teeth', h: 'You brush them every night.' },
-    { q: 'It flies with no wings, runs with no legs and howls with no mouth.', a: 'wind', h: 'It blows and sways the trees.' },
-    { q: 'Winter and summer, always in the same green dress.', a: 'tree', h: 'We decorate it for Christmas.' },
-    { q: 'It runs with no legs and tells the time with no mouth.', a: 'clock', h: 'It has hands and it ticks.' },
-    { q: 'Green outside, red inside, with black seeds like little flies.', a: 'watermelon', h: 'A big, juicy summer fruit.' },
-    { q: 'It goes about bare, yet it dresses everyone.', a: 'needle', h: 'You sew with it.' }
+    { q: tr('A granny sits in a hundred coats; whoever undresses her sheds tears.'), a: tr('onion'), h: tr('It goes in salads and stings your eyes.') },
+    { q: tr('It wears a hundred shirts and not a single button.'), a: tr('cabbage'), h: tr('Its leaves wrap tightly into a round head.') },
+    { q: tr('Throw it up white and it comes down yellow.'), a: tr('egg'), h: tr('A hen lays it.') },
+    { q: tr('A white field with black seeds; only the one who sowed them understands them.'), a: tr('letter'), h: tr('You write it and send it by post.') },
+    { q: tr('Two brothers live on either side of a hill and never see each other.'), a: tr('eyes'), h: tr('You see with them.') },
+    { q: tr('A little black dog that does not bark or bite, yet lets no one into the house.'), a: tr('lock'), h: tr('It opens with a key.') },
+    { q: tr('A golden apple rolls across the sky.'), a: tr('sun'), h: tr('It shines during the day.') },
+    { q: tr('A red little door with white little hens behind it.'), a: tr('teeth'), h: tr('You brush them every night.') },
+    { q: tr('It flies with no wings, runs with no legs and howls with no mouth.'), a: tr('wind'), h: tr('It blows and sways the trees.') },
+    { q: tr('Winter and summer, always in the same green dress.'), a: tr('tree'), h: tr('We decorate it for Christmas.') },
+    { q: tr('It runs with no legs and tells the time with no mouth.'), a: tr('clock'), h: tr('It has hands and it ticks.') },
+    { q: tr('Green outside, red inside, with black seeds like little flies.'), a: tr('watermelon'), h: tr('A big, juicy summer fruit.') },
+    { q: tr('It goes about bare, yet it dresses everyone.'), a: tr('needle'), h: tr('You sew with it.') }
   ];
 
   const textEncoder = new TextEncoder();
@@ -174,7 +176,7 @@
     if (!raw || typeof raw !== 'object' || raw.v !== PAYLOAD_VERSION) throw new Error('bad payload');
     if (!Object.prototype.hasOwnProperty.call(DIFFICULTY, raw.d)) throw new Error('bad difficulty');
     if (typeof raw.i !== 'string' || typeof raw.c !== 'string') throw new Error('bad cipher');
-    const payload = { v: raw.v, n: clip(raw.n, LIMITS.name).trim() || 'Someone', k: raw.k, d: raw.d, i: raw.i, c: raw.c };
+    const payload = { v: raw.v, n: clip(raw.n, LIMITS.name).trim() || tr('Someone'), k: raw.k, d: raw.d, i: raw.i, c: raw.c };
     if (raw.k === 'r') {
       if (typeof raw.q !== 'string' || typeof raw.s !== 'string') throw new Error('bad riddle');
       payload.q = clip(raw.q, LIMITS.question);
@@ -245,79 +247,79 @@
 
   const GAME_INFO = {
     run: {
-      title: 'Run the 3D track',
-      text: 'Run to the finish. Jump over cacti, go around rocks, and fences can only be jumped.',
-      help: (d) => 'They run a 3D track for about ' + Math.round(DIFFICULTY[d].seconds / 60) + ' min to reach the seal.'
+      title: tr('Run the 3D track'),
+      text: tr('Run to the finish. Jump over cacti, go around rocks, and fences can only be jumped.'),
+      help: (d) => tr('They run a 3D track for about ') + Math.round(DIFFICULTY[d].seconds / 60) + tr(' min to reach the seal.')
     },
     tilt: {
-      title: 'Tilt your phone',
-      text: 'Tilt your phone to roll the wax drop into the hole. Keep it there for a moment.',
-      help: (d) => 'They tilt the phone to roll a wax drop into ' + LEVELS.tilt[d] + ' holes.'
+      title: tr('Tilt your phone'),
+      text: tr('Tilt your phone to roll the wax drop into the hole. Keep it there for a moment.'),
+      help: (d) => tr('They tilt the phone to roll a wax drop into ') + LEVELS.tilt[d] + tr(' holes.')
     },
     maze: {
-      title: 'Get through the snow maze',
-      text: 'Tilt your phone and roll the snowball through the maze to the gift.',
-      help: (d) => 'They tilt the phone to roll a ball through a ' + LEVELS.maze[d] + '×' + LEVELS.maze[d] + ' ice maze to the gift.'
+      title: tr('Get through the snow maze'),
+      text: tr('Tilt your phone and roll the snowball through the maze to the gift.'),
+      help: (d) => tr('They tilt the phone to roll a ball through a ') + LEVELS.maze[d] + '×' + LEVELS.maze[d] + tr(' ice maze to the gift.')
     },
     holes: {
-      title: 'Steer around the ice holes',
-      text: 'Tilt your phone and guide the snowball to the gift. Avoid the holes in the ice: if it falls in, the row starts over.',
-      help: (d) => 'They tilt the phone to guide a ball along ' + LEVELS.holes[d].rows + ' icy corridors without falling into the holes.'
+      title: tr('Steer around the ice holes'),
+      text: tr('Tilt your phone and guide the snowball to the gift. Avoid the holes in the ice: if it falls in, the row starts over.'),
+      help: (d) => tr('They tilt the phone to guide a ball along ') + LEVELS.holes[d].rows + tr(' icy corridors without falling into the holes.')
     },
     duck: {
-      title: 'Help the duck',
-      text: 'The duck in a Santa hat runs through the snow. Shout loud when an obstacle comes and it will jump!',
-      help: (d) => 'They shout into the microphone so the duck jumps ' + LEVELS.duck[d] + ' obstacles.'
+      title: tr('Help the duck'),
+      text: tr('The duck in a Santa hat runs through the snow. Shout loud when an obstacle comes and it will jump!'),
+      help: (d) => tr('They shout into the microphone so the duck jumps ') + LEVELS.duck[d] + tr(' obstacles.')
     },
     shake: {
-      title: 'Shake your phone',
-      text: 'Shake your phone hard until the seal cracks. If you stop, the wax hardens again!',
-      help: (d) => 'They shake the phone ' + LEVELS.shake[d] + ' times to crack the seal.'
+      title: tr('Shake your phone'),
+      text: tr('Shake your phone hard until the seal cracks. If you stop, the wax hardens again!'),
+      help: (d) => tr('They shake the phone ') + LEVELS.shake[d] + tr(' times to crack the seal.')
     },
     hold: {
-      title: 'Warm up the wax',
+      title: tr('Warm up the wax'),
       text: '',
-      help: (d) => 'They hold ' + (LEVELS.hold[d].fingers === 2 ? 'two fingers' : 'a finger') + ' on the seal for ' + LEVELS.hold[d].seconds + ' seconds.'
+      help: (d) => tr('They hold ') + (LEVELS.hold[d].fingers === 2 ? tr('two fingers') : tr('a finger')) + tr(' on the seal for ') + LEVELS.hold[d].seconds + tr(' seconds.')
     },
     sing: {
-      title: 'Sing to the seal',
-      text: 'Sing or hum a tune: the seal melts only for a voice that holds a note, not for noise or whispering.',
-      help: (d) => 'They sing or hum into the microphone for ' + LEVELS.sing[d] + ' seconds.'
+      title: tr('Sing to the seal'),
+      text: tr('Sing or hum a tune: the seal melts only for a voice that holds a note, not for noise or whispering.'),
+      help: (d) => tr('They sing or hum into the microphone for {n} seconds.', { n: LEVELS.sing[d] })
     },
     any: {
-      title: 'Play the surprise game',
+      title: tr('Play the surprise game'),
       text: '',
-      help: () => 'They get a surprise: a different game every time the link is opened.'
+      help: () => tr('They get a surprise: a different game every time the link is opened.')
     },
     memory: {
-      title: 'Find the winter pairs',
-      text: 'Turn the cards two at a time and find all the matching pairs.',
-      help: (d) => 'They find ' + LEVELS.memory[d] + ' pairs of winter cards.'
+      title: tr('Find the winter pairs'),
+      text: tr('Turn the cards two at a time and find all the matching pairs.'),
+      help: (d) => tr('They find ') + LEVELS.memory[d] + tr(' pairs of winter cards.')
     },
     slide: {
-      title: 'Put the ice tiles in order',
-      text: 'Tap a tile next to the empty space to slide it. Put them in order from 1 up.',
-      help: (d) => 'They put ' + LEVELS.slide[d].n + '×' + LEVELS.slide[d].n + ' ice tiles in order.'
+      title: tr('Put the ice tiles in order'),
+      text: tr('Tap a tile next to the empty space to slide it. Put them in order from 1 up.'),
+      help: (d) => tr('They put {n}×{n} ice tiles in order.', { n: LEVELS.slide[d].n })
     },
     bells: {
-      title: 'Play the bells back',
-      text: 'Watch and listen to which bells ring, then tap them in the same order.',
-      help: (d) => 'They play back a tune of ' + LEVELS.bells[d] + ' bells.'
+      title: tr('Play the bells back'),
+      text: tr('Watch and listen to which bells ring, then tap them in the same order.'),
+      help: (d) => tr('They play back a tune of ') + LEVELS.bells[d] + tr(' bells.')
     },
     chess: {
-      title: 'Solve the chess problem',
-      text: 'White is at the bottom and to move. Tap a piece, then a square, and checkmate the black king.',
-      help: (d) => ({ easy: 'They solve a “mate in 1” chess problem.', medium: 'They solve a “mate in 2” chess problem.', hard: 'They solve two “mate in 2” chess problems.' })[d]
+      title: tr('Solve the chess problem'),
+      text: tr('White is at the bottom and to move. Tap a piece, then a square, and checkmate the black king.'),
+      help: (d) => ({ easy: tr('They solve a “mate in 1” chess problem.'), medium: tr('They solve a “mate in 2” chess problem.'), hard: tr('They solve two “mate in 2” chess problems.') })[d]
     },
     frost: {
-      title: 'Clear the frost',
-      text: 'Rub the frosted glass with your finger until you see what glows behind it.',
-      help: (d) => 'They clear ' + Math.round(LEVELS.frost[d] * 100) + '% of the frost from the window.'
+      title: tr('Clear the frost'),
+      text: tr('Rub the frosted glass with your finger until you see what glows behind it.'),
+      help: (d) => tr('They clear ') + Math.round(LEVELS.frost[d] * 100) + tr('% of the frost from the window.')
     },
     r: {
-      title: 'Solve the riddle',
+      title: tr('Solve the riddle'),
       text: '',
-      help: () => 'They solve a riddle. The message is encrypted with the answer: without it, not even the code can read it.'
+      help: () => tr('They solve a riddle. The message is encrypted with the answer: without it, not even the code can read it.')
     }
   };
   for (const [kind, info] of Object.entries(GAME_INFO)) window.SecretGames.titles[kind] = info.title;
@@ -398,12 +400,12 @@
     const raw = location.hash.replace(/^#/, '');
     if (!raw) { showCreate(); return; }
     let payload;
-    try { payload = decodePayload(raw); } catch (e) { showView('error'); document.title = 'Secret Message'; track('broken-link'); return; }
+    try { payload = decodePayload(raw); } catch (e) { showView('error'); document.title = tr('Secret Message'); track('broken-link'); return; }
     showUnlock(payload);
   }
 
   function baseUrl() {
-    return location.href.split('#')[0].split('?')[0];
+    return window.SecretLang.withLang(location.href.split('#')[0].split('?')[0]);
   }
 
   function selectedValue(name) {
@@ -422,7 +424,7 @@
 
   function insertEmoji(emoji) {
     const message = $('message');
-    if (message.value.length + emoji.length > LIMITS.message) { showToast('The message is full.'); return; }
+    if (message.value.length + emoji.length > LIMITS.message) { showToast(tr('The message is full.')); return; }
     const start = message.selectionStart ?? message.value.length;
     const end = message.selectionEnd ?? start;
     message.setRangeText(emoji, start, end, 'end');
@@ -436,7 +438,7 @@
       b.type = 'button';
       b.className = 'emoji-btn';
       b.textContent = emoji;
-      b.setAttribute('aria-label', 'Add ' + name);
+      b.setAttribute('aria-label', tr('Add ') + name);
       b.addEventListener('mousedown', (e) => e.preventDefault());
       b.addEventListener('click', () => insertEmoji(emoji));
       bar.appendChild(b);
@@ -462,7 +464,7 @@
   function randomRiddle() {
     currentRiddle = pickOther(riddlePool(), currentRiddle);
     $('riddle-preview').textContent = currentRiddle.q;
-    $('riddle-answer').textContent = 'Answer: ' + currentRiddle.a + ' · Hint: ' + currentRiddle.h;
+    $('riddle-answer').textContent = tr('Answer: ') + currentRiddle.a + tr(' · Hint: ') + currentRiddle.h;
     hideResult();
   }
 
@@ -490,7 +492,7 @@
 
   function showCreate() {
     showView('create');
-    document.title = 'Secret Message';
+    document.title = tr('Secret Message');
     updateChallengeUi();
     updateCounter();
     setComposing(false);
@@ -565,7 +567,7 @@
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.className = 'game-dot';
-        dot.setAttribute('aria-label', 'Game ' + (i + 1) + ': ' + slide.querySelector('.game-name').textContent);
+        dot.setAttribute('aria-label', tr('Game ') + (i + 1) + ': ' + slide.querySelector('.game-name').textContent);
         dot.addEventListener('click', () => pick(i, true));
         holder.appendChild(dot);
         return dot;
@@ -606,20 +608,20 @@
     const message = $('message').value;
     const kind = selectedValue('challenge');
     const difficulty = selectedValue('difficulty');
-    if (!name) { error.textContent = 'Write who the message is from.'; $('from').focus(); return; }
+    if (!name) { error.textContent = tr('Write who the message is from.'); $('from').focus(); return; }
     if (!message.trim()) {
-      error.textContent = $('message-box').hidden ? 'Pick a fortune or a wish, or write a message.' : 'The message is empty.';
+      error.textContent = $('message-box').hidden ? tr('Pick a fortune or a wish, or write a message.') : tr('The message is empty.');
       if (!$('message-box').hidden) $('message').focus();
       return;
     }
-    if (message.length > LIMITS.message) { error.textContent = 'The message is longer than ' + LIMITS.message + ' characters.'; return; }
+    if (message.length > LIMITS.message) { error.textContent = tr('The message is longer than ') + LIMITS.message + tr(' characters.'); return; }
     const payload = { v: PAYLOAD_VERSION, n: name.slice(0, LIMITS.name), k: kind, d: difficulty };
     const button = $('seal-btn');
     const riddle = currentRiddle;
-    if (kind === 'r' && !riddle) { error.textContent = 'Pick a riddle.'; return; }
-    if (!cryptoAvailable()) { error.textContent = 'This browser does not support encryption. Open the page over https:// in Chrome or Safari.'; return; }
+    if (kind === 'r' && !riddle) { error.textContent = tr('Pick a riddle.'); return; }
+    if (!cryptoAvailable()) { error.textContent = tr('This browser does not support encryption. Open the page over https:// in Chrome or Safari.'); return; }
     button.disabled = true;
-    button.textContent = 'Sealing…';
+    button.textContent = tr('Sealing…');
     try {
       if (kind === 'r') {
         const sealed = await encryptMessage(message, riddle.a);
@@ -628,11 +630,11 @@
         Object.assign(payload, await lockWithRandomKey(message));
       }
     } catch (e) {
-      error.textContent = 'The message could not be sealed. Please try again.';
+      error.textContent = tr('The message could not be sealed. Please try again.');
       return;
     } finally {
       button.disabled = false;
-      button.textContent = 'Seal it and get the link';
+      button.textContent = tr('Seal it and get the link');
     }
     const link = baseUrl() + '#' + encodePayload(payload);
     $('link').value = link;
@@ -665,11 +667,11 @@
   async function onCopy() {
     const link = $('link').value;
     if (await copyText(link)) {
-      showToast('Link copied ✓');
+      showToast(tr('Link copied ✓'));
     } else {
       $('link').focus();
       $('link').select();
-      showToast('Press and hold the link, then choose “Copy”.');
+      showToast(tr('Press and hold the link, then choose “Copy”.'));
     }
   }
 
@@ -678,7 +680,7 @@
     const name = $('from').value.trim();
     if (navigator.share) {
       try {
-        await navigator.share({ title: OG_TITLE, text: name + ' sent you a sealed message 🔒', url: link });
+        await navigator.share({ title: OG_TITLE, text: name + tr(' sent you a sealed message 🔒'), url: link });
         return;
       } catch (e) {
         if (e && e.name === 'AbortError') return;
@@ -692,9 +694,9 @@
   }
 
   function formatStatus(s) {
-    if (s.state === 'won') return 'Finish! The seal is yours.';
+    if (s.state === 'won') return tr('Finish! The seal is yours.');
     const percent = Math.floor(s.progress * 100);
-    return 'Distance: ' + percent + '% · Lives: ' + s.lives + ' · Seals: ' + s.seals;
+    return tr('Distance: ') + percent + tr('% · Lives: ') + s.lives + tr(' · Seals: ') + s.seals;
   }
 
   function pickRandomGame() {
@@ -709,10 +711,10 @@
     wrongAnswers = 0;
     showView('unlock');
     document.body.classList.add('sealed');
-    document.title = payload.n + ' sent you a secret message';
-    $('unlock-title').textContent = 'A secret message from ' + payload.n;
+    document.title = payload.n + tr(' sent you a secret message');
+    $('unlock-title').textContent = tr('A secret message from {name}', { name: payload.n });
     const kind = payload.k === 'any' ? pickRandomGame() : payload.k;
-    $('unlock-lead').textContent = (CHRISTMAS ? 'The Christmas letter is sealed with wax. ' : 'The letter is sealed with wax. ') + GAME_INFO[kind].title + ' to break the seal.';
+    $('unlock-lead').textContent = (CHRISTMAS ? tr('The Christmas letter is sealed with wax. ') : tr('The letter is sealed with wax. ')) + GAME_INFO[kind].title + tr(' to break the seal.');
     $('game-card').hidden = true;
     $('sensor-card').hidden = true;
     $('riddle-card').hidden = true;
@@ -723,7 +725,7 @@
     $('riddle-error').textContent = '';
     $('guess').value = '';
     if (!cryptoAvailable()) {
-      $('unlock-lead').textContent = 'This browser cannot open the seal. Open the link in Chrome or Safari (over https://).';
+      $('unlock-lead').textContent = tr('This browser cannot open the seal. Open the link in Chrome or Safari (over https://).');
       return;
     }
     if (kind === 'r') {
@@ -770,22 +772,22 @@
     const guess = $('guess').value;
     const error = $('riddle-error');
     const button = $('unlock-btn');
-    if (!normalizeAnswer(guess)) { error.textContent = 'Write an answer.'; $('guess').focus(); return; }
-    if (!cryptoAvailable()) { error.textContent = 'This browser does not support encryption. Open the link in Chrome or Safari.'; return; }
+    if (!normalizeAnswer(guess)) { error.textContent = tr('Write an answer.'); $('guess').focus(); return; }
+    if (!cryptoAvailable()) { error.textContent = tr('This browser does not support encryption. Open the link in Chrome or Safari.'); return; }
     button.disabled = true;
-    button.textContent = 'Checking…';
+    button.textContent = tr('Checking…');
     error.textContent = '';
     let message = null;
     try { message = await decryptMessage(payload, guess); } catch (e) { message = null; }
     button.disabled = false;
-    button.textContent = 'Unlock';
+    button.textContent = tr('Unlock');
     if (message === null) {
       wrongAnswers += 1;
-      error.textContent = 'Not quite. Try again!';
+      error.textContent = tr('Not quite. Try again!');
       retrigger($('riddle-card'), 'shake');
       if (wrongAnswers >= WRONG_BEFORE_HINT) {
         const hint = $('riddle-hint');
-        hint.textContent = payload.h ? '💡 Hint: ' + payload.h : '💡 The sender left no hint. Think a little longer!';
+        hint.textContent = payload.h ? tr('💡 Hint: ') + payload.h : tr('💡 The sender left no hint. Think a little longer!');
         hint.hidden = false;
       }
       $('guess').select();
@@ -799,9 +801,9 @@
 
   function reveal(name, message) {
     if (currentPayload) track('unsealed/' + TRACK_KIND[currentPayload.k]);
-    $('letter-from').textContent = 'From: ' + name;
+    $('letter-from').textContent = tr('From: ') + name;
     renderMessage($('letter-body'), message);
-    $('unlock-lead').textContent = CHRISTMAS ? 'The seal is broken. Merry Christmas! Here is what it says:' : 'The seal is broken. Here is what it says:';
+    $('unlock-lead').textContent = CHRISTMAS ? tr('The seal is broken. Merry Christmas! Here is what it says:') : tr('The seal is broken. Here is what it says:');
     const instant = reducedMotionQuery.matches;
     document.body.classList.remove('sealed');
     stage.classList.add('arrive');
@@ -943,8 +945,8 @@
 
   function applySeason() {
     if (!CHRISTMAS) return;
-    $('create-title').textContent = 'Send a Christmas secret message';
-    $('game-help').textContent = 'Swipe left or right to switch lanes, tap to jump. On a keyboard: arrows and space. Jump over the little trees, go around the snowmen, and fences can only be jumped.';
+    $('create-title').textContent = tr('Send a Christmas secret message');
+    $('game-help').textContent = tr('Swipe left or right to switch lanes, tap to jump. On a keyboard: arrows and space. Jump over the little trees, go around the snowmen, and fences can only be jumped.');
     startSnow();
   }
 
@@ -990,6 +992,7 @@
   }
 
   function init() {
+    window.SecretLang.translatePage();
     sealPath();
     applySeason();
     $('create-form').addEventListener('submit', onCreate);

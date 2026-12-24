@@ -1,6 +1,8 @@
 (() => {
   'use strict';
 
+  const { t: tr } = window.SecretLang;
+
   const { $, jiggle } = window.SecretGames;
   const LEVELS = { duck: { easy: 6, medium: 10, hard: 15 } };
 
@@ -43,7 +45,7 @@
 
     canvas.hidden = false;
     canvas.classList.add('wide');
-    canvas.setAttribute('aria-label', 'A duckling in a Santa hat runs through the snow. Shout to make it jump over the obstacles.');
+    canvas.setAttribute('aria-label', tr('A duckling in a Santa hat runs through the snow. Shout to make it jump over the obstacles.'));
 
     function size() {
       const rect = canvas.getBoundingClientRect();
@@ -53,8 +55,8 @@
     }
 
     function report() {
-      const how = mode === 'tap' ? 'Tap to jump.' : 'Shout to jump!';
-      view.progress(cleared / level, (note || how) + ' Cleared: ' + cleared + ' / ' + level + (hits ? ' · Bumps: ' + hits : ''));
+      const how = mode === 'tap' ? tr('Tap to jump.') : tr('Shout to jump!');
+      view.progress(cleared / level, (note || how) + tr(' Cleared: ') + cleared + ' / ' + level + (hits ? tr(' · Bumps: ') + hits : ''));
     }
 
     function jump() {
@@ -73,15 +75,15 @@
 
     async function start() {
       view.error('');
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { offerTap('This browser gives no access to the microphone.'); return; }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { offerTap(tr('This browser gives no access to the microphone.')); return; }
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) { offerTap('This browser can’t listen to sound.'); return; }
+      if (!AudioCtx) { offerTap(tr('This browser can’t listen to sound.')); return; }
       try {
         audio = new AudioCtx();
         stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
         if (audio.state === 'suspended') await audio.resume();
       } catch (e) {
-        offerTap('No access to the microphone. Allow it and try again.');
+        offerTap(tr('No access to the microphone. Allow it and try again.'));
         return;
       }
       const source = audio.createMediaStreamSource(stream);
@@ -89,15 +91,15 @@
       analyser.fftSize = DUCK.fft;
       source.connect(analyser);
       buf = new Float32Array(analyser.fftSize);
-      view.fallbackButton('I can’t shout — I’ll jump by tapping', useTap);
+      view.fallbackButton(tr('I can’t shout — I’ll jump by tapping'), useTap);
       begin('voice');
     }
 
     function offerTap(message) {
       stopAudio();
       view.error(message);
-      view.startButton('Try again', true);
-      view.fallbackButton('Jump by tapping instead', useTap);
+      view.startButton(tr('Try again'), true);
+      view.fallbackButton(tr('Jump by tapping instead'), useTap);
     }
 
     function useTap() {
@@ -142,7 +144,7 @@
           o.hit = true;
           hits += 1;
           hurt = DUCK.hurtSeconds;
-          note = mode === 'tap' ? 'Ouch! Jump a little before the obstacle.' : 'Ouch! Shout a little before the obstacle.';
+          note = mode === 'tap' ? tr('Ouch! Jump a little before the obstacle.') : tr('Ouch! Shout a little before the obstacle.');
           if (navigator.vibrate) { try { navigator.vibrate(100); } catch (e) { /* ignore */ } }
           report();
         }
@@ -159,7 +161,7 @@
         stopAudio();
         jiggle();
         view.fallbackButton('', null);
-        view.progress(1, 'The duckling cleared everything! The seal gives way.');
+        view.progress(1, tr('The duckling cleared everything! The seal gives way.'));
         setTimeout(onWin, 600);
       }
     }
@@ -289,7 +291,7 @@
     canvas.addEventListener('pointerdown', onPointer);
     window.addEventListener('keydown', onKey);
     window.addEventListener('resize', size);
-    view.startButton('🎤 Allow the microphone and start', true);
+    view.startButton(tr('🎤 Allow the microphone and start'), true);
     report();
     raf = requestAnimationFrame(frame);
 

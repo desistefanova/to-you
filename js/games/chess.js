@@ -1,18 +1,20 @@
 (() => {
   'use strict';
 
+  const { t: tr } = window.SecretLang;
+
   const { $, retrigger, shuffle, area, clear, WIN_DELAY_MS, Chess } = window.SecretGames;
   const LEVELS = { chess: { easy: [1], medium: [2], hard: [2, 2] } };
 
   const CHESS = { replyMs: 700, wrongMs: 900, nextMs: 1200 };
   const CHESS_GLYPHS = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
   const CHESS_NAMES = {
-    k: ['white king', 'black king', 'king'],
-    q: ['white queen', 'black queen', 'queen'],
-    r: ['white rook', 'black rook', 'rook'],
-    b: ['white bishop', 'black bishop', 'bishop'],
-    n: ['white knight', 'black knight', 'knight'],
-    p: ['white pawn', 'black pawn', 'pawn']
+    k: [tr('white king'), tr('black king'), tr('king')],
+    q: [tr('white queen'), tr('black queen'), tr('queen')],
+    r: [tr('white rook'), tr('black rook'), tr('rook')],
+    b: [tr('white bishop'), tr('black bishop'), tr('bishop')],
+    n: [tr('white knight'), tr('black knight'), tr('knight')],
+    p: [tr('white pawn'), tr('black pawn'), tr('pawn')]
   };
   const CHESS_MATE_IN_ONE = [
     '6k1/5ppp/8/8/8/8/8/R5K1 w',
@@ -51,7 +53,7 @@
     const board = document.createElement('div');
     board.className = 'chess-board';
     board.setAttribute('role', 'group');
-    board.setAttribute('aria-label', 'Chessboard. White is at the bottom and to move.');
+    board.setAttribute('aria-label', tr('Chessboard. White is at the bottom and to move.'));
     const cells = [];
     let round = 0;
     let depth = 1;
@@ -73,9 +75,9 @@
 
     function report(note) {
       const task = depth === 1 || movesLeft === 1
-        ? (depth === 1 ? 'White to play: mate in 1.' : 'Now mate in 1.')
-        : 'White to play: mate in 2.';
-      const prefix = rounds.length > 1 ? 'Puzzle ' + (round + 1) + ' / ' + rounds.length + ' · ' : '';
+        ? (depth === 1 ? tr('White to play: mate in 1.') : tr('Now mate in 1.'))
+        : tr('White to play: mate in 2.');
+      const prefix = rounds.length > 1 ? tr('Puzzle ') + (round + 1) + ' / ' + rounds.length + ' · ' : '';
       view.progress(round / rounds.length, prefix + (note ? note + ' ' : '') + task);
     }
 
@@ -94,7 +96,7 @@
           + (sq === selected ? ' selected' : '')
           + (targets.includes(sq) ? ' target' : '')
           + (lastMove && (sq === lastMove.from || sq === lastMove.to) ? ' last' : '');
-        cell.b.setAttribute('aria-label', Chess.square(sq) + (p ? ', ' + pieceName(p) : '') + (targets.includes(sq) ? ', possible move' : ''));
+        cell.b.setAttribute('aria-label', Chess.square(sq) + (p ? ', ' + pieceName(p) : '') + (targets.includes(sq) ? tr(', possible move') : ''));
         cell.b.tabIndex = sq === focusSq ? 0 : -1;
       });
     }
@@ -127,11 +129,11 @@
       busy = true;
       if (navigator.vibrate) { try { navigator.vibrate(60); } catch (e) { /* ignore */ } }
       if (round >= rounds.length) {
-        view.progress(1, 'Checkmate! The seal is yours.');
+        view.progress(1, tr('Checkmate! The seal is yours.'));
         timer = setTimeout(onWin, WIN_DELAY_MS);
         return;
       }
-      view.progress(round / rounds.length, 'Checkmate! Next up: puzzle ' + (round + 1) + ' / ' + rounds.length + '.');
+      view.progress(round / rounds.length, tr('Checkmate! Next up: puzzle ') + (round + 1) + ' / ' + rounds.length + '.');
       timer = setTimeout(load, CHESS.nextMs);
     }
 
@@ -148,7 +150,7 @@
         movesLeft = 1;
         busy = true;
         render();
-        report('Strong move! Black is thinking…');
+        report(tr('Strong move! Black is thinking…'));
         timer = setTimeout(() => {
           const reply = bestReply();
           const piece = pos.board[reply.from];
@@ -156,19 +158,19 @@
           lastMove = reply;
           busy = false;
           render();
-          report('Black: ' + CHESS_NAMES[piece.toLowerCase()][2] + ' ' + Chess.square(reply.from) + ' → ' + Chess.square(reply.to) + '.');
+          report(tr('Black: ') + CHESS_NAMES[piece.toLowerCase()][2] + ' ' + Chess.square(reply.from) + ' → ' + Chess.square(reply.to) + '.');
         }, CHESS.replyMs);
         return;
       }
       busy = true;
       render();
-      report(movesLeft === 2 ? 'This move doesn’t lead to mate in 2.' : 'That’s not checkmate.');
+      report(movesLeft === 2 ? tr('This move doesn’t lead to mate in 2.') : tr('That’s not checkmate.'));
       timer = setTimeout(() => {
         pos = before;
         lastMove = beforeLast;
         busy = false;
         render();
-        report('Try again.');
+        report(tr('Try again.'));
       }, CHESS.wrongMs);
     }
 

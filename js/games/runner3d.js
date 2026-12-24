@@ -1,6 +1,8 @@
 window.SecretGames.Runner3D = (() => {
   'use strict';
 
+  const { t: tr } = window.SecretLang;
+
   const CHRISTMAS = window.SecretGames.christmas;
 
   const W = 400;
@@ -510,7 +512,7 @@ window.SecretGames.Runner3D = (() => {
         else if (o.kind === 'rock') drawRock(o);
         else if (o.kind === 'fence') drawFence(o);
         else if (o.kind === 'seal') drawSealCoin(o);
-        else if (o.kind === 'gate' || o.kind === 'flag') drawGate(o, 'FINISH');
+        else if (o.kind === 'gate' || o.kind === 'flag') drawGate(o, tr('FINISH'));
       }
       ctx.globalAlpha = 1;
     }
@@ -583,13 +585,13 @@ window.SecretGames.Runner3D = (() => {
     function drawOverlay() {
       if (state === 'ready') {
         const minutes = Math.round(config.seconds / 60);
-        panel(['Tap to start', 'Route: about ' + minutes + ' min', '◀ swipe ▶ · tap = jump'], 250);
+        panel([tr('Tap to start'), tr('Route: about ') + minutes + tr(' min'), tr('◀ swipe ▶ · tap = jump')], 250);
       } else if (state === 'paused') {
-        panel(['Paused', 'Tap to continue'], 250);
+        panel([tr('Paused'), tr('Tap to continue')], 250);
       } else if (state === 'crashed') {
-        panel(['Ouch! Tap to try again', checkpoint > 0 ? 'You continue from checkpoint ' + checkpoint : 'You start from the beginning'], 250);
+        panel([tr('Ouch! Tap to try again'), checkpoint > 0 ? tr('You continue from checkpoint ') + checkpoint : tr('You start from the beginning')], 250);
       } else if (state === 'won') {
-        panel(['Well done! You reached the seal 🎉'], 250);
+        panel([tr('Well done! You reached the seal 🎉')], 250);
       }
     }
 
@@ -617,7 +619,7 @@ window.SecretGames.Runner3D = (() => {
         state = 'crashed';
         crashedAt = performance.now();
       } else {
-        banner = 'Ouch! ' + lives + (lives === 1 ? ' life left' : ' lives left');
+        banner = tr('Ouch! ') + lives + (lives === 1 ? tr(' life left') : tr(' lives left'));
         bannerTime = 1.2;
       }
       reportStatus();
@@ -662,7 +664,7 @@ window.SecretGames.Runner3D = (() => {
       const reached = Math.floor(pz / checkpointStep);
       if (reached > checkpoint && reached < CHECKPOINTS) {
         checkpoint = reached;
-        banner = 'Checkpoint ' + checkpoint + ' ✓';
+        banner = tr('Checkpoint ') + checkpoint + ' ✓';
         bannerTime = 1.6;
         reportStatus();
       }

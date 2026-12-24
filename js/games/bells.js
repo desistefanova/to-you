@@ -1,11 +1,13 @@
 (() => {
   'use strict';
 
+  const { t: tr } = window.SecretLang;
+
   const { $, retrigger, shuffle, area, clear, WIN_DELAY_MS } = window.SecretGames;
   const LEVELS = { bells: { easy: 4, medium: 6, hard: 8 } };
 
   const BELL_TONES = [523.25, 659.25, 783.99, 1046.5];
-  const BELL_NAMES = ['Red bell', 'Green bell', 'Gold bell', 'Blue bell'];
+  const BELL_NAMES = [tr('Red bell'), tr('Green bell'), tr('Gold bell'), tr('Blue bell')];
   const BELL_FIRST_MS = 500;
   const BELL_STEP_MS = 560;
   const BELL_LIT_MS = 380;
@@ -61,12 +63,12 @@
 
     function play() {
       phase = 'play';
-      report('Listen…');
+      report(tr('Listen…'));
       sequence.forEach((pad, k) => later(() => light(pad), BELL_FIRST_MS + k * BELL_STEP_MS));
       later(() => {
         phase = 'input';
         input = 0;
-        report('Your turn: repeat ' + sequence.length + (sequence.length === 1 ? ' bell.' : ' bells.'));
+        report(tr('Your turn: repeat ') + sequence.length + (sequence.length === 1 ? tr(' bell.') : tr(' bells.')));
       }, BELL_FIRST_MS + sequence.length * BELL_STEP_MS);
     }
 
@@ -80,7 +82,7 @@
       light(i);
       if (sequence[input] !== i) {
         phase = 'play';
-        view.error('Oops! Listen again.');
+        view.error(tr('Oops! Listen again.'));
         retrigger($('sensor-card'), 'shake');
         later(() => { view.error(''); play(); }, BELL_RETRY_MS);
         return;
@@ -90,12 +92,12 @@
       completed = sequence.length;
       if (completed >= target) {
         phase = 'done';
-        view.progress(1, 'Well done! You repeated all ' + target + ' bells.');
+        view.progress(1, tr('Well done! You repeated all ') + target + tr(' bells.'));
         later(onWin, WIN_DELAY_MS);
         return;
       }
       phase = 'wait';
-      report('That’s right!');
+      report(tr('That’s right!'));
       later(nextRound, BELL_NEXT_MS);
     }
 
@@ -114,8 +116,8 @@
     }
 
     area().appendChild(grid);
-    view.startButton('Start', true);
-    report('Press “Start” and listen to the bells.');
+    view.startButton(tr('Start'), true);
+    report(tr('Press “Start” and listen to the bells.'));
     return {
       start,
       destroy() {

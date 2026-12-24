@@ -1,6 +1,8 @@
 (() => {
   'use strict';
 
+  const { t: tr } = window.SecretLang;
+
   const { $, jiggle, permit, axes, SENSOR_WAIT_MS, TILT_MAX_DEG } = window.SecretGames;
   const LEVELS = { tilt: { easy: 2, medium: 4, hard: 6 } };
 
@@ -74,20 +76,20 @@
       view.error(message);
       view.startButton('', false);
       view.fallbackButton('', null);
-      view.progress(found / level, 'Swipe with your finger (or use the arrow keys) to push the drop. Holes: ' + found + ' / ' + level);
+      view.progress(found / level, tr('Swipe with your finger (or use the arrow keys) to push the drop. Holes: ') + found + ' / ' + level);
     }
 
     async function start() {
       view.error('');
       const ok = await permit(window.DeviceOrientationEvent);
-      if (!ok) { useTouch('No access to the tilt sensor. Play with your finger.'); return; }
+      if (!ok) { useTouch(tr('No access to the tilt sensor. Play with your finger.')); return; }
       window.addEventListener('deviceorientation', onOrientation);
       mode = 'sensor';
       baseline = null;
       view.startButton('', false);
-      view.fallbackButton('No sensor — I’ll play with my finger', () => useTouch(''));
-      view.progress(found / level, 'Tilt your phone. Holes: ' + found + ' / ' + level);
-      waitTimer = setTimeout(() => { if (!gotSensor && mode === 'sensor') useTouch('This browser gives no sensor data. Play with your finger.'); }, SENSOR_WAIT_MS);
+      view.fallbackButton(tr('No sensor — I’ll play with my finger'), () => useTouch(''));
+      view.progress(found / level, tr('Tilt your phone. Holes: ') + found + ' / ' + level);
+      waitTimer = setTimeout(() => { if (!gotSensor && mode === 'sensor') useTouch(tr('This browser gives no sensor data. Play with your finger.')); }, SENSOR_WAIT_MS);
     }
 
     function update(dt) {
@@ -123,12 +125,12 @@
           if (navigator.vibrate) { try { navigator.vibrate(40); } catch (e) { /* ignore */ } }
           if (found >= level) {
             done = true;
-            view.progress(1, 'Done! All the holes are filled.');
+            view.progress(1, tr('Done! All the holes are filled.'));
             setTimeout(onWin, 500);
             return;
           }
           hole = placeHole();
-          view.progress(found / level, 'Well done! Holes: ' + found + ' / ' + level);
+          view.progress(found / level, tr('Well done! Holes: ') + found + ' / ' + level);
         }
       } else {
         settle = Math.max(0, settle - dt);
@@ -179,8 +181,8 @@
     window.addEventListener('keydown', onKey);
     window.addEventListener('keyup', onKey);
     window.addEventListener('resize', size);
-    view.startButton('Start', true);
-    view.progress(0, 'Holes: 0 / ' + level);
+    view.startButton(tr('Start'), true);
+    view.progress(0, tr('Holes: 0 / ') + level);
     raf = requestAnimationFrame(frame);
 
     return {
