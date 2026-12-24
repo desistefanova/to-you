@@ -1,6 +1,8 @@
 (() => {
   'use strict';
 
+  const { t: tr } = window.SecretLang;
+
   const { $, jiggle, tiltInput } = window.SecretGames;
   const LEVELS = {
     maze: { easy: 5, medium: 7, hard: 9 },
@@ -127,8 +129,8 @@
 
     canvas.hidden = false;
     canvas.setAttribute('aria-label', kind === 'maze'
-      ? 'An icy maze with a snowball and a present. Tilt your phone to reach the present.'
-      : 'An ice rink with holes, a snowball and a present. Tilt your phone and steer around the holes.');
+      ? tr('An icy maze with a snowball and a present. Tilt your phone to reach the present.')
+      : tr('An ice rink with holes, a snowball and a present. Tilt your phone and steer around the holes.'));
 
     function size() {
       const rect = canvas.getBoundingClientRect();
@@ -141,15 +143,15 @@
       const pct = Math.round(course.progress(ball) * 100);
       if (pct === shown && !force) return;
       shown = pct;
-      const how = input.mode === 'touch' ? 'Swipe with your finger (or use the arrow keys).' : 'Tilt your phone.';
-      const fell = course.holes.length ? ' Falls: ' + falls + '.' : '';
-      view.progress(pct / 100, (note || how) + ' Distance: ' + pct + '%.' + fell);
+      const how = input.mode === 'touch' ? tr('Swipe with your finger (or use the arrow keys).') : tr('Tilt your phone.');
+      const fell = course.holes.length ? tr(' Falls: ') + falls + '.' : '';
+      view.progress(pct / 100, (note || how) + tr(' Distance: ') + pct + '%.' + fell);
     }
 
     function onMode(mode, message) {
       view.error(message);
       view.startButton('', false);
-      view.fallbackButton(mode === 'sensor' ? 'No sensor — I’ll play with my finger' : '', () => input.useTouch(''));
+      view.fallbackButton(mode === 'sensor' ? tr('No sensor — I’ll play with my finger') : '', () => input.useTouch(''));
       note = '';
       report(true);
     }
@@ -219,7 +221,7 @@
       if (hole) {
         falling = { t: 0, x: hole.x, y: hole.y };
         falls += 1;
-        note = 'You fell in! Back to the start of the row.';
+        note = tr('You fell in! Back to the start of the row.');
         if (navigator.vibrate) { try { navigator.vibrate(120); } catch (e) { /* ignore */ } }
         report(true);
         return;
@@ -228,7 +230,7 @@
         done = true;
         jiggle();
         if (navigator.vibrate) { try { navigator.vibrate(60); } catch (e) { /* ignore */ } }
-        view.progress(1, 'You reached the present! The seal gives way.');
+        view.progress(1, tr('You reached the present! The seal gives way.'));
         setTimeout(onWin, 500);
         return;
       }
@@ -300,7 +302,7 @@
 
     size();
     window.addEventListener('resize', size);
-    view.startButton('Start', true);
+    view.startButton(tr('Start'), true);
     report(true);
     raf = requestAnimationFrame(frame);
 

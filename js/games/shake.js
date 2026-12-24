@@ -1,6 +1,8 @@
 (() => {
   'use strict';
 
+  const { t: tr } = window.SecretLang;
+
   const { $, jiggle, permit, SENSOR_WAIT_MS } = window.SecretGames;
   const LEVELS = { shake: { easy: 15, medium: 30, hard: 50 } };
 
@@ -27,7 +29,7 @@
       jiggle();
       if (count >= level) {
         done = true;
-        view.progress(1, 'The seal cracked!');
+        view.progress(1, tr('The seal cracked!'));
         setTimeout(onWin, 400);
         return;
       }
@@ -36,7 +38,7 @@
 
     function report() {
       const n = Math.floor(count);
-      view.progress(count / level, (mode === 'tap' ? 'Tap fast! ' : 'Shakes: ') + n + ' / ' + level);
+      view.progress(count / level, (mode === 'tap' ? tr('Tap fast! ') : tr('Shakes: ')) + n + ' / ' + level);
       ring.style.setProperty('--p', String(count / level));
     }
 
@@ -59,7 +61,7 @@
       mode = 'tap';
       window.removeEventListener('devicemotion', onMotion);
       ring.hidden = false;
-      button.textContent = 'Tap!';
+      button.textContent = tr('Tap!');
       view.error(message);
       view.startButton('', false);
       view.fallbackButton('', null);
@@ -72,13 +74,13 @@
     async function start() {
       view.error('');
       const ok = await permit(window.DeviceMotionEvent);
-      if (!ok) { useTap('No access to the motion sensor. Tap the seal fast.'); return; }
+      if (!ok) { useTap(tr('No access to the motion sensor. Tap the seal fast.')); return; }
       window.addEventListener('devicemotion', onMotion);
       mode = 'sensor';
       view.startButton('', false);
-      view.fallbackButton('No sensor — I’ll tap the screen', () => useTap(''));
+      view.fallbackButton(tr('No sensor — I’ll tap the screen'), () => useTap(''));
       report();
-      waitTimer = setTimeout(() => { if (!gotSensor && mode === 'sensor') useTap('This browser gives no sensor data. Tap the seal fast.'); }, SENSOR_WAIT_MS);
+      waitTimer = setTimeout(() => { if (!gotSensor && mode === 'sensor') useTap(tr('This browser gives no sensor data. Tap the seal fast.')); }, SENSOR_WAIT_MS);
     }
 
     function frame(now) {
@@ -93,8 +95,8 @@
 
     button.addEventListener('pointerdown', onTap);
     button.addEventListener('click', onTapKey);
-    view.startButton('Start', true);
-    view.progress(0, 'Shakes: 0 / ' + level);
+    view.startButton(tr('Start'), true);
+    view.progress(0, tr('Shakes: 0 / ') + level);
     raf = requestAnimationFrame(frame);
 
     return {

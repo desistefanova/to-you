@@ -1,6 +1,8 @@
 window.SecretGames = (() => {
   'use strict';
 
+  const { t: tr } = window.SecretLang;
+
   const SENSOR_WAIT_MS = 1800;
   const TILT_MAX_DEG = 28;
   const WIN_DELAY_MS = 500;
@@ -43,7 +45,7 @@ window.SecretGames = (() => {
       startButton(label, visible) {
         const b = $('sensor-start');
         $('sensor-start-label').textContent = label;
-        b.setAttribute('aria-label', label || 'Start');
+        b.setAttribute('aria-label', label || tr('Start'));
         b.hidden = !visible;
         $('play-stage').classList.toggle('waiting', visible);
       },
@@ -118,11 +120,11 @@ window.SecretGames = (() => {
 
     async function start() {
       const ok = await permit(window.DeviceOrientationEvent);
-      if (!ok) { setMode('touch', 'No access to the tilt sensor. Play with your finger.'); return; }
+      if (!ok) { setMode('touch', tr('No access to the tilt sensor. Play with your finger.')); return; }
       window.addEventListener('deviceorientation', onOrientation);
       baseline = null;
       setMode('sensor', '');
-      waitTimer = setTimeout(() => { if (!gotSensor && mode === 'sensor') setMode('touch', 'This browser gives no sensor data. Play with your finger.'); }, SENSOR_WAIT_MS);
+      waitTimer = setTimeout(() => { if (!gotSensor && mode === 'sensor') setMode('touch', tr('This browser gives no sensor data. Play with your finger.')); }, SENSOR_WAIT_MS);
     }
 
     function force(ball) {
